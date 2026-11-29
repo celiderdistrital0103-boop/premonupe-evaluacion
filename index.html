@@ -535,9 +535,6 @@
       font-size: 0.81rem;
     }
 
-    .two-col-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 1.05rem; margin-bottom: 1.05rem; }
-    @media (max-width: 960px) { .two-col-grid { grid-template-columns: 1fr; } }
-
     .panel-card { background: var(--white); border-radius: 10px; padding: 1.15rem 1.3rem; border: 1px solid var(--border-soft); }
 
     .panel-header {
@@ -581,18 +578,8 @@
     }
     .field-input:focus { outline: none; border-color: var(--action-blue); }
 
-    .session-clock-box {
-      background: var(--prussian);
-      color: var(--white);
-      border-radius: 10px;
-      padding: 1rem;
-      text-align: center;
-      margin-bottom: 0.75rem;
-      border: 1px solid var(--inst-blue);
-    }
-
     .session-clock-sub { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--pale-turq); }
-    .session-clock-digits { font-size: 2.2rem; font-weight: 800; margin: 0.2rem 0; font-variant-numeric: tabular-nums; color: var(--aqua); }
+    .session-clock-digits { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--aqua); }
     .session-clock-note { font-size: 0.73rem; font-weight: 600; color: var(--white); }
 
     .quorum-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.65rem; margin: 0.85rem 0; }
@@ -757,6 +744,7 @@
   <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleMobileSidebar(false)"></div>
 
   <div class="app-shell">
+    <!-- MENÚ LATERAL -->
     <aside class="sidebar-nav" id="sidebarNav">
       <div>
         <div class="sidebar-brand">
@@ -790,6 +778,7 @@
       </div>
     </aside>
 
+    <!-- COLUMNA DERECHA -->
     <div class="workspace-column">
       <header class="top-utility-bar">
         <div class="status-indicators">
@@ -823,6 +812,7 @@
         </div>
       </header>
 
+      <!-- FRANJA CONTEXTUAL REAL (CENTRO EDUCATIVO, COMISIÓN Y MESA) -->
       <section class="context-hero-strip">
         <div class="context-hero-inner">
           <div>
@@ -837,6 +827,7 @@
         </div>
       </section>
 
+      <!-- RECUADRO DINÁMICO DE DIRECTORES -->
       <section class="mesa-presence-bar">
         <div class="mesa-presence-inner">
           <div class="presence-left">
@@ -853,6 +844,7 @@
         </div>
       </section>
 
+      <!-- CRONÓMETROS MAGEAC + COLA DE ORADORES + RELOJ DE SESIÓN DEBAJO DE CAUCUS -->
       <section class="timers-wrapper">
         <div class="timers-header">
           <div class="timers-header-title">Cronómetros Parlamentarios Oficiales y Lista de Oradores en Vivo <span style="font-size:0.7rem; font-weight:500; color:var(--text-muted);">(Atajo: Barra Espaciadora inicia/pausa discurso)</span></div>
@@ -860,6 +852,7 @@
         </div>
 
         <div class="timers-grid" id="timersBody">
+          <!-- COLUMNA IZQUIERDA: DISCURSOS Y COLA DE ORADORES -->
           <div class="mageac-card">
             <div class="mageac-top">
               <span class="mageac-title">Discursos / Lista de Oradores</span>
@@ -907,42 +900,80 @@
             </div>
           </div>
 
-          <div class="mageac-card">
-            <div class="mageac-top">
-              <span class="mageac-title">Consultas Oficiosas / Caucus</span>
-              <div class="preset-pills">
-                <button class="pill-btn" onclick="setClock(2, 180)">03:00</button>
-                <button class="pill-btn" onclick="setClock(2, 300)">05:00</button>
-                <button class="pill-btn" onclick="setClock(2, 600)">10:00</button>
-                <button class="pill-btn" onclick="setClock(2, 900)">15:00</button>
+          <!-- COLUMNA DERECHA: CAUCUS ARRIBA + RELOJ GENERAL DE SESIÓN RETRÁCTIL ABAJO -->
+          <div style="display:flex; flex-direction:column; gap:0.85rem;">
+            <div class="mageac-card">
+              <div class="mageac-top">
+                <span class="mageac-title">Consultas Oficiosas / Caucus</span>
+                <div class="preset-pills">
+                  <button class="pill-btn" onclick="setClock(2, 180)">03:00</button>
+                  <button class="pill-btn" onclick="setClock(2, 300)">05:00</button>
+                  <button class="pill-btn" onclick="setClock(2, 600)">10:00</button>
+                  <button class="pill-btn" onclick="setClock(2, 900)">15:00</button>
+                </div>
+              </div>
+              <div class="mageac-middle">
+                <select id="caucusTypeSelect" class="mageac-select">
+                  <option value="Consulta Oficiosa Moderada">Consulta Oficiosa Moderada</option>
+                  <option value="Consulta Oficiosa Simple">Consulta Oficiosa Simple</option>
+                  <option value="Tiempo de Redacción de Anteproyecto">Redacción de Anteproyecto</option>
+                </select>
+                <div class="custom-time-box">
+                  <span>TIEMPO:</span>
+                  <input type="number" id="c2Min" value="10" min="0" max="59" /> :
+                  <input type="number" id="c2Sec" value="0" min="0" max="59" />
+                  <button class="btn btn-azure" style="padding:0.22rem 0.45rem; font-size:0.7rem;" onclick="applyCustomClock(2)">Fijar</button>
+                </div>
+              </div>
+              <div class="mageac-bottom">
+                <div class="digital-clock" id="clock2Display">10:00</div>
+                <div class="clock-actions">
+                  <button class="btn btn-azure" onclick="startClock(2)">▶ Iniciar</button>
+                  <button class="btn btn-frosted btn-round" onclick="pauseClock(2)">⏸</button>
+                  <button class="btn btn-outline-light btn-round" onclick="resetClock(2)">↺</button>
+                  <button class="btn btn-outline-light" onclick="openFullscreenClock(2)">⛶ Pantalla Completa</button>
+                </div>
               </div>
             </div>
-            <div class="mageac-middle">
-              <select id="caucusTypeSelect" class="mageac-select">
-                <option value="Consulta Oficiosa Moderada">Consulta Oficiosa Moderada</option>
-                <option value="Consulta Oficiosa Simple">Consulta Oficiosa Simple</option>
-                <option value="Tiempo de Redacción de Anteproyecto">Redacción de Anteproyecto</option>
-              </select>
-              <div class="custom-time-box">
-                <span>TIEMPO:</span>
-                <input type="number" id="c2Min" value="10" min="0" max="59" /> :
-                <input type="number" id="c2Sec" value="0" min="0" max="59" />
-                <button class="btn btn-azure" style="padding:0.22rem 0.45rem; font-size:0.7rem;" onclick="applyCustomClock(2)">Fijar</button>
+
+            <!-- RELOJ GENERAL DE SESIÓN (DEBAJO DE CAUCUS Y RETRÁCTIL) -->
+            <div class="mageac-card" style="padding:0.75rem 1rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                  <span class="mageac-title" style="margin:0;">🕒 Reloj de Sesión:</span>
+                  <strong id="sessionCompactDigits" style="font-size:1.15rem; color:var(--aqua); font-variant-numeric:tabular-nums;">00:00:00</strong>
+                  <span id="sessionStatusTag" style="background:rgba(255,255,255,0.12); color:var(--pale-turq); padding:0.15rem 0.5rem; border-radius:999px; font-size:0.69rem; font-weight:700;">En espera</span>
+                </div>
+                <div style="display:flex; gap:0.35rem; align-items:center;">
+                  <button type="button" class="btn btn-azure" style="padding:0.25rem 0.55rem; font-size:0.71rem;" onclick="iniciarSesionGeneral()">▶</button>
+                  <button type="button" class="btn btn-danger" style="padding:0.25rem 0.55rem; font-size:0.71rem;" onclick="finalizarSesionGeneral()">⏹</button>
+                  <button type="button" class="btn btn-outline-light" style="padding:0.25rem 0.55rem; font-size:0.71rem;" id="btnToggleSessionClockBox" onclick="toggleSessionClockCollapsible()">▾ Expandir</button>
+                </div>
               </div>
-            </div>
-            <div class="mageac-bottom">
-              <div class="digital-clock" id="clock2Display">10:00</div>
-              <div class="clock-actions">
-                <button class="btn btn-azure" onclick="startClock(2)">▶ Iniciar</button>
-                <button class="btn btn-frosted btn-round" onclick="pauseClock(2)">⏸</button>
-                <button class="btn btn-outline-light btn-round" onclick="resetClock(2)">↺</button>
-                <button class="btn btn-outline-light" onclick="openFullscreenClock(2)">⛶ Pantalla Completa</button>
+
+              <div class="collapsible-body" id="sessionClockExpandedBody" style="margin-top:0.65rem; padding-top:0.65rem; border-top:1px dashed rgba(117,213,204,0.3);">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                  <div>
+                    <div class="session-clock-sub">Duración Total Transcurrida</div>
+                    <div class="session-clock-digits" id="sessionDigits" style="font-size:1.8rem; margin:0.15rem 0;">00:00:00</div>
+                    <div class="session-clock-note" id="sessionNote">Listo para iniciar sesión parlamentaria</div>
+                  </div>
+                  <div style="display:flex; gap:0.45rem;">
+                    <div class="field-group" style="margin:0;">
+                      <label style="color:var(--pale-turq);">Inicio</label>
+                      <input type="time" id="horaInicio" class="field-input" value="08:00" style="padding:0.32rem 0.45rem; font-size:0.78rem;" onchange="syncMeta()" />
+                    </div>
+                    <div class="field-group" style="margin:0;">
+                      <label style="color:var(--pale-turq);">Fin</label>
+                      <input type="time" id="horaFin" class="field-input" style="padding:0.32rem 0.45rem; font-size:0.78rem;" onchange="syncMeta()" />
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
-
       <main class="main-container">
         <div class="locked-banner" id="lockedActaBanner">
           <span>🔒 EVALUACIÓN FINALIZADA Y ARCHIVADA EN CELIDER 01-03 — Las notas están bloqueadas. Solo un miembro logueado de CELIDER puede reabrirla.</span>
@@ -958,108 +989,77 @@
 
         <!-- PESTAÑA 1: MESA Y PASE DE LISTA -->
         <section class="tab-panel active" id="tab0">
-          <div class="two-col-grid">
-            <div class="panel-card">
-              <div class="panel-header">
-                <div>
-                  <div class="panel-title">Configuración de Mesa Directiva, Comisión y Tópico</div>
-                  <p class="panel-subtitle">Asigna el centro educativo, la comisión y despliega el tópico solo cuando lo necesites.</p>
-                </div>
-                <span class="district-tag">Distrito 01-03 • Barahona</span>
+          <div class="panel-card" style="margin-bottom:1.05rem;">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Configuración de Mesa Directiva, Comisión y Tópico</div>
+                <p class="panel-subtitle">Selecciona o escribe el centro educativo, elige la comisión y despliega el tópico solo cuando lo necesites.</p>
               </div>
-              <div class="form-grid-2">
-                <div class="field-group">
-                  <label>Centro Educativo / Sede *</label>
-                  <input type="text" id="cfgCentro" class="field-input" placeholder="Ej. Politécnico Cruce de Palo Alto" oninput="syncMeta()" />
-                </div>
-                <div class="field-group">
-                  <label>Comisión / Comité Oficial *</label>
-                  <select id="cfgComision" class="field-input" onchange="onCommissionChange()">
-                    <option value="Asamblea General de las Naciones Unidas (AG)">1. Asamblea General de las Naciones Unidas (AG)</option>
-                    <option value="Organización Mundial de la Salud (OMS)">2. Organización Mundial de la Salud (OMS)</option>
-                    <option value="Programa de las Naciones Unidas para el Medio Ambiente (PNUMA)">3. Programa de las Naciones Unidas para el Medio Ambiente (PNUMA)</option>
-                    <option value="Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura (UNESCO)">4. Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura (UNESCO)</option>
-                    <option value="Consejo Económico y Social de las Naciones Unidas (ECOSOC)">5. Consejo Económico y Social de las Naciones Unidas (ECOSOC)</option>
-                  </select>
-                </div>
+              <span class="district-tag">Distrito 01-03 • Barahona</span>
+            </div>
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label>Centro Educativo / Sede *</label>
+                <input type="text" id="cfgCentro" list="centrosDistrito0103" class="field-input" placeholder="Escribe o selecciona el centro educativo..." oninput="syncMeta()" onchange="syncMeta()" />
+                <datalist id="centrosDistrito0103">
+                  <option value="Politécnico Cruce de Palo Alto"></option>
+                  <option value="Liceo Dr. Federico Henríquez y Carvajal"></option>
+                  <option value="Liceo Prof. Juan Bosch"></option>
+                  <option value="Politécnico Cristo Rey"></option>
+                  <option value="Colegio Divina Pastora"></option>
+                  <option value="Liceo José A. Robert"></option>
+                  <option value="Politécnico Fello Suberví"></option>
+                  <option value="Liceo Francisco Amadís Peña"></option>
+                  <option value="Centro Educativo Villa Central"></option>
+                  <option value="Liceo Secundario El Peñón"></option>
+                  <option value="Liceo Secundario Fundación"></option>
+                  <option value="Liceo Secundario Pescadería"></option>
+                  <option value="Liceo Secundario Jaquimeyes"></option>
+                  <option value="Liceo Secundario Palo Alto"></option>
+                </datalist>
               </div>
-
-              <!-- TÓPICO RETRÁCTIL Y EXPANDIBLE -->
-              <div class="collapsible-box">
-                <div class="collapsible-header">
-                  <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--prussian);">Tópico Oficial de la Comisión (Retráctil)</span>
-                  <button type="button" class="btn btn-frosted" style="padding:0.22rem 0.55rem; font-size:0.71rem;" id="btnToggleTopicBox" onclick="toggleTopicCollapsible()">▾ Expandir / Editar Tópico</button>
-                </div>
-                <div class="collapsible-preview" id="topicPreviewSummary"></div>
-                <div class="collapsible-body" id="topicExpandedBody">
-                  <textarea id="cfgTopico" rows="2" class="field-input" style="resize:vertical;" oninput="syncMeta()"></textarea>
-                </div>
-              </div>
-
-              <div class="form-grid-2">
-                <div class="field-group">
-                  <label>Presidencia de Mesa (Se autocompleta al ingresar) *</label>
-                  <input type="text" id="cfgPres" class="field-input" placeholder="Nombre del Presidente/a" oninput="syncMeta()" />
-                </div>
-                <div class="field-group">
-                  <label>Vicepresidencia (Se autocompleta al ingresar) *</label>
-                  <input type="text" id="cfgVice" class="field-input" placeholder="Nombre del Vicepresidente/a" oninput="syncMeta()" />
-                </div>
-              </div>
-              <div class="form-grid-2">
-                <div class="field-group">
-                  <label>Secretaría / Relatoría (Se autocompleta al ingresar) *</label>
-                  <input type="text" id="cfgRelator" class="field-input" placeholder="Nombre del Secretario/a" oninput="syncMeta()" />
-                </div>
-                <div class="field-group">
-                  <label>Cantidad de Delegados</label>
-                  <div style="display:flex; gap:0.45rem;">
-                    <input type="number" id="cfgCantidad" class="field-input" value="15" min="1" max="60" />
-                    <button class="btn btn-azure" onclick="aplicarFilas()">Aplicar Filas</button>
-                  </div>
-                </div>
+              <div class="field-group">
+                <label>Comisión / Comité Oficial *</label>
+                <select id="cfgComision" class="field-input" onchange="onCommissionChange()">
+                  <option value="Asamblea General de las Naciones Unidas (AG)">1. Asamblea General de las Naciones Unidas (AG)</option>
+                  <option value="Organización Mundial de la Salud (OMS)">2. Organización Mundial de la Salud (OMS)</option>
+                  <option value="Programa de las Naciones Unidas para el Medio Ambiente (PNUMA)">3. Programa de las Naciones Unidas para el Medio Ambiente (PNUMA)</option>
+                  <option value="Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura (UNESCO)">4. Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura (UNESCO)</option>
+                  <option value="Consejo Económico y Social de las Naciones Unidas (ECOSOC)">5. Consejo Económico y Social de las Naciones Unidas (ECOSOC)</option>
+                </select>
               </div>
             </div>
 
-            <!-- RELOJ GENERAL DE SESIÓN (RETRÁCTIL Y EXPANDIBLE) -->
-            <div class="panel-card">
-              <div class="panel-header">
-                <div>
-                  <div class="panel-title">Reloj General de Sesión (Retráctil)</div>
-                  <p class="panel-subtitle">Duración real de la sesión y horarios de inicio/cierre.</p>
-                </div>
-                <div style="display:flex; gap:0.4rem; align-items:center;">
-                  <span class="district-tag" id="sessionStatusTag">En espera</span>
-                  <button type="button" class="btn btn-frosted" style="padding:0.22rem 0.55rem; font-size:0.71rem;" id="btnToggleSessionClockBox" onclick="toggleSessionClockCollapsible()">▾ Expandir Reloj</button>
-                </div>
+            <!-- TÓPICO RETRÁCTIL Y EXPANDIBLE -->
+            <div class="collapsible-box">
+              <div class="collapsible-header">
+                <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--prussian);">Tópico Oficial de la Comisión (Retráctil)</span>
+                <button type="button" class="btn btn-frosted" style="padding:0.22rem 0.55rem; font-size:0.71rem;" id="btnToggleTopicBox" onclick="toggleTopicCollapsible()">▾ Expandir / Editar Tópico</button>
               </div>
-
-              <div class="collapsible-box" style="margin-bottom:0.65rem;">
-                <div class="collapsible-header">
-                  <span style="font-size:0.78rem; font-weight:700; color:var(--prussian);">Duración actual: <strong id="sessionCompactDigits">00:00:00</strong></span>
-                  <span style="font-size:0.71rem; color:var(--text-muted);" id="sessionCompactSchedule">Inicio: 08:00</span>
-                </div>
+              <div class="collapsible-preview" id="topicPreviewSummary"></div>
+              <div class="collapsible-body" id="topicExpandedBody">
+                <textarea id="cfgTopico" rows="2" class="field-input" style="resize:vertical;" oninput="syncMeta()"></textarea>
               </div>
+            </div>
 
-              <div class="collapsible-body" id="sessionClockExpandedBody">
-                <div class="session-clock-box">
-                  <div class="session-clock-sub">Duración Total Transcurrida</div>
-                  <div class="session-clock-digits" id="sessionDigits">00:00:00</div>
-                  <div class="session-clock-note" id="sessionNote">Listo para iniciar sesión parlamentaria</div>
-                </div>
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; margin-bottom:0.8rem;">
-                  <button class="btn btn-azure" onclick="iniciarSesionGeneral()">▶ Iniciar Sesión Ahora</button>
-                  <button class="btn btn-danger" onclick="finalizarSesionGeneral()">⏹ Finalizar Sesión</button>
-                </div>
-                <div class="form-grid-2">
-                  <div class="field-group">
-                    <label>Hora de Inicio</label>
-                    <input type="time" id="horaInicio" class="field-input" value="08:00" onchange="syncMeta()" />
-                  </div>
-                  <div class="field-group">
-                    <label>Hora de Fin</label>
-                    <input type="time" id="horaFin" class="field-input" onchange="syncMeta()" />
-                  </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.78rem;">
+              <div class="field-group">
+                <label>Presidencia de Mesa *</label>
+                <input type="text" id="cfgPres" class="field-input" placeholder="Nombre del Presidente/a" oninput="syncMeta()" />
+              </div>
+              <div class="field-group">
+                <label>Vicepresidencia *</label>
+                <input type="text" id="cfgVice" class="field-input" placeholder="Nombre del Vicepresidente/a" oninput="syncMeta()" />
+              </div>
+              <div class="field-group">
+                <label>Secretaría / Relatoría *</label>
+                <input type="text" id="cfgRelator" class="field-input" placeholder="Nombre del Secretario/a" oninput="syncMeta()" />
+              </div>
+              <div class="field-group">
+                <label>Cantidad de Delegados</label>
+                <div style="display:flex; gap:0.45rem;">
+                  <input type="number" id="cfgCantidad" class="field-input" value="15" min="1" max="60" />
+                  <button class="btn btn-azure" onclick="aplicarFilas()">Aplicar Filas</button>
                 </div>
               </div>
             </div>
@@ -1168,7 +1168,8 @@
             </div>
           </div>
         </section>
-  <!-- PESTAÑA 3: RANKING, DIPLOMAS Y FINALIZAR EVALUACIÓN -->
+
+        <!-- PESTAÑA 3: RANKING, DIPLOMAS Y FINALIZAR EVALUACIÓN -->
         <section class="tab-panel" id="tab2">
           <div class="panel-card">
             <div class="panel-header">
@@ -1302,7 +1303,6 @@
           <button class="auth-tab-btn" id="tabBtnRecCelider" onclick="switchCeliderAuthTab('recover')">✉ Recuperar Correo</button>
         </div>
 
-        <!-- INICIAR SESIÓN -->
         <div id="formCeliderLogin">
           <div class="field-group">
             <label>Usuario (3 letras-apellido) o Correo Registrado</label>
@@ -1315,7 +1315,6 @@
           <button class="btn btn-azure" style="width:100%; padding:0.65rem; margin-top:0.35rem;" id="btnSubmitCelLogin" onclick="submitCeliderLogin()">Entrar al Archivo Distrital</button>
         </div>
 
-        <!-- CREAR CUENTA CON 3 PRIMERAS LETRAS + GUION + APELLIDO Y CONFIRMACIÓN POR CORREO -->
         <div id="formCeliderRegister" style="display:none;">
           <p style="font-size:0.78rem; color:#92400e; background:#fffbeb; border:1px solid #fcd34d; padding:0.55rem 0.75rem; border-radius:8px; margin-bottom:0.75rem;">
             Tu usuario se arma con las <strong>3 primeras letras del nombre + guion + apellido</strong> (sin requerir mayúsculas, conservando el guion) y se vincula a tu correo para confirmar o recuperar acceso.
@@ -1373,7 +1372,6 @@
           </div>
         </div>
 
-        <!-- RECUPERAR USUARIO O CONTRASEÑA POR CORREO -->
         <div id="formCeliderRecover" style="display:none;">
           <p style="font-size:0.78rem; color:var(--text-muted); background:var(--slate-bg); border:1px solid var(--border-soft); padding:0.55rem 0.75rem; border-radius:8px; margin-bottom:0.75rem;">
             Si perdiste tu usuario o contraseña, ingresa tu <strong>correo electrónico registrado</strong> para verificar tu cuenta, recibir/consultar tu usuario y establecer una nueva contraseña.
@@ -1808,7 +1806,10 @@
   <!-- MODAL 1: INICIO DE SESIÓN CON NOMBRE, CALIDAD, CORREO Y CONTRASEÑA -->
   <div class="modal-box" id="loginModal">
     <div class="modal-content">
-      <h3 style="color:var(--prussian); margin-bottom:0.35rem;">Registro y Cuenta de Integrante de Mesa</h3>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.35rem;">
+        <h3 style="color:var(--prussian);">Registro y Cuenta de Integrante de Mesa</h3>
+        <button class="btn btn-frosted" onclick="closeModal('loginModal')">✕ Cerrar</button>
+      </div>
       <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.9rem;">
         Ingresa tu nombre, apellido, calidad de voluntario, correo y contraseña para vincular tu sesión y ver tus rúbricas subidas en el panel de cuenta.
       </p>
@@ -1857,7 +1858,7 @@
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.85rem;">
-        <button class="btn btn-azure" style="width:100%; padding:0.65rem;" onclick="saveVolunteerProfile()">Entrar a la Sala de Evaluación</button>
+        <button class="btn btn-azure" style="width:100%; padding:0.65rem;" onclick="saveVolunteerProfile()">Guardar Perfil de Mesa</button>
       </div>
     </div>
   </div>
@@ -1972,7 +1973,6 @@
       <button class="btn btn-danger" style="padding:0.8rem 1.5rem; font-size:1rem;" onclick="closeFullscreenClock()">✕ Salir</button>
     </div>
   </div>
-
   <script>
     function toggleMobileSidebar(forceState) {
       const nav = document.getElementById('sidebarNav');
@@ -1993,7 +1993,7 @@
       const body = document.getElementById('sessionClockExpandedBody');
       const btn = document.getElementById('btnToggleSessionClockBox');
       const isOpen = body.classList.toggle('open');
-      btn.textContent = isOpen ? '▴ Contraer Reloj' : '▾ Expandir Reloj';
+      btn.textContent = isOpen ? '▴ Contraer' : '▾ Expandir';
     }
 
     function updateTopicPreview() {
@@ -4096,13 +4096,11 @@
       const mEl = document.getElementById('heroCommissionDisplay');
       const pEl = document.getElementById('heroPresDisplay');
       const sEl = document.getElementById('heroScheduleDisplay');
-      const csEl = document.getElementById('sessionCompactSchedule');
 
       if (cEl) cEl.textContent = centerText;
       if (mEl) mEl.textContent = `Comisión: ${comText}`;
       if (pEl) pEl.textContent = `Presidencia: ${presText}`;
       if (sEl) sEl.textContent = `Horario: ${startText}${endText}`;
-      if (csEl) csEl.textContent = `Inicio: ${startText}${endText}`;
       updateTopicPreview();
     }
 
@@ -4659,9 +4657,7 @@
     renderMatrixEval();
     renderRanking();
 
-    if (!currentMember) {
-      openLoginModal();
-    } else {
+    if (currentMember) {
       assignMemberToMesaMeta(currentMember);
       knownMemberIds.add(currentMember.id);
       renderConnectedDirectors();
@@ -4669,4 +4665,4 @@
     }
   </script>
 </body>
-</html>      
+</html>
