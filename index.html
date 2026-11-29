@@ -241,8 +241,8 @@
       font-weight: 600;
     }
 
-    /* ================= TÓPICO RETRÁCTIL Y EXPANDIBLE ================= */
-    .topic-collapsible-box {
+    /* ================= CAJAS RETRÁCTILES Y EXPANDIBLES ================= */
+    .collapsible-box {
       background: var(--slate-bg);
       border: 1px solid var(--border-soft);
       border-radius: 9px;
@@ -250,7 +250,7 @@
       margin-bottom: 0.75rem;
     }
 
-    .topic-collapsible-header {
+    .collapsible-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -258,7 +258,7 @@
       flex-wrap: wrap;
     }
 
-    .topic-preview-text {
+    .collapsible-preview {
       font-size: 0.75rem;
       color: var(--text-muted);
       margin-top: 0.25rem;
@@ -267,11 +267,11 @@
       text-overflow: ellipsis;
     }
 
-    .topic-expanded-body {
+    .collapsible-body {
       display: none;
-      margin-top: 0.55rem;
+      margin-top: 0.6rem;
     }
-    .topic-expanded-body.open { display: block; }
+    .collapsible-body.open { display: block; }
 
     /* ================= RECUADRO DINÁMICO DE DIRECTORES ================= */
     .mesa-presence-bar {
@@ -585,14 +585,14 @@
       background: var(--prussian);
       color: var(--white);
       border-radius: 10px;
-      padding: 1.1rem;
+      padding: 1rem;
       text-align: center;
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.75rem;
       border: 1px solid var(--inst-blue);
     }
 
     .session-clock-sub { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--pale-turq); }
-    .session-clock-digits { font-size: 2.3rem; font-weight: 800; margin: 0.2rem 0; font-variant-numeric: tabular-nums; color: var(--aqua); }
+    .session-clock-digits { font-size: 2.2rem; font-weight: 800; margin: 0.2rem 0; font-variant-numeric: tabular-nums; color: var(--aqua); }
     .session-clock-note { font-size: 0.73rem; font-weight: 600; color: var(--white); }
 
     .quorum-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.65rem; margin: 0.85rem 0; }
@@ -705,8 +705,8 @@
     .vote-result-banner.approved { background: var(--pale-turq); color: var(--prussian); border: 1px solid var(--aqua); }
     .vote-result-banner.rejected { background: #fef2f2; color: #991b1b; border: 1px solid #fecdd3; }
 
-    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1rem; background: var(--slate-bg); padding: 0.35rem; border-radius: 8px; border: 1px solid var(--border-soft); }
-    .auth-tab-btn { border: none; background: transparent; padding: 0.5rem; border-radius: 6px; font-weight: 700; font-size: 0.8rem; color: var(--text-muted); cursor: pointer; }
+    .auth-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin-bottom: 1rem; background: var(--slate-bg); padding: 0.35rem; border-radius: 8px; border: 1px solid var(--border-soft); }
+    .auth-tab-btn { border: none; background: transparent; padding: 0.48rem; border-radius: 6px; font-weight: 700; font-size: 0.76rem; color: var(--text-muted); cursor: pointer; }
     .auth-tab-btn.active { background: var(--action-blue); color: var(--white); }
 
     .portal-subtabs { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border-soft); }
@@ -985,13 +985,13 @@
               </div>
 
               <!-- TÓPICO RETRÁCTIL Y EXPANDIBLE -->
-              <div class="topic-collapsible-box">
-                <div class="topic-collapsible-header">
+              <div class="collapsible-box">
+                <div class="collapsible-header">
                   <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--prussian);">Tópico Oficial de la Comisión (Retráctil)</span>
                   <button type="button" class="btn btn-frosted" style="padding:0.22rem 0.55rem; font-size:0.71rem;" id="btnToggleTopicBox" onclick="toggleTopicCollapsible()">▾ Expandir / Editar Tópico</button>
                 </div>
-                <div class="topic-preview-text" id="topicPreviewSummary"></div>
-                <div class="topic-expanded-body" id="topicExpandedBody">
+                <div class="collapsible-preview" id="topicPreviewSummary"></div>
+                <div class="collapsible-body" id="topicExpandedBody">
                   <textarea id="cfgTopico" rows="2" class="field-input" style="resize:vertical;" oninput="syncMeta()"></textarea>
                 </div>
               </div>
@@ -1021,31 +1021,45 @@
               </div>
             </div>
 
+            <!-- RELOJ GENERAL DE SESIÓN (RETRÁCTIL Y EXPANDIBLE) -->
             <div class="panel-card">
               <div class="panel-header">
                 <div>
-                  <div class="panel-title">Reloj General de Sesión</div>
+                  <div class="panel-title">Reloj General de Sesión (Retráctil)</div>
                   <p class="panel-subtitle">Duración real de la sesión y horarios de inicio/cierre.</p>
                 </div>
-                <span class="district-tag" id="sessionStatusTag">En espera</span>
-              </div>
-              <div class="session-clock-box">
-                <div class="session-clock-sub">Duración Total Transcurrida</div>
-                <div class="session-clock-digits" id="sessionDigits">00:00:00</div>
-                <div class="session-clock-note" id="sessionNote">Listo para iniciar sesión parlamentaria</div>
-              </div>
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; margin-bottom:0.8rem;">
-                <button class="btn btn-azure" onclick="iniciarSesionGeneral()">▶ Iniciar Sesión Ahora</button>
-                <button class="btn btn-danger" onclick="finalizarSesionGeneral()">⏹ Finalizar Sesión</button>
-              </div>
-              <div class="form-grid-2">
-                <div class="field-group">
-                  <label>Hora de Inicio</label>
-                  <input type="time" id="horaInicio" class="field-input" value="08:00" onchange="syncMeta()" />
+                <div style="display:flex; gap:0.4rem; align-items:center;">
+                  <span class="district-tag" id="sessionStatusTag">En espera</span>
+                  <button type="button" class="btn btn-frosted" style="padding:0.22rem 0.55rem; font-size:0.71rem;" id="btnToggleSessionClockBox" onclick="toggleSessionClockCollapsible()">▾ Expandir Reloj</button>
                 </div>
-                <div class="field-group">
-                  <label>Hora de Fin</label>
-                  <input type="time" id="horaFin" class="field-input" />
+              </div>
+
+              <div class="collapsible-box" style="margin-bottom:0.65rem;">
+                <div class="collapsible-header">
+                  <span style="font-size:0.78rem; font-weight:700; color:var(--prussian);">Duración actual: <strong id="sessionCompactDigits">00:00:00</strong></span>
+                  <span style="font-size:0.71rem; color:var(--text-muted);" id="sessionCompactSchedule">Inicio: 08:00</span>
+                </div>
+              </div>
+
+              <div class="collapsible-body" id="sessionClockExpandedBody">
+                <div class="session-clock-box">
+                  <div class="session-clock-sub">Duración Total Transcurrida</div>
+                  <div class="session-clock-digits" id="sessionDigits">00:00:00</div>
+                  <div class="session-clock-note" id="sessionNote">Listo para iniciar sesión parlamentaria</div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; margin-bottom:0.8rem;">
+                  <button class="btn btn-azure" onclick="iniciarSesionGeneral()">▶ Iniciar Sesión Ahora</button>
+                  <button class="btn btn-danger" onclick="finalizarSesionGeneral()">⏹ Finalizar Sesión</button>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field-group">
+                    <label>Hora de Inicio</label>
+                    <input type="time" id="horaInicio" class="field-input" value="08:00" onchange="syncMeta()" />
+                  </div>
+                  <div class="field-group">
+                    <label>Hora de Fin</label>
+                    <input type="time" id="horaFin" class="field-input" onchange="syncMeta()" />
+                  </div>
                 </div>
               </div>
             </div>
@@ -1154,7 +1168,7 @@
             </div>
           </div>
         </section>
-        <!-- PESTAÑA 3: RANKING, DIPLOMAS Y FINALIZAR EVALUACIÓN -->
+  <!-- PESTAÑA 3: RANKING, DIPLOMAS Y FINALIZAR EVALUACIÓN -->
         <section class="tab-panel" id="tab2">
           <div class="panel-card">
             <div class="panel-header">
@@ -1272,7 +1286,7 @@
       <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.8rem; border-bottom:1px solid var(--border-soft); padding-bottom:0.65rem;">
         <div>
           <h3 style="color:var(--prussian);">Portal Distrital CELIDER 01-03 — Archivo Oficial y Rendición</h3>
-          <span style="font-size:0.76rem; color:var(--text-muted);" id="celiderLoggedHeader">Inicia sesión o solicita tu cuenta del equipo distrital</span>
+          <span style="font-size:0.76rem; color:var(--text-muted);" id="celiderLoggedHeader">Inicia sesión, solicita tu cuenta o recupera acceso por correo</span>
         </div>
         <div style="display:flex; gap:0.45rem; align-items:center; flex-wrap:wrap;">
           <button class="btn btn-frosted" id="btnCeliderChangePassToggle" style="display:none;" onclick="toggleChangePassBox()">🔑 Cambiar Usuario / Contraseña</button>
@@ -1281,16 +1295,18 @@
         </div>
       </div>
 
-      <div id="celiderAuthView" style="max-width:480px; margin:0.5rem auto;">
+      <div id="celiderAuthView" style="max-width:520px; margin:0.5rem auto;">
         <div class="auth-tabs">
           <button class="auth-tab-btn active" id="tabBtnLoginCelider" onclick="switchCeliderAuthTab('login')">🔐 Iniciar Sesión</button>
-          <button class="auth-tab-btn" id="tabBtnRegCelider" onclick="switchCeliderAuthTab('register')">✨ Solicitar Cuenta</button>
+          <button class="auth-tab-btn" id="tabBtnRegCelider" onclick="switchCeliderAuthTab('register')">✨ Crear Cuenta</button>
+          <button class="auth-tab-btn" id="tabBtnRecCelider" onclick="switchCeliderAuthTab('recover')">✉ Recuperar Correo</button>
         </div>
 
+        <!-- INICIAR SESIÓN -->
         <div id="formCeliderLogin">
           <div class="field-group">
-            <label>Usuario o Correo CELIDER</label>
-            <input type="text" id="celLoginUser" class="field-input" placeholder="Ej. AlejandroSipiran o correo@ejemplo.com" />
+            <label>Usuario (3 letras-apellido) o Correo Registrado</label>
+            <input type="text" id="celLoginUser" class="field-input" placeholder="Ej. mar-valdez o correo@ejemplo.com" />
           </div>
           <div class="field-group">
             <label>Contraseña</label>
@@ -1299,14 +1315,22 @@
           <button class="btn btn-azure" style="width:100%; padding:0.65rem; margin-top:0.35rem;" id="btnSubmitCelLogin" onclick="submitCeliderLogin()">Entrar al Archivo Distrital</button>
         </div>
 
+        <!-- CREAR CUENTA CON 3 PRIMERAS LETRAS + GUION + APELLIDO Y CONFIRMACIÓN POR CORREO -->
         <div id="formCeliderRegister" style="display:none;">
           <p style="font-size:0.78rem; color:#92400e; background:#fffbeb; border:1px solid #fcd34d; padding:0.55rem 0.75rem; border-radius:8px; margin-bottom:0.75rem;">
-            Las cuentas nuevas quedan pendientes hasta que la Presidencia Distrital de CELIDER 01-03 las apruebe.
+            Tu usuario se arma con las <strong>3 primeras letras del nombre + guion + apellido</strong> (sin requerir mayúsculas, conservando el guion) y se vincula a tu correo para confirmar o recuperar acceso.
           </p>
-          <div class="field-group">
-            <label>Nombre Completo *</label>
-            <input type="text" id="celRegName" class="field-input" placeholder="Ej. Camila Andrea Gómez" />
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label>Nombre *</label>
+              <input type="text" id="celRegFirstName" class="field-input" placeholder="Ej. Mariana" oninput="autoGenerateThreeLetterUsername()" />
+            </div>
+            <div class="field-group">
+              <label>Apellido *</label>
+              <input type="text" id="celRegLastName" class="field-input" placeholder="Ej. Valdez" oninput="autoGenerateThreeLetterUsername()" />
+            </div>
           </div>
+
           <div class="form-grid-2">
             <div class="field-group">
               <label>Correo Electrónico *</label>
@@ -1322,17 +1346,56 @@
               </select>
             </div>
           </div>
+
           <div class="form-grid-2">
             <div class="field-group">
-              <label>Usuario Deseado (sin espacios) *</label>
-              <input type="text" id="celRegUser" class="field-input" placeholder="Ej. camilagomez" />
+              <label>Usuario Generado (3 letras-apellido) *</label>
+              <input type="text" id="celRegUser" class="field-input" placeholder="Ej. mar-valdez" oninput="normalizeHyphenUsernameInput(this)" />
             </div>
             <div class="field-group">
               <label>Contraseña Personal *</label>
               <input type="password" id="celRegPass" class="field-input" placeholder="Mínimo 4 caracteres" />
             </div>
           </div>
-          <button class="btn btn-azure" style="width:100%; padding:0.65rem; margin-top:0.35rem;" id="btnSubmitCelReg" onclick="submitCeliderRegister()">Enviar Solicitud de Cuenta</button>
+
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.35rem;">
+            <button type="button" class="btn btn-frosted" style="flex:1; padding:0.6rem;" id="btnSendEmailCode" onclick="sendEmailVerificationCode()">✉ Enviar / Generar Código al Correo</button>
+            <button type="button" class="btn btn-azure" style="flex:1; padding:0.6rem;" id="btnSubmitCelReg" onclick="submitCeliderRegister()">Confirmar y Enviar Solicitud</button>
+          </div>
+
+          <div id="emailVerifyBox" style="display:none; margin-top:0.75rem; background:var(--ice-blue); border:1px solid var(--border-soft); border-radius:8px; padding:0.7rem 0.85rem;">
+            <label style="font-size:0.72rem; font-weight:700; color:var(--prussian); display:block; margin-bottom:0.3rem;">Código de Confirmación Enviado al Correo *</label>
+            <div style="display:flex; gap:0.45rem; align-items:center;">
+              <input type="text" id="celRegVerifyCode" class="field-input" placeholder="Código de 6 dígitos" style="margin:0;" />
+              <button type="button" class="btn btn-green" onclick="confirmEmailVerificationCode()">Confirmar Correo</button>
+            </div>
+            <div id="celEmailVerifyStatus" style="font-size:0.73rem; color:var(--text-muted); margin-top:0.35rem;"></div>
+          </div>
+        </div>
+
+        <!-- RECUPERAR USUARIO O CONTRASEÑA POR CORREO -->
+        <div id="formCeliderRecover" style="display:none;">
+          <p style="font-size:0.78rem; color:var(--text-muted); background:var(--slate-bg); border:1px solid var(--border-soft); padding:0.55rem 0.75rem; border-radius:8px; margin-bottom:0.75rem;">
+            Si perdiste tu usuario o contraseña, ingresa tu <strong>correo electrónico registrado</strong> para verificar tu cuenta, recibir/consultar tu usuario y establecer una nueva contraseña.
+          </p>
+          <div class="field-group">
+            <label>Correo Electrónico Registrado *</label>
+            <input type="email" id="celRecEmail" class="field-input" placeholder="correo@ejemplo.com" />
+          </div>
+          <button type="button" class="btn btn-frosted" style="width:100%; padding:0.58rem; margin-bottom:0.65rem;" onclick="requestAccountRecoveryByEmail()">✉ Buscar y Enviar Código de Recuperación</button>
+
+          <div id="celRecoverResetBox" style="display:none; background:var(--ice-blue); border:1px solid var(--border-soft); border-radius:8px; padding:0.75rem;">
+            <div id="celRecoveredUserNotice" style="font-size:0.78rem; font-weight:700; color:var(--prussian); margin-bottom:0.5rem;"></div>
+            <div class="field-group">
+              <label>Código de Recuperación *</label>
+              <input type="text" id="celRecCode" class="field-input" placeholder="Código enviado al correo" />
+            </div>
+            <div class="field-group">
+              <label>Nueva Contraseña *</label>
+              <input type="password" id="celRecNewPass" class="field-input" placeholder="Nueva contraseña (mín. 4 caracteres)" />
+            </div>
+            <button type="button" class="btn btn-azure" style="width:100%; padding:0.58rem;" onclick="completeAccountRecoveryReset()">Restablecer Contraseña y Confirmar Usuario</button>
+          </div>
         </div>
       </div>
 
@@ -1341,7 +1404,7 @@
           <strong style="font-size:0.82rem; color:#92400e; display:block; margin-bottom:0.5rem;">Actualizar Mi Usuario y Contraseña (Actual: <span id="cpUserLabel"></span>)</strong>
           <div style="display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:0.5rem; align-items:center;">
             <input type="password" id="cpOldPass" class="field-input" placeholder="Contraseña actual *" style="margin:0;" />
-            <input type="text" id="cpNewUser" class="field-input" placeholder="Nuevo usuario (opcional)" style="margin:0;" />
+            <input type="text" id="cpNewUser" class="field-input" placeholder="Nuevo usuario (3 letras-apellido)" oninput="normalizeHyphenUsernameInput(this)" style="margin:0;" />
             <input type="password" id="cpNewPass" class="field-input" placeholder="Nueva contraseña *" style="margin:0;" />
             <button class="btn btn-azure" onclick="submitCeliderChangeCredentials()">Guardar Cambios</button>
           </div>
@@ -1453,7 +1516,6 @@
           </div>
         </div>
 
-        <!-- SUBPESTAÑA: PANEL ESPECIAL DE CUENTA (MODELOS/RÚBRICAS SUBIDAS Y VISTO BUENO) -->
         <div id="portalSubtabAccount" style="display:none;">
           <div class="quorum-grid" style="grid-template-columns:repeat(3, 1fr); margin-top:0;">
             <div class="stat-box present-o">
@@ -1748,7 +1810,7 @@
     <div class="modal-content">
       <h3 style="color:var(--prussian); margin-bottom:0.35rem;">Registro y Cuenta de Integrante de Mesa</h3>
       <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.9rem;">
-        Ingresa tu nombre, calidad de voluntario, correo y contraseña para vincular tu sesión y ver tus rúbricas subidas en el panel de cuenta.
+        Ingresa tu nombre, apellido, calidad de voluntario, correo y contraseña para vincular tu sesión y ver tus rúbricas subidas en el panel de cuenta.
       </p>
 
       <div class="form-grid-2">
@@ -1927,6 +1989,13 @@
       btn.textContent = isOpen ? '▴ Contraer Tópico' : '▾ Expandir / Editar Tópico';
     }
 
+    function toggleSessionClockCollapsible() {
+      const body = document.getElementById('sessionClockExpandedBody');
+      const btn = document.getElementById('btnToggleSessionClockBox');
+      const isOpen = body.classList.toggle('open');
+      btn.textContent = isOpen ? '▴ Contraer Reloj' : '▾ Expandir Reloj';
+    }
+
     function updateTopicPreview() {
       const prev = document.getElementById('topicPreviewSummary');
       const val = (appData.meta.topico || '').trim();
@@ -1991,7 +2060,7 @@
     }
     updateRoomBadges();
 
-    function getStorageKey() { return `monupe_v16_permanent_${roomId}`; }
+    function getStorageKey() { return `monupe_v17_permanent_${roomId}`; }
 
     function createEmptyDelegate(idx) {
       return {
@@ -2049,6 +2118,125 @@
       if (typeof d.warningsCount !== 'number') d.warningsCount = 0;
       if (typeof d.participationNote !== 'string') d.participationNote = '';
     });
+
+    // =========================================================
+    // USUARIO DE 3 PRIMERAS LETRAS + GUION + APELLIDO Y CORREO
+    // =========================================================
+    function cleanPartAlpha(str) {
+      return (str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z]/g, '');
+    }
+
+    function buildThreeLetterHyphenUser(firstName, lastName) {
+      const fClean = cleanPartAlpha(firstName);
+      const lClean = cleanPartAlpha(lastName);
+      if (!fClean && !lClean) return '';
+      const threeLetters = fClean.slice(0, 3).toLowerCase();
+      const surnamePart = (lClean || 'usuario').toLowerCase();
+      return threeLetters ? `${threeLetters}-${surnamePart}` : surnamePart;
+    }
+
+    function autoGenerateThreeLetterUsername() {
+      const fn = document.getElementById('celRegFirstName').value.trim();
+      const ln = document.getElementById('celRegLastName').value.trim();
+      const userInput = document.getElementById('celRegUser');
+      if (!fn && !ln) return;
+      userInput.value = buildThreeLetterHyphenUser(fn, ln);
+    }
+
+    function normalizeHyphenUsernameInput(inputEl) {
+      const raw = inputEl.value.replace(/\s+/g, '');
+      const parts = raw.split('-');
+      if (parts.length >= 2) {
+        const prefix = parts[0].slice(0, 3);
+        const rest = parts.slice(1).join('-').replace(/-/g, '');
+        inputEl.value = `${prefix}-${rest}`;
+      } else {
+        inputEl.value = raw.slice(0, 3);
+      }
+    }
+
+    let pendingEmailVerified = false;
+    let generatedEmailCode = '';
+    let recoveryEmailCode = '';
+    let recoveryTargetRecord = null;
+
+    function sendEmailVerificationCode() {
+      const email = document.getElementById('celRegEmail').value.trim();
+      if (!email || !email.includes('@')) {
+        return alert('Ingresa un correo electrónico válido para confirmar tu cuenta.');
+      }
+      generatedEmailCode = String(Math.floor(100000 + Math.random() * 900000));
+      localStorage.setItem(`celider_verify_${email.toLowerCase()}`, generatedEmailCode);
+      document.getElementById('emailVerifyBox').style.display = 'block';
+      document.getElementById('celEmailVerifyStatus').textContent = `Código generado para ${email}: ${generatedEmailCode} (cópialo o ingrésalo y pulsa Confirmar Correo).`;
+
+      fetch(`${CLOUD_RELAY}?action=celider_auth&mode=send_verification&email=${encodeURIComponent(email)}&code=${encodeURIComponent(generatedEmailCode)}&t=${Date.now()}`).catch(() => {});
+    }
+
+    function confirmEmailVerificationCode() {
+      const email = document.getElementById('celRegEmail').value.trim().toLowerCase();
+      const typed = document.getElementById('celRegVerifyCode').value.trim();
+      const savedCode = generatedEmailCode || localStorage.getItem(`celider_verify_${email}`) || '';
+      if (!typed || typed !== savedCode) {
+        return alert('El código de confirmación no coincide.');
+      }
+      pendingEmailVerified = true;
+      document.getElementById('celEmailVerifyStatus').innerHTML = `<strong style="color:var(--status-green);">✅ Correo confirmado (${email}). Ya puedes enviar tu solicitud.</strong>`;
+    }
+
+    function requestAccountRecoveryByEmail() {
+      const email = document.getElementById('celRecEmail').value.trim().toLowerCase();
+      if (!email || !email.includes('@')) {
+        return alert('Escribe el correo electrónico con el que registraste tu cuenta.');
+      }
+
+      const adminCreds = getLocalAdminCreds();
+      const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
+      const pendingLocal = JSON.parse(localStorage.getItem(LOCAL_PENDING_KEY) || '[]');
+
+      let found = Object.values(approvedLocal).find(u => (u.email || '').toLowerCase() === email)
+        || pendingLocal.find(u => (u.email || '').toLowerCase() === email);
+
+      if (!found && adminCreds.email && adminCreds.email.toLowerCase() === email) {
+        found = { username: adminCreds.username, fullName: adminCreds.fullName, email: adminCreds.email, isAdmin: true };
+      }
+
+      if (!found) {
+        return alert('No encontramos ninguna cuenta asociada a ese correo en este dispositivo.');
+      }
+
+      recoveryTargetRecord = found;
+      recoveryEmailCode = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById('celRecoverResetBox').style.display = 'block';
+      document.getElementById('celRecoveredUserNotice').innerHTML = `Cuenta encontrada: <strong>${found.fullName}</strong> • Usuario con guion: <strong>${found.username}</strong> • Código: <strong>${recoveryEmailCode}</strong>`;
+
+      fetch(`${CLOUD_RELAY}?action=celider_auth&mode=recover_account&email=${encodeURIComponent(email)}&code=${encodeURIComponent(recoveryEmailCode)}&t=${Date.now()}`).catch(() => {});
+    }
+
+    function completeAccountRecoveryReset() {
+      const codeTyped = document.getElementById('celRecCode').value.trim();
+      const newPass = document.getElementById('celRecNewPass').value.trim();
+      if (!recoveryTargetRecord) return alert('Primero solicita el código con tu correo.');
+      if (!codeTyped || codeTyped !== recoveryEmailCode) return alert('El código de recuperación no es válido.');
+      if (newPass.length < 4) return alert('La nueva contraseña debe tener al menos 4 caracteres.');
+
+      const email = (recoveryTargetRecord.email || '').toLowerCase();
+      const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
+      const key = Object.keys(approvedLocal).find(k => (approvedLocal[k].email || '').toLowerCase() === email);
+      if (key) {
+        approvedLocal[key].pass = newPass;
+        localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
+      }
+
+      alert(`✅ ¡Contraseña actualizada!\nTu usuario es: ${recoveryTargetRecord.username}\nYa puedes iniciar sesión.`);
+      document.getElementById('celLoginUser').value = recoveryTargetRecord.username;
+      document.getElementById('celRecCode').value = '';
+      document.getElementById('celRecNewPass').value = '';
+      switchCeliderAuthTab('login');
+    }
 
     const DISTRICT_QUALIFIED_KEY = 'celider_district_qualified_v1';
     const DISTRICT_REPORT_URL_KEY = 'celider_district_report_sheet_url';
@@ -2375,8 +2563,10 @@
     function switchCeliderAuthTab(tab) {
       document.getElementById('tabBtnLoginCelider').classList.toggle('active', tab === 'login');
       document.getElementById('tabBtnRegCelider').classList.toggle('active', tab === 'register');
+      document.getElementById('tabBtnRecCelider').classList.toggle('active', tab === 'recover');
       document.getElementById('formCeliderLogin').style.display = tab === 'login' ? 'block' : 'none';
       document.getElementById('formCeliderRegister').style.display = tab === 'register' ? 'block' : 'none';
+      document.getElementById('formCeliderRecover').style.display = tab === 'recover' ? 'block' : 'none';
     }
 
     function switchPortalSubtab(sub) {
@@ -2417,7 +2607,7 @@
       } else {
         document.getElementById('celiderLoggedHeader').textContent = pendingUnlockAfterCeliderLogin
           ? 'Inicia sesión con tu cuenta administradora CELIDER para dar el visto bueno o reabrir el acta'
-          : 'Inicia sesión o solicita tu cuenta del equipo distrital';
+          : 'Inicia sesión, solicita tu cuenta o recupera acceso por correo';
       }
     }
 
@@ -2488,20 +2678,24 @@
     }
 
     async function submitCeliderRegister() {
-      const name = document.getElementById('celRegName').value.trim();
+      const fn = document.getElementById('celRegFirstName').value.trim();
+      const ln = document.getElementById('celRegLastName').value.trim();
+      const name = `${fn} ${ln}`.trim();
       const email = document.getElementById('celRegEmail').value.trim();
       const cargo = document.getElementById('celRegCargo').value.trim() || 'Voluntario Distrital';
-      const user = document.getElementById('celRegUser').value.trim().replace(/\s+/g, '');
+      let user = document.getElementById('celRegUser').value.trim().replace(/\s+/g, '');
+      if (!user && (fn || ln)) user = buildThreeLetterHyphenUser(fn, ln);
       const pass = document.getElementById('celRegPass').value.trim();
 
-      if (!name || !email || !user || !pass) return alert('Completa todos los campos.');
+      if (!fn || !ln || !email || !user || !pass) return alert('Completa nombre, apellido, correo, usuario y contraseña.');
+      if (!user.includes('-')) return alert('El usuario debe llevar guion separando las 3 primeras letras y el apellido (ej. mar-valdez).');
       if (pass.length < 4) return alert('La contraseña debe tener al menos 4 caracteres.');
 
       const btn = document.getElementById('btnSubmitCelReg');
       btn.disabled = true;
       btn.textContent = 'Enviando solicitud...';
 
-      const pendingObj = { username: user, fullName: name, email, cargo, pass };
+      const pendingObj = { username: user, fullName: name, email, cargo, pass, emailVerified: pendingEmailVerified };
       const pendingList = JSON.parse(localStorage.getItem(LOCAL_PENDING_KEY) || '[]');
       if (!pendingList.some(p => p.username.toLowerCase() === user.toLowerCase())) {
         pendingList.push(pendingObj);
@@ -2513,14 +2707,18 @@
         await res.json();
       } catch (e) {}
 
-      alert('✅ Solicitud enviada. Tu cuenta quedará activa en cuanto la Presidencia Distrital de CELIDER 01-03 la apruebe.');
-      document.getElementById('celRegName').value = '';
+      alert(`✅ Solicitud enviada.\nUsuario con guion: ${user}\nCorreo vinculado: ${email}\nQuedará activa en cuanto la Presidencia Distrital la apruebe.`);
+      document.getElementById('celRegFirstName').value = '';
+      document.getElementById('celRegLastName').value = '';
       document.getElementById('celRegEmail').value = '';
       document.getElementById('celRegUser').value = '';
       document.getElementById('celRegPass').value = '';
+      document.getElementById('celRegVerifyCode').value = '';
+      document.getElementById('emailVerifyBox').style.display = 'none';
+      pendingEmailVerified = false;
       switchCeliderAuthTab('login');
       btn.disabled = false;
-      btn.textContent = 'Enviar Solicitud de Cuenta';
+      btn.textContent = 'Confirmar y Enviar Solicitud';
     }
 
     function toggleChangePassBox() {
@@ -3848,6 +4046,13 @@
     function closeFullscreenClock() { document.getElementById('fsOverlay').classList.remove('open'); }
 
     let sessSec = 0, sessInterval = null;
+    function syncSessionClockDisplays(digitsStr) {
+      const dEl = document.getElementById('sessionDigits');
+      const cEl = document.getElementById('sessionCompactDigits');
+      if (dEl) dEl.textContent = digitsStr;
+      if (cEl) cEl.textContent = digitsStr;
+    }
+
     function iniciarSesionGeneral() {
       document.getElementById('sessionStatusTag').textContent = 'Sesión en curso';
       document.getElementById('sessionNote').textContent = 'Sesión parlamentaria activa';
@@ -3858,9 +4063,10 @@
         const h = String(Math.floor(sessSec / 3600)).padStart(2, '0');
         const m = String(Math.floor((sessSec % 3600) / 60)).padStart(2, '0');
         const s = String(sessSec % 60).padStart(2, '0');
-        document.getElementById('sessionDigits').textContent = `${h}:${m}:${s}`;
+        syncSessionClockDisplays(`${h}:${m}:${s}`);
       }, 1000);
     }
+
     function finalizarSesionGeneral() {
       clearInterval(sessInterval); sessInterval = null;
       document.getElementById('sessionStatusTag').textContent = 'Finalizada';
@@ -3890,11 +4096,13 @@
       const mEl = document.getElementById('heroCommissionDisplay');
       const pEl = document.getElementById('heroPresDisplay');
       const sEl = document.getElementById('heroScheduleDisplay');
+      const csEl = document.getElementById('sessionCompactSchedule');
 
       if (cEl) cEl.textContent = centerText;
       if (mEl) mEl.textContent = `Comisión: ${comText}`;
       if (pEl) pEl.textContent = `Presidencia: ${presText}`;
       if (sEl) sEl.textContent = `Horario: ${startText}${endText}`;
+      if (csEl) csEl.textContent = `Inicio: ${startText}${endText}`;
       updateTopicPreview();
     }
 
@@ -4461,4 +4669,4 @@
     }
   </script>
 </body>
-</html>
+</html>      
