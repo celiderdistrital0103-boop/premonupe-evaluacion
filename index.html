@@ -23,7 +23,7 @@
       --status-green: #16a34a;
       --status-red: #dc2626;
       --status-amber: #d97706;
-      --sidebar-w: 248px;
+      --sidebar-w: 256px;
     }
 
     * {
@@ -59,29 +59,51 @@
     }
 
     .sidebar-brand {
-      padding: 1.15rem 1rem 1rem;
+      padding: 1.1rem 1rem 0.95rem;
       border-bottom: 1px solid rgba(117, 213, 204, 0.2);
     }
 
-    .sidebar-brand-top { display: flex; align-items: center; gap: 0.6rem; }
+    .sidebar-brand-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem;
+    }
 
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: var(--inst-blue);
-      border: 1.5px solid var(--aqua);
-      color: var(--aqua);
-      font-weight: 800;
-      font-size: 0.85rem;
+    .sidebar-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+
+    .brand-logo-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--white);
+      color: var(--prussian);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      border: 1px solid rgba(117, 213, 204, 0.5);
     }
 
-    .sidebar-brand-title { font-size: 0.84rem; font-weight: 800; color: var(--white); line-height: 1.25; }
-    .sidebar-brand-sub { font-size: 0.68rem; color: var(--pale-turq); margin-top: 0.3rem; }
+    .admin-pill-badge {
+      background: rgba(16, 91, 145, 0.85);
+      color: var(--aqua);
+      border: 1px solid rgba(117, 213, 204, 0.4);
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      padding: 0.18rem 0.45rem;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-brand-title { font-size: 0.83rem; font-weight: 800; color: var(--white); line-height: 1.2; }
+    .sidebar-brand-sub { font-size: 0.67rem; color: var(--pale-turq); margin-top: 0.35rem; line-height: 1.3; }
 
     .sidebar-section-label {
       font-size: 0.64rem;
@@ -144,25 +166,80 @@
 
     .workspace-column { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 
-    /* ================= BARRA SUPERIOR ================= */
+    /* ================= BARRA SUPERIOR + HEADER ESTILO REFERENCIAL ================= */
     .top-utility-bar {
       background: var(--white);
       color: var(--prussian);
-      padding: 0.65rem 1.3rem;
+      padding: 0.55rem 1.3rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.65rem;
-      font-size: 0.8rem;
+      gap: 0.6rem;
+      font-size: 0.78rem;
       border-bottom: 1px solid var(--border-soft);
       position: sticky;
       top: 0;
       z-index: 500;
     }
 
-    .header-title-block h1 { font-size: 0.96rem; font-weight: 800; color: var(--prussian); line-height: 1.2; }
+    .header-identity-strip {
+      background: var(--white);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0.62rem 1.3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .header-title-block h1 { font-size: 0.98rem; font-weight: 800; color: var(--prussian); line-height: 1.2; }
     .header-title-block p { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.1rem; }
+
+    .header-right-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--prussian);
+    }
+
+    .header-clock-chip {
+      background: var(--slate-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 0.32rem 0.65rem;
+      font-weight: 600;
+      color: var(--prussian);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .header-notif-btn {
+      position: relative;
+      background: var(--ice-blue);
+      border: 1px solid var(--border-soft);
+      color: var(--prussian);
+      border-radius: 8px;
+      padding: 0.34rem 0.65rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .header-profile-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--slate-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 0.28rem 0.68rem;
+      cursor: pointer;
+      text-align: left;
+    }
 
     .status-indicators { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 
@@ -212,7 +289,7 @@
     .context-hero-strip {
       background: linear-gradient(90deg, var(--prussian) 0%, var(--inst-blue) 100%);
       color: var(--white);
-      padding: 0.85rem 1.3rem;
+      padding: 0.8rem 1.3rem;
       border-bottom: 1px solid var(--border-soft);
     }
 
@@ -315,7 +392,7 @@
     .timers-wrapper {
       background: var(--slate-bg);
       color: var(--prussian);
-      padding: 0.85rem 1.3rem 1.1rem;
+      padding: 0.85rem 1.3rem 1.05rem;
       border-bottom: 1px solid var(--border-soft);
     }
 
@@ -487,34 +564,6 @@
 
     /* ================= CONTENEDOR PRINCIPAL Y PESTAÑAS ================= */
     .main-container { max-width: 1440px; margin: 1.05rem auto; padding: 0 1.25rem; width: 100%; }
-
-    .tabs-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.55rem;
-      background: var(--white);
-      padding: 0.48rem;
-      border-radius: 10px;
-      border: 1px solid var(--border-soft);
-      margin-bottom: 1.05rem;
-    }
-
-    @media (max-width: 850px) { .tabs-bar { grid-template-columns: repeat(2, 1fr); } }
-
-    .tab-btn {
-      background: var(--ice-blue);
-      color: var(--prussian);
-      border: 1px solid var(--border-soft);
-      padding: 0.6rem 0.78rem;
-      border-radius: 8px;
-      font-size: 0.79rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .tab-btn:hover { background: var(--pale-turq); }
-    .tab-btn.active { background: var(--inst-blue); color: var(--white); border-color: var(--inst-blue); }
 
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
@@ -731,7 +780,7 @@
     }
 
     @media (max-width: 768px) {
-      .top-utility-bar { padding: 0.55rem 0.85rem; }
+      .top-utility-bar, .header-identity-strip { padding: 0.55rem 0.85rem; }
       .utility-actions .btn { padding: 0.38rem 0.58rem; font-size: 0.74rem; }
       .main-container { padding: 0 0.75rem; }
       .panel-card { padding: 0.95rem; }
@@ -744,15 +793,31 @@
   <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleMobileSidebar(false)"></div>
 
   <div class="app-shell">
-    <!-- MENÚ LATERAL -->
+    <!-- MENÚ LATERAL AZUL PRUSIANO CON LOGO INSTITUCIONAL -->
     <aside class="sidebar-nav" id="sidebarNav">
       <div>
         <div class="sidebar-brand">
           <div class="sidebar-brand-top">
-            <span class="brand-mark">PM</span>
-            <div class="sidebar-brand-title">PRE-MONUPE | CONTROL Y GESTIÓN</div>
+            <div class="sidebar-brand-left">
+              <span class="brand-logo-box" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#082F4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 10h18" />
+                  <path d="M5 10v8" />
+                  <path d="M9 10v8" />
+                  <path d="M15 10v8" />
+                  <path d="M19 10v8" />
+                  <path d="M2 20h20" />
+                  <path d="M12 3 2 10h20L12 3Z" />
+                </svg>
+              </span>
+              <div>
+                <div class="sidebar-brand-title">PRE-MONUPE</div>
+                <div style="font-size:0.65rem; font-weight:700; color:var(--aqua); letter-spacing:0.6px;">EVALUACIONES</div>
+              </div>
+            </div>
+            <span class="admin-pill-badge">ADMIN</span>
           </div>
-          <div class="sidebar-brand-sub">Distrito Educativo 01-03 • Barahona, Rep. Dom.</div>
+          <div class="sidebar-brand-sub">Gestión, seguimiento y evaluación de Modelos de Naciones Unidas • Distrito 01-03, Barahona</div>
         </div>
 
         <div class="sidebar-section-label">Módulos de Gestión</div>
@@ -774,7 +839,7 @@
       </div>
 
       <div class="sidebar-footer">
-        <div>Control, seguimiento y evaluación de modelos escolares.</div>
+        <div>PRE-MONUPE | CONTROL Y GESTIÓN • Distrito 01-03</div>
       </div>
     </aside>
 
@@ -783,13 +848,6 @@
       <header class="top-utility-bar">
         <div class="status-indicators">
           <button class="mobile-menu-toggle" onclick="toggleMobileSidebar()">☰ Menú</button>
-          <div class="header-title-block">
-            <h1>Panel de administración</h1>
-            <p>Centro de control, seguimiento y evaluación de los Modelos de Naciones Unidas del Distrito Educativo 01-03</p>
-          </div>
-        </div>
-
-        <div class="status-indicators">
           <span class="room-pill" id="roomCodeBadge" onclick="openRoomHub()">SALA: MON-0000</span>
           <button class="sync-status-btn" id="syncStatusBtn" onclick="syncNowManual()" title="Rojo = Sincronizando / Verde = Todo sincronizado">
             <span class="led"></span>
@@ -803,7 +861,6 @@
           <button class="btn btn-frosted" onclick="openVotingModal()">🗳 Votación</button>
           <button class="btn btn-outline-light" onclick="openModal('mageacGuideModal')">📖 Guía MAGEAC</button>
           <button class="btn btn-outline-light" onclick="openLogModal()">📜 Bitácora</button>
-          <button class="btn btn-outline-light" onclick="openLoginModal()">👤 Mi Perfil</button>
           <button class="btn btn-outline-light" onclick="exportarJSON()">⬇ JSON</button>
           <label class="btn btn-outline-light" style="cursor:pointer;">
             ⬆ Subir JSON
@@ -811,6 +868,29 @@
           </label>
         </div>
       </header>
+
+      <!-- CABECERA SUPERIOR CON FECHA, HORA, NOTIFICACIONES Y PERFIL -->
+      <div class="header-identity-strip">
+        <div class="header-title-block">
+          <h1>PRE-MONUPE | CONTROL Y GESTIÓN</h1>
+          <p>Sistema de control, seguimiento y evaluación de Modelos de Naciones Unidas — Distrito Educativo 01-03, Barahona</p>
+        </div>
+
+        <div class="header-right-cluster">
+          <span class="header-clock-chip" id="topDateDisplay">📅 —</span>
+          <span class="header-clock-chip" id="topClockDisplay">🕒 --:--:--</span>
+          <button type="button" class="header-notif-btn" onclick="openCeliderPortal()" title="Ver archivo y solicitudes">
+            🔔 <span id="topNotifCount">0</span>
+          </button>
+          <button type="button" class="header-profile-chip" onclick="openLoginModal()">
+            <span style="width:26px; height:26px; border-radius:50%; background:var(--inst-blue); color:var(--aqua); display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:0.75rem;" id="topUserInitial">U</span>
+            <div>
+              <div style="font-weight:700; font-size:0.76rem; color:var(--prussian);" id="topUserName">Configurar Perfil</div>
+              <div style="font-size:0.65rem; color:var(--text-muted);" id="topUserRole">Mesa Directiva</div>
+            </div>
+          </button>
+        </div>
+      </div>
 
       <!-- FRANJA CONTEXTUAL REAL (CENTRO EDUCATIVO, COMISIÓN Y MESA) -->
       <section class="context-hero-strip">
@@ -843,12 +923,94 @@
           </div>
         </div>
       </section>
+      <!-- 1. CONFIGURACIÓN DE CENTRO EDUCATIVO, COMISIÓN, TÓPICO Y MESA (ARRIBA DE LOS RELOJES) -->
+      <section style="max-width:1440px; width:100%; margin:0.95rem auto 0; padding:0 1.25rem;">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Configuración de Centro Educativo, Comisión, Tópico y Mesa Directiva</div>
+              <p class="panel-subtitle">Asigna el centro educativo y la comisión desde el inicio; el tópico permanece retráctil para ahorrar espacio.</p>
+            </div>
+            <span class="district-tag">Distrito 01-03 • Barahona</span>
+          </div>
 
-      <!-- CRONÓMETROS MAGEAC + COLA DE ORADORES + RELOJ DE SESIÓN DEBAJO DE CAUCUS -->
-      <section class="timers-wrapper">
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label>Centro Educativo / Sede *</label>
+              <input type="text" id="cfgCentro" list="centrosDistrito0103" class="field-input" placeholder="Escribe o selecciona el centro educativo..." oninput="syncMeta()" onchange="syncMeta()" />
+              <datalist id="centrosDistrito0103">
+                <option value="Politécnico Cruce de Palo Alto"></option>
+                <option value="Liceo Dr. Federico Henríquez y Carvajal"></option>
+                <option value="Liceo Prof. Juan Bosch"></option>
+                <option value="Politécnico Cristo Rey"></option>
+                <option value="Colegio Divina Pastora"></option>
+                <option value="Liceo José A. Robert"></option>
+                <option value="Politécnico Fello Suberví"></option>
+                <option value="Liceo Francisco Amadís Peña"></option>
+                <option value="Centro Educativo Villa Central"></option>
+                <option value="Liceo Secundario El Peñón"></option>
+                <option value="Liceo Secundario Fundación"></option>
+                <option value="Liceo Secundario Pescadería"></option>
+                <option value="Liceo Secundario Jaquimeyes"></option>
+                <option value="Liceo Secundario Palo Alto"></option>
+              </datalist>
+            </div>
+            <div class="field-group">
+              <label>Comisión / Comité Oficial *</label>
+              <select id="cfgComision" class="field-input" onchange="onCommissionChange()">
+                <option value="Asamblea General de las Naciones Unidas (AG)">1. Asamblea General de las Naciones Unidas (AG)</option>
+                <option value="Organización Mundial de la Salud (OMS)">2. Organización Mundial de la Salud (OMS)</option>
+                <option value="Programa de las Naciones Unidas para el Medio Ambiente (PNUMA)">3. Programa de las Naciones Unidas para el Medio Ambiente (PNUMA)</option>
+                <option value="Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura (UNESCO)">4. Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura (UNESCO)</option>
+                <option value="Consejo Económico y Social de las Naciones Unidas (ECOSOC)">5. Consejo Económico y Social de las Naciones Unidas (ECOSOC)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- TÓPICO RETRÁCTIL Y EXPANDIBLE -->
+          <div class="collapsible-box" style="margin-bottom:0.65rem;">
+            <div class="collapsible-header">
+              <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--prussian);">Tópico Oficial de la Comisión (Retráctil)</span>
+              <button type="button" class="btn btn-frosted" style="padding:0.22rem 0.55rem; font-size:0.71rem;" id="btnToggleTopicBox" onclick="toggleTopicCollapsible()">▾ Expandir / Editar Tópico</button>
+            </div>
+            <div class="collapsible-preview" id="topicPreviewSummary"></div>
+            <div class="collapsible-body" id="topicExpandedBody">
+              <textarea id="cfgTopico" rows="2" class="field-input" style="resize:vertical;" oninput="syncMeta()"></textarea>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(215px, 1fr)); gap:0.75rem;">
+            <div class="field-group" style="margin:0;">
+              <label>Presidencia de Mesa *</label>
+              <input type="text" id="cfgPres" class="field-input" placeholder="Nombre del Presidente/a" oninput="syncMeta()" />
+            </div>
+            <div class="field-group" style="margin:0;">
+              <label>Vicepresidencia *</label>
+              <input type="text" id="cfgVice" class="field-input" placeholder="Nombre del Vicepresidente/a" oninput="syncMeta()" />
+            </div>
+            <div class="field-group" style="margin:0;">
+              <label>Secretaría / Relatoría *</label>
+              <input type="text" id="cfgRelator" class="field-input" placeholder="Nombre del Secretario/a" oninput="syncMeta()" />
+            </div>
+            <div class="field-group" style="margin:0;">
+              <label>Cantidad de Delegados</label>
+              <div style="display:flex; gap:0.45rem;">
+                <input type="number" id="cfgCantidad" class="field-input" value="15" min="1" max="60" />
+                <button class="btn btn-azure" onclick="aplicarFilas()">Aplicar Filas</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PANEL RETRÁCTIL DE CRONÓMETROS MAGEAC, ORADORES Y RELOJ DE SESIÓN DEBAJO DE CAUCUS -->
+      <section class="timers-wrapper" style="margin-top:0.95rem;">
         <div class="timers-header">
           <div class="timers-header-title">Cronómetros Parlamentarios Oficiales y Lista de Oradores en Vivo <span style="font-size:0.7rem; font-weight:500; color:var(--text-muted);">(Atajo: Barra Espaciadora inicia/pausa discurso)</span></div>
-          <button class="btn btn-outline-light" style="padding:0.28rem 0.65rem; font-size:0.74rem;" onclick="toggleTimersBody()">Ocultar / Mostrar Cronómetros</button>
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <button class="btn btn-outline-light" style="padding:0.28rem 0.65rem; font-size:0.74rem;" id="btnCollapseAllPanels" onclick="toggleAllCollapsiblePanels()">▴ / ▾ Retraer o Expandir Paneles</button>
+            <button class="btn btn-outline-light" style="padding:0.28rem 0.65rem; font-size:0.74rem;" id="btnToggleTimersSection" onclick="toggleTimersBody()">▴ Contraer Relojes</button>
+          </div>
         </div>
 
         <div class="timers-grid" id="timersBody">
@@ -914,9 +1076,9 @@
               </div>
               <div class="mageac-middle">
                 <select id="caucusTypeSelect" class="mageac-select">
-                  <option value="Consulta Oficiosa Moderada">Consulta Oficiosa Moderada</option>
-                  <option value="Consulta Oficiosa Simple">Consulta Oficiosa Simple</option>
-                  <option value="Tiempo de Redacción de Anteproyecto">Redacción de Anteproyecto</option>
+                  <option value="Consulta de oficios moderados">Consulta de oficios moderados</option>
+                  <option value="Consulta de oficios regulares">Consulta de oficios regulares</option>
+                  <option value="Tiempo de redacción de anteproyecto">Tiempo de redacción de anteproyecto</option>
                 </select>
                 <div class="custom-time-box">
                   <span>TIEMPO:</span>
@@ -974,97 +1136,16 @@
           </div>
         </div>
       </section>
+
+      <!-- ÁREA PRINCIPAL DE MÓDULOS (NAVEGACIÓN POR MENÚ LATERAL, SIN BARRA HORIZONTAL) -->
       <main class="main-container">
         <div class="locked-banner" id="lockedActaBanner">
           <span>🔒 EVALUACIÓN FINALIZADA Y ARCHIVADA EN CELIDER 01-03 — Las notas están bloqueadas. Solo un miembro logueado de CELIDER puede reabrirla.</span>
           <button class="btn btn-azure" style="padding:0.3rem 0.7rem; font-size:0.75rem;" onclick="requestUnlockActa()">🔓 Reabrir con Cuenta CELIDER</button>
         </div>
 
-        <nav class="tabs-bar">
-          <button class="tab-btn active" onclick="switchTab(0)">1. Mesa, Pase de Lista y Oradores</button>
-          <button class="tab-btn" onclick="switchTab(1)">2. Evaluación Manual Oficial (100 pts)</button>
-          <button class="tab-btn" onclick="switchTab(2)">3. Ranking, Diplomas y Finalizar</button>
-          <button class="tab-btn" onclick="switchTab(3)">4. Google Sheets Oficial y WhatsApp</button>
-        </nav>
-
-        <!-- PESTAÑA 1: MESA Y PASE DE LISTA -->
+        <!-- MÓDULO 1: PASE DE LISTA Y ORADORES -->
         <section class="tab-panel active" id="tab0">
-          <div class="panel-card" style="margin-bottom:1.05rem;">
-            <div class="panel-header">
-              <div>
-                <div class="panel-title">Configuración de Mesa Directiva, Comisión y Tópico</div>
-                <p class="panel-subtitle">Selecciona o escribe el centro educativo, elige la comisión y despliega el tópico solo cuando lo necesites.</p>
-              </div>
-              <span class="district-tag">Distrito 01-03 • Barahona</span>
-            </div>
-            <div class="form-grid-2">
-              <div class="field-group">
-                <label>Centro Educativo / Sede *</label>
-                <input type="text" id="cfgCentro" list="centrosDistrito0103" class="field-input" placeholder="Escribe o selecciona el centro educativo..." oninput="syncMeta()" onchange="syncMeta()" />
-                <datalist id="centrosDistrito0103">
-                  <option value="Politécnico Cruce de Palo Alto"></option>
-                  <option value="Liceo Dr. Federico Henríquez y Carvajal"></option>
-                  <option value="Liceo Prof. Juan Bosch"></option>
-                  <option value="Politécnico Cristo Rey"></option>
-                  <option value="Colegio Divina Pastora"></option>
-                  <option value="Liceo José A. Robert"></option>
-                  <option value="Politécnico Fello Suberví"></option>
-                  <option value="Liceo Francisco Amadís Peña"></option>
-                  <option value="Centro Educativo Villa Central"></option>
-                  <option value="Liceo Secundario El Peñón"></option>
-                  <option value="Liceo Secundario Fundación"></option>
-                  <option value="Liceo Secundario Pescadería"></option>
-                  <option value="Liceo Secundario Jaquimeyes"></option>
-                  <option value="Liceo Secundario Palo Alto"></option>
-                </datalist>
-              </div>
-              <div class="field-group">
-                <label>Comisión / Comité Oficial *</label>
-                <select id="cfgComision" class="field-input" onchange="onCommissionChange()">
-                  <option value="Asamblea General de las Naciones Unidas (AG)">1. Asamblea General de las Naciones Unidas (AG)</option>
-                  <option value="Organización Mundial de la Salud (OMS)">2. Organización Mundial de la Salud (OMS)</option>
-                  <option value="Programa de las Naciones Unidas para el Medio Ambiente (PNUMA)">3. Programa de las Naciones Unidas para el Medio Ambiente (PNUMA)</option>
-                  <option value="Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura (UNESCO)">4. Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura (UNESCO)</option>
-                  <option value="Consejo Económico y Social de las Naciones Unidas (ECOSOC)">5. Consejo Económico y Social de las Naciones Unidas (ECOSOC)</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- TÓPICO RETRÁCTIL Y EXPANDIBLE -->
-            <div class="collapsible-box">
-              <div class="collapsible-header">
-                <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--prussian);">Tópico Oficial de la Comisión (Retráctil)</span>
-                <button type="button" class="btn btn-frosted" style="padding:0.22rem 0.55rem; font-size:0.71rem;" id="btnToggleTopicBox" onclick="toggleTopicCollapsible()">▾ Expandir / Editar Tópico</button>
-              </div>
-              <div class="collapsible-preview" id="topicPreviewSummary"></div>
-              <div class="collapsible-body" id="topicExpandedBody">
-                <textarea id="cfgTopico" rows="2" class="field-input" style="resize:vertical;" oninput="syncMeta()"></textarea>
-              </div>
-            </div>
-
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.78rem;">
-              <div class="field-group">
-                <label>Presidencia de Mesa *</label>
-                <input type="text" id="cfgPres" class="field-input" placeholder="Nombre del Presidente/a" oninput="syncMeta()" />
-              </div>
-              <div class="field-group">
-                <label>Vicepresidencia *</label>
-                <input type="text" id="cfgVice" class="field-input" placeholder="Nombre del Vicepresidente/a" oninput="syncMeta()" />
-              </div>
-              <div class="field-group">
-                <label>Secretaría / Relatoría *</label>
-                <input type="text" id="cfgRelator" class="field-input" placeholder="Nombre del Secretario/a" oninput="syncMeta()" />
-              </div>
-              <div class="field-group">
-                <label>Cantidad de Delegados</label>
-                <div style="display:flex; gap:0.45rem;">
-                  <input type="number" id="cfgCantidad" class="field-input" value="15" min="1" max="60" />
-                  <button class="btn btn-azure" onclick="aplicarFilas()">Aplicar Filas</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
           <div class="panel-card">
             <div class="panel-header">
               <div>
@@ -1121,7 +1202,7 @@
           </div>
         </section>
 
-        <!-- PESTAÑA 2: MATRIZ OFICIAL -->
+        <!-- MÓDULO 2: MATRIZ OFICIAL -->
         <section class="tab-panel" id="tab1">
           <div class="panel-card">
             <div class="panel-header">
@@ -1169,7 +1250,7 @@
           </div>
         </section>
 
-        <!-- PESTAÑA 3: RANKING, DIPLOMAS Y FINALIZAR EVALUACIÓN -->
+        <!-- MÓDULO 3: RANKING, DIPLOMAS Y FINALIZAR EVALUACIÓN -->
         <section class="tab-panel" id="tab2">
           <div class="panel-card">
             <div class="panel-header">
@@ -1180,6 +1261,10 @@
                 </p>
               </div>
               <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                <label class="speaker-check-box" style="margin:0;">
+                  <input type="checkbox" id="filterOnlyMonupeII" onchange="renderRanking()" />
+                  <span>Solo los que pasan a MONUPE II</span>
+                </label>
                 <button class="btn btn-frosted" onclick="openBatchDiplomasWindow()">🎓 Imprimir Todos los Premiados</button>
                 <button class="btn btn-azure" id="btnFinalizeArchive" onclick="finalizeAndUploadArchive()">🏁 Finalizar Evaluación y Subir</button>
               </div>
@@ -1210,13 +1295,13 @@
           </div>
         </section>
 
-        <!-- PESTAÑA 4: GOOGLE SHEETS OFICIAL Y WHATSAPP -->
+        <!-- MÓDULO 4: GOOGLE SHEETS OFICIAL Y WHATSAPP -->
         <section class="tab-panel" id="tab3">
           <div class="panel-card">
             <div class="panel-header">
               <div>
                 <div class="panel-title">Generación de Acta Oficial en Google Sheets y Enlace Compartible</div>
-                <p class="panel-subtitle">Exportación de resultados de la sala y difusión rápida con coordinación.</p>
+                <p class="panel-subtitle">Exportación de resultados de la sala y envío por WhatsApp con el nombre completo de quienes pasan a MONUPE II.</p>
               </div>
               <span class="district-tag">Formato Oficial Distrito 01-03</span>
             </div>
@@ -1241,11 +1326,11 @@
               </div>
 
               <div style="background:var(--slate-bg); border:1px solid var(--border-soft); border-left:4px solid var(--inst-blue); border-radius:8px; padding:1.1rem;">
-                <strong style="font-size:0.9rem; color:var(--prussian);">Resumen Rápido por WhatsApp</strong>
+                <strong style="font-size:0.9rem; color:var(--prussian);">Resumen por WhatsApp (Clasificados a MONUPE II)</strong>
                 <p style="font-size:0.78rem; color:var(--text-muted); margin:0.45rem 0 0.9rem;">
-                  Envía el resumen de resultados, menciones y clasificados de esta sala al grupo de Coordinación Distrital (incluye el link del Google Sheet si ya lo generaste).
+                  Envía por WhatsApp el <strong>nombre completo</strong> exclusivamente de quienes fueron marcados con <strong>SÍ - PASE A MONUPE II</strong> (y el enlace de Google Sheets si ya lo generaste).
                 </p>
-                <button class="btn btn-frosted" onclick="enviarWhatsApp()">Compartir Resultados por WhatsApp</button>
+                <button class="btn btn-frosted" onclick="enviarWhatsApp()">Compartir Clasificados por WhatsApp</button>
               </div>
             </div>
           </div>
@@ -1585,13 +1670,13 @@
       <div class="form-grid-2">
         <div class="field-group">
           <label>Moción o Documento a Votar</label>
-          <input type="text" id="voteTopicInput" class="field-input" placeholder="Ej. Consulta Oficiosa Moderada (10 min / 1 min)" />
+          <input type="text" id="voteTopicInput" class="field-input" placeholder="Ej. Consulta de oficios moderados (10 min / 1 min)" />
         </div>
         <div class="field-group">
-          <label>Tipo de Mayoría Requerida (Según MAGEAC)</label>
+          <label>Tipo de Mayoría Requerida (Según Hoja de Mociones)</label>
           <select id="voteMajorityType" class="field-input" onchange="recalculateLiveVote()">
-            <option value="simple">Mayoría Simple (50% + 1 de presentes)</option>
-            <option value="qualified">Mayoría Calificada (2/3 de presentes)</option>
+            <option value="simple">Mayoría simple</option>
+            <option value="qualified">2/3 de la mayoría</option>
           </select>
         </div>
       </div>
@@ -1668,137 +1753,89 @@
     </div>
   </div>
 
-  <!-- MODAL 0: GUÍA RÁPIDA MAGEAC -->
+  <!-- MODAL 0: GUÍA RÁPIDA MAGEAC (HOJA DE MOCIONES Y PUNTOS OFICIALES) -->
   <div class="modal-box" id="mageacGuideModal">
-    <div class="modal-content wide">
+    <div class="modal-content xl">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-        <h3 style="color:var(--prussian);">Guía Rápida MAGEAC — Puntos, Mociones y Guiones de Mesa</h3>
+        <h3 style="color:var(--prussian);">Hoja de Mociones, Puntos, Ceder el Tiempo y Documentación</h3>
         <button class="btn btn-frosted" onclick="closeModal('mageacGuideModal')">✕ Cerrar</button>
       </div>
 
-      <div class="guide-section-title">1. Puntos Parlamentarios (Intervenciones de Procedimiento / No se votan)</div>
+      <div class="guide-section-title">1. Mociones Parlamentarias</div>
       <div class="table-container" style="margin-top:0;">
         <table>
           <thead>
             <tr>
-              <th>Punto</th>
-              <th>Cuándo procede</th>
-              <th>¿Interrumpe al orador?</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Punto de Privilegio Personal</strong></td>
-              <td>Incomodidad física que impide participar (no se escucha, calor, necesidad de salir).</td>
-              <td>Sí, si es urgente (audibilidad).</td>
-            </tr>
-            <tr>
-              <td><strong>Punto de Orden</strong></td>
-              <td>Cuando la Mesa o una delegación comete un error de procedimiento según el MAGEAC.</td>
-              <td>No (salvo falta grave).</td>
-            </tr>
-            <tr>
-              <td><strong>Punto de Duda Parlamentaria</strong></td>
-              <td>Para preguntar a la Mesa sobre el funcionamiento del reglamento o estado del debate.</td>
-              <td>No.</td>
-            </tr>
-            <tr>
-              <td><strong>Punto de Información</strong></td>
-              <td>Pregunta breve a un delegado que acaba de concluir su discurso (si cedió el tiempo a preguntas).</td>
-              <td>No.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="guide-section-title">2. Mociones Parlamentarias (En orden de precedencia / Se someten a votación)</div>
-      <div class="table-container" style="margin-top:0;">
-        <table>
-          <thead>
-            <tr>
-              <th>Orden</th>
               <th>Moción</th>
-              <th>Mayoría Requerida</th>
-              <th>Oradores A Favor / En Contra</th>
+              <th>Debate / Oradores</th>
+              <th>Mayoría</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td><strong>1°</strong></td>
-              <td><strong>Moción para Levantar / Suspender la Sesión</strong> (Receso / Almuerzo / Cierre del día)</td>
-              <td>Mayoría Simple</td>
-              <td>Ninguno (Votación directa)</td>
-            </tr>
-            <tr>
-              <td><strong>2°</strong></td>
-              <td><strong>Moción para Cerrar el Debate</strong> (Pasar inmediatamente a votación de resoluciones)</td>
-              <td>Mayoría Calificada (2/3)</td>
-              <td>2 en contra (o 1 a favor / 1 en contra)</td>
-            </tr>
-            <tr>
-              <td><strong>3°</strong></td>
-              <td><strong>Moción para Aplazar el Debate</strong> (Posponer temporalmente el tópico en discusión)</td>
-              <td>Mayoría Simple</td>
-              <td>1 a favor / 1 en contra</td>
-            </tr>
-            <tr>
-              <td><strong>4°</strong></td>
-              <td><strong>Moción para Consulta Oficiosa Moderada</strong> (Especificar tiempo total, por orador y subtema)</td>
-              <td>Mayoría Simple</td>
-              <td>Ninguno (Votación directa)</td>
-            </tr>
-            <tr>
-              <td><strong>5°</strong></td>
-              <td><strong>Moción para Consulta Oficiosa Simple</strong> (Debate informal / redacción en bloque, máx. 15–20 min)</td>
-              <td>Mayoría Simple</td>
-              <td>Ninguno (Votación directa)</td>
-            </tr>
-            <tr>
-              <td><strong>6°</strong></td>
-              <td><strong>Moción para Extender el Tiempo de Consulta Oficiosa</strong> (Ampliar caucus en curso)</td>
-              <td>Mayoría Simple</td>
-              <td>Ninguno (Votación directa)</td>
-            </tr>
-            <tr>
-              <td><strong>7°</strong></td>
-              <td><strong>Moción para Abrir la Sesión / Abrir el Debate</strong> (Dar inicio formal a la agenda)</td>
-              <td>Mayoría Simple</td>
-              <td>Ninguno (Votación directa)</td>
-            </tr>
-            <tr>
-              <td><strong>8°</strong></td>
-              <td><strong>Moción para Abrir Lista de Oradores / Fijar Tiempo de Discurso</strong></td>
-              <td>Mayoría Simple</td>
-              <td>Ninguno (Votación directa)</td>
-            </tr>
-            <tr>
-              <td><strong>9°</strong></td>
-              <td><strong>Moción para Presentar / Introducir Anteproyecto de Resolución o Enmienda</strong></td>
-              <td>Mayoría Simple</td>
-              <td>Ninguno (Votación directa)</td>
-            </tr>
-            <tr>
-              <td><strong>10°</strong></td>
-              <td><strong>Moción de División de la Cuestión / Votación Nominal</strong> (Votar cláusulas por separado)</td>
-              <td>Mayoría Simple</td>
-              <td>1 a favor / 1 en contra</td>
-            </tr>
+            <tr><td><strong>Moción para Establecer la agenda.</strong></td><td>Voto inmediato</td><td>Mayoría simple</td></tr>
+            <tr><td><strong>Moción para Establecer el tiempo de los oradores</strong></td><td>2 a favor / 2 en contra</td><td>Mayoría simple</td></tr>
+            <tr><td><strong>Moción para Interpelar a los oradores o Iniciar una sesión extraordinaria de preguntas</strong></td><td>Voto inmediato</td><td>Mayoría simple</td></tr>
+            <tr><td><strong>Moción para suspender la reunión en consultas de oficios moderados.</strong> (debe incluir tiempo definido - máx. 10 min. Y un tiempo límite para intervenir máx. 1 min.)</td><td>Voto inmediato</td><td>Mayoría simple</td></tr>
+            <tr><td><strong>Moción para suspender la reunión en Consulta de oficios regulares</strong></td><td>Voto inmediato</td><td>Mayoría simple</td></tr>
+            <tr><td><strong>Moción para suspender la reunión (próximo día o periodo de sesiones). Edición anual del modelo</strong></td><td>Voto inmediato</td><td>Mayoría simple</td></tr>
+            <tr><td><strong>Moción para aplazar la reunión (próxima sesión - almuerzo)</strong></td><td>Voto inmediato</td><td>2/3 de la mayoría</td></tr>
+            <tr><td><strong>Moción para aplazar el debate (tema en discusión)</strong></td><td>2 a favor / 2 en contra</td><td>2/3 de la mayoría</td></tr>
+            <tr><td><strong>Moción para cerrar el debate. (para votación inmediata)</strong></td><td>2 a favor / 2 en contra</td><td>2/3 de la mayoría</td></tr>
+            <tr><td><strong>Moción para iniciar una dinámica de integración</strong></td><td>Voto inmediato</td><td>Mayoría simple</td></tr>
+            <tr><td><strong>Moción para presentar al foro un proyecto de resolución o enmienda</strong></td><td>Voto inmediato</td><td>Mayoría simple</td></tr>
+            <tr><td><strong>Moción para solicitar una votación nominal</strong></td><td>Voto inmediato</td><td>Mayoría simple</td></tr>
+            <tr><td><strong>Moción para dividir la cuestión (durante la votación)</strong></td><td>2 a favor / 2 en contra</td><td>2/3 de la mayoría</td></tr>
           </tbody>
         </table>
       </div>
 
-      <div class="guide-section-title">3. Guiones Rápidos de la Presidencia</div>
-      <div class="script-card">
-        <strong>Apertura y Pase de Lista</strong>
-        "Delegaciones presentes, buenos días. Siendo las [hora], declaramos abierta la sesión de [Comisión]. Secretaría procederá con el pase de lista. Al escuchar el nombre de su país, favor levantar su placard y responder 'Presente' o 'Presente y Votando'."
-      </div>
-      <div class="script-card">
-        <strong>Moción de Apertura del Debate y Lista de Oradores</strong>
-        "Habiendo quórum para sesionar, el piso está abierto. ¿Existe alguna moción en la sala? (...) La delegación de [País] presenta una moción para abrir la sesión y la Lista de Oradores con un tiempo de [1:30] por delegación. Aquellas delegaciones a favor, favor levantar su placard."
-      </div>
-      <div class="script-card">
-        <strong>Moderación de Puntos y Mociones</strong>
-        "¿Con qué punto o moción se pone de pie la delegación de [País]? (...) La Mesa reconoce el Punto de [Orden/Duda]. Proceda."
+      <div class="form-grid-2" style="margin-top:0.5rem;">
+        <div>
+          <div class="guide-section-title">2. Puntos</div>
+          <div class="table-container" style="margin-top:0;">
+            <table>
+              <tbody>
+                <tr><td><strong>1.</strong> Punto de orden</td></tr>
+                <tr><td><strong>2.</strong> Punto de Privilegio Personal</td></tr>
+                <tr><td><strong>3.</strong> Punto de Información Parlamentaria</td></tr>
+                <tr><td><strong>4.</strong> Punto de Apelación</td></tr>
+                <tr><td><strong>5.</strong> Punto de Réplica</td></tr>
+                <tr><td><strong>6.</strong> Punto de Relevancia</td></tr>
+                <tr><td><strong>7.</strong> Punto de Competencia</td></tr>
+                <tr><td><strong>8.</strong> Estado de Emergencia</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <div class="guide-section-title">3. Ceder el Tiempo y Documentación</div>
+          <div class="table-container" style="margin-top:0; margin-bottom:0.65rem;">
+            <table>
+              <thead>
+                <tr><th>Ceder el tiempo</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>1.</strong> Otra delegación</td></tr>
+                <tr><td><strong>2.</strong> A la mesa directiva</td></tr>
+                <tr><td><strong>3.</strong> Comentarios</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-container" style="margin-top:0;">
+            <table>
+              <thead>
+                <tr><th>Documentación</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Anteproyecto de resolución</td></tr>
+                <tr><td>Proyecto de resolución</td></tr>
+                <tr><td>Resolución</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1996,12 +2033,95 @@
       btn.textContent = isOpen ? '▴ Contraer' : '▾ Expandir';
     }
 
+    function toggleTimersBody() {
+      const body = document.getElementById('timersBody');
+      const btn = document.getElementById('btnToggleTimersSection');
+      const isHidden = body.style.display === 'none';
+      body.style.display = isHidden ? 'grid' : 'none';
+      if (btn) btn.textContent = isHidden ? '▴ Contraer Relojes' : '▾ Expandir Relojes';
+    }
+
+    function toggleAllCollapsiblePanels() {
+      const topicBody = document.getElementById('topicExpandedBody');
+      const sessBody = document.getElementById('sessionClockExpandedBody');
+      const timersBody = document.getElementById('timersBody');
+      const anyExpanded = (topicBody && topicBody.classList.contains('open')) ||
+        (sessBody && sessBody.classList.contains('open')) ||
+        (timersBody && timersBody.style.display !== 'none');
+
+      if (anyExpanded) {
+        if (topicBody) topicBody.classList.remove('open');
+        if (sessBody) sessBody.classList.remove('open');
+        if (timersBody) timersBody.style.display = 'none';
+        const b1 = document.getElementById('btnToggleTopicBox');
+        const b2 = document.getElementById('btnToggleSessionClockBox');
+        const b3 = document.getElementById('btnToggleTimersSection');
+        if (b1) b1.textContent = '▾ Expandir / Editar Tópico';
+        if (b2) b2.textContent = '▾ Expandir';
+        if (b3) b3.textContent = '▾ Expandir Relojes';
+      } else {
+        if (timersBody) timersBody.style.display = 'grid';
+        if (topicBody) topicBody.classList.add('open');
+        if (sessBody) sessBody.classList.add('open');
+        const b1 = document.getElementById('btnToggleTopicBox');
+        const b2 = document.getElementById('btnToggleSessionClockBox');
+        const b3 = document.getElementById('btnToggleTimersSection');
+        if (b1) b1.textContent = '▴ Contraer Tópico';
+        if (b2) b2.textContent = '▴ Contraer';
+        if (b3) b3.textContent = '▴ Contraer Relojes';
+      }
+    }
+
     function updateTopicPreview() {
       const prev = document.getElementById('topicPreviewSummary');
       const val = (appData.meta.topico || '').trim();
       if (prev) {
         prev.textContent = val || 'Haz clic en "Expandir / Editar Tópico" para ver o escribir el tópico oficial.';
       }
+    }
+
+    function updateTopDateTime() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('es-DO', {
+        weekday: 'short',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
+      const timeStr = now.toLocaleTimeString('es-DO', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+      const dEl = document.getElementById('topDateDisplay');
+      const tEl = document.getElementById('topClockDisplay');
+      if (dEl) dEl.textContent = `📅 ${dateStr}`;
+      if (tEl) tEl.textContent = `🕒 ${timeStr}`;
+    }
+    updateTopDateTime();
+    setInterval(updateTopDateTime, 1000);
+
+    function refreshHeaderUserAndNotifs() {
+      const nameEl = document.getElementById('topUserName');
+      const roleEl = document.getElementById('topUserRole');
+      const initEl = document.getElementById('topUserInitial');
+      const notifEl = document.getElementById('topNotifCount');
+
+      const activeActor = currentMember || celiderAccount;
+      if (activeActor) {
+        const displayName = activeActor.fullName || activeActor.username || 'Integrante';
+        if (nameEl) nameEl.textContent = displayName;
+        if (roleEl) roleEl.textContent = activeActor.calidad || activeActor.cargo || 'Mesa Directiva';
+        if (initEl) initEl.textContent = displayName.trim().charAt(0).toUpperCase() || 'U';
+      } else {
+        if (nameEl) nameEl.textContent = 'Configurar Perfil';
+        if (roleEl) roleEl.textContent = 'Mesa Directiva';
+        if (initEl) initEl.textContent = 'U';
+      }
+
+      const pendingCount = Array.isArray(pendingUsersCache) ? pendingUsersCache.length : 0;
+      const totalNotifs = pendingCount + (unreadChatCount || 0);
+      if (notifEl) notifEl.textContent = String(totalNotifs);
     }
 
     function playTripleBeep() {
@@ -2060,7 +2180,7 @@
     }
     updateRoomBadges();
 
-    function getStorageKey() { return `monupe_v17_permanent_${roomId}`; }
+    function getStorageKey() { return `monupe_v18_permanent_${roomId}`; }
 
     function createEmptyDelegate(idx) {
       return {
@@ -2595,6 +2715,7 @@
       document.getElementById('celiderDashboardView').style.display = isLogged ? 'block' : 'none';
       document.getElementById('btnCeliderChangePassToggle').style.display = isLogged ? 'inline-flex' : 'none';
       document.getElementById('btnCeliderLogout').style.display = isLogged ? 'inline-flex' : 'none';
+      refreshHeaderUserAndNotifs();
 
       if (isLogged) {
         document.getElementById('celiderLoggedHeader').textContent = `Sesión activa: ${celiderAccount.fullName} — ${celiderAccount.cargo} (@${celiderAccount.username})`;
@@ -2615,6 +2736,7 @@
       celiderAccount = userObj;
       localStorage.setItem('celider_district_account', JSON.stringify(celiderAccount));
       document.getElementById('celLoginPass').value = '';
+      refreshHeaderUserAndNotifs();
       if (pendingUnlockAfterCeliderLogin) {
         pendingUnlockAfterCeliderLogin = false;
         closeModal('celiderPortalModal');
@@ -2688,7 +2810,7 @@
       const pass = document.getElementById('celRegPass').value.trim();
 
       if (!fn || !ln || !email || !user || !pass) return alert('Completa nombre, apellido, correo, usuario y contraseña.');
-      if (!user.includes('-')) return alert('El usuario debe llevar guion separando las 3 primeras letras y el apellido (ej. mar-valdez).');
+      if (!user.includes('-')) return alert('El usuario debe llevar guion separando las 3 primeras letras y el apellido.');
       if (pass.length < 4) return alert('La contraseña debe tener al menos 4 caracteres.');
 
       const btn = document.getElementById('btnSubmitCelReg');
@@ -2716,6 +2838,7 @@
       document.getElementById('celRegVerifyCode').value = '';
       document.getElementById('emailVerifyBox').style.display = 'none';
       pendingEmailVerified = false;
+      refreshHeaderUserAndNotifs();
       switchCeliderAuthTab('login');
       btn.disabled = false;
       btn.textContent = 'Confirmar y Enviar Solicitud';
@@ -2810,6 +2933,7 @@
       pendingUsersCache = mergedPending;
       activeUsersCache = mergedActive;
       document.getElementById('teamPendingBadge').textContent = pendingUsersCache.length;
+      refreshHeaderUserAndNotifs();
 
       const section = document.getElementById('pendingApprovalsSection');
       if (!celiderAccount.isAdmin || pendingUsersCache.length === 0) {
@@ -3439,6 +3563,7 @@
 
       localStorage.setItem('monupe_volunteer_profile', JSON.stringify(currentMember));
       assignMemberToMesaMeta(currentMember);
+      refreshHeaderUserAndNotifs();
       appendSessionLog(`👤 ${currentMember.fullName} (${calidad} • ${rolMesa}) ingresó a la sala`);
       saveState(true);
       closeModal('loginModal');
@@ -3835,6 +3960,7 @@
       if (isChatOpen) {
         unreadChatCount = 0;
         document.getElementById('chatUnreadBadge').style.display = 'none';
+        refreshHeaderUserAndNotifs();
         const box = document.getElementById('chatMessagesBox');
         box.scrollTop = box.scrollHeight;
       }
@@ -3894,6 +4020,7 @@
         const badge = document.getElementById('chatUnreadBadge');
         badge.textContent = unreadChatCount;
         badge.style.display = 'inline-block';
+        refreshHeaderUserAndNotifs();
       }
 
       box.innerHTML = remoteChat.map(m => `
@@ -3986,7 +4113,6 @@
     }
 
     function switchTab(idx) {
-      document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
       document.querySelectorAll('.side-nav-btn[id^="sideTab"]').forEach((b, i) => b.classList.toggle('active', i === idx));
       document.querySelectorAll('.tab-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
       if (idx === 1) renderMatrixEval();
@@ -4031,10 +4157,6 @@
     }
     function pauseClock(id) { clearInterval(clocks[id].timer); clocks[id].timer = null; }
     function resetClock(id) { pauseClock(id); clocks[id].remaining = clocks[id].defaultSec; updateClockUI(id); }
-    function toggleTimersBody() {
-      const body = document.getElementById('timersBody');
-      body.style.display = body.style.display === 'none' ? 'grid' : 'none';
-    }
     function openFullscreenClock(id) {
       activeFsClock = id;
       document.getElementById('fsModeTitle').textContent = id === 1 ? 'DISCURSO / LISTA DE ORADORES' : document.getElementById('caucusTypeSelect').value;
@@ -4438,7 +4560,10 @@
     }
 
     function renderRanking() {
-      const ranked = getSortedRankedDelegates();
+      const onlyPassed = Boolean(document.getElementById('filterOnlyMonupeII')?.checked);
+      const ranked = getSortedRankedDelegates().filter(d =>
+        !onlyPassed || d.paseMonupe === 'SÍ - PASE A MONUPE II'
+      );
       const disabledAttr = isEditingLockedNow() ? 'disabled' : '';
 
       document.getElementById('rankingTbody').innerHTML = ranked.map((d, pos) => {
@@ -4575,14 +4700,22 @@
     }
 
     function enviarWhatsApp() {
-      const ranked = getSortedRankedDelegates().slice(0, 10);
+      const passedList = getSortedRankedDelegates().filter(
+        d => d.paseMonupe === 'SÍ - PASE A MONUPE II' && (d.name || '').trim()
+      );
 
-      let msg = `*ACTA OFICIAL — MONUPE II (Distrito 01-03)*\n*Sala:* ${roomId}\n*Comisión:* ${appData.meta.comision}\n\n*Resultados Top Delegaciones:*\n`;
-      ranked.forEach((d, i) => {
-        msg += `${i + 1}. *${d.country || d.name}*: ${d.subs.total} pts (${getFinalMentionLabel(d)}) — ${d.paseMonupe}\n`;
+      if (passedList.length === 0) {
+        alert('No hay delegados marcados con "SÍ - PASE A MONUPE II" y nombre completo para enviar.');
+        return;
+      }
+
+      const centroTxt = (appData.meta.centro || '').trim() ? `*Centro:* ${appData.meta.centro.trim()}\n` : '';
+      let msg = `*CLASIFICADOS A MONUPE II — DISTRITO 01-03*\n${centroTxt}*Comisión:* ${appData.meta.comision}\n\n`;
+      passedList.forEach((d, i) => {
+        msg += `${i + 1}. *${d.name.trim()}*\n`;
       });
       if (lastGeneratedSheetUrl) {
-        msg += `\n📗 *Hoja de Cálculo Oficial (Google Sheets):*\n${lastGeneratedSheetUrl}`;
+        msg += `\n📗 *Hoja de Cálculo Oficial:*\n${lastGeneratedSheetUrl}`;
       }
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
@@ -4652,6 +4785,7 @@
     updateLockUI();
     updateQualifiedBadge();
     renderMyAccountPanel();
+    refreshHeaderUserAndNotifs();
     renderRollCall();
     renderSpeakerQueueUI();
     renderMatrixEval();
