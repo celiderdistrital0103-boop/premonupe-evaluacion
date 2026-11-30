@@ -1,4 +1,937 @@
-<!-- 1. CONFIGURACIÓN DE CENTRO EDUCATIVO, COMISIÓN, TÓPICO Y MESA (ARRIBA DE LOS RELOJES) -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRE-MONUPE | CONTROL Y GESTIÓN — Distrito 01-03</title>
+  <meta name="theme-color" content="#082F4F" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --prussian: #082F4F;
+      --inst-blue: #105B91;
+      --action-blue: #2B82D5;
+      --aqua: #75D5CC;
+      --pale-turq: #D8F2EF;
+      --ice-blue: #EAF4FF;
+      --slate-bg: #F1F6FA;
+      --white: #FFFFFF;
+      --text-muted: #627B90;
+      --border-soft: #DCE8F2;
+      --status-green: #16a34a;
+      --status-red: #dc2626;
+      --status-amber: #d97706;
+      --sidebar-w: 256px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--slate-bg);
+      color: var(--prussian);
+      padding-bottom: 4.5rem;
+    }
+
+    .app-shell { display: flex; min-height: 100vh; }
+
+    /* ================= MENÚ LATERAL AZUL PRUSIANO RETRÁCTIL ================= */
+    .sidebar-nav {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--prussian);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 600;
+      transition: width 0.22s ease, transform 0.22s ease;
+    }
+
+    .sidebar-nav.collapsed { width: 72px; }
+
+    .sidebar-nav.collapsed .sidebar-brand-text,
+    .sidebar-nav.collapsed .admin-pill-badge,
+    .sidebar-nav.collapsed .sidebar-brand-sub,
+    .sidebar-nav.collapsed .sidebar-section-label,
+    .sidebar-nav.collapsed .sidebar-footer,
+    .sidebar-nav.collapsed .nav-btn-label {
+      display: none;
+    }
+
+    .sidebar-nav.collapsed .sidebar-brand-top { justify-content: center; }
+    .sidebar-nav.collapsed .side-nav-btn { justify-content: center; padding: 0.62rem 0.4rem; }
+
+    .sidebar-brand {
+      padding: 1.1rem 1rem 0.95rem;
+      border-bottom: 1px solid rgba(117, 213, 204, 0.2);
+    }
+
+    .sidebar-brand-top { display: flex; align-items: center; justify-content: space-between; gap: 0.55rem; }
+    .sidebar-brand-left { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
+
+    .brand-logo-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--white);
+      color: var(--prussian);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(117, 213, 204, 0.5);
+    }
+
+    .admin-pill-badge {
+      background: rgba(16, 91, 145, 0.85);
+      color: var(--aqua);
+      border: 1px solid rgba(117, 213, 204, 0.4);
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      padding: 0.18rem 0.45rem;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-brand-title { font-size: 0.83rem; font-weight: 800; color: var(--white); line-height: 1.2; }
+    .sidebar-brand-sub { font-size: 0.67rem; color: var(--pale-turq); margin-top: 0.35rem; line-height: 1.3; }
+
+    .sidebar-section-label {
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.75px;
+      color: rgba(216, 242, 239, 0.65);
+      padding: 0.85rem 1rem 0.3rem;
+    }
+
+    .sidebar-menu-list { display: flex; flex-direction: column; gap: 0.22rem; padding: 0 0.6rem; }
+
+    .side-nav-btn {
+      width: 100%;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.88);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 0.58rem 0.72rem;
+      font-size: 0.79rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.15s ease;
+    }
+
+    .side-nav-btn:hover { background: rgba(16, 91, 145, 0.55); color: var(--white); }
+    .side-nav-btn.active { background: var(--inst-blue); color: var(--white); border-left: 3px solid var(--aqua); font-weight: 700; }
+
+    .sidebar-footer {
+      padding: 0.85rem 1rem 1rem;
+      border-top: 1px solid rgba(117, 213, 204, 0.16);
+      font-size: 0.69rem;
+      color: var(--pale-turq);
+    }
+
+    .mobile-menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background: #F1F5F9;
+      color: #475569;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mobile-menu-toggle:hover { background: var(--ice-blue); color: var(--prussian); border-color: var(--action-blue); }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 47, 79, 0.45);
+      z-index: 550;
+    }
+    .sidebar-backdrop.open { display: block; }
+
+    .workspace-column { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+    /* ================= BARRA SUPERIOR + HEADER ESTILO REFERENCIAL ================= */
+    .top-utility-bar {
+      background: var(--white);
+      color: var(--prussian);
+      padding: 0.55rem 1.3rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.78rem;
+      border-bottom: 1px solid var(--border-soft);
+      position: sticky;
+      top: 0;
+      z-index: 500;
+    }
+
+    .header-identity-strip {
+      background: var(--white);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0.62rem 1.3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .header-title-block h1 { font-size: 0.98rem; font-weight: 800; color: var(--prussian); line-height: 1.2; }
+    .header-title-block p { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.1rem; }
+
+    .header-right-cluster { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; font-size: 0.75rem; color: var(--prussian); }
+
+    .header-clock-chip {
+      background: var(--slate-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 0.32rem 0.65rem;
+      font-weight: 600;
+      color: var(--prussian);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .header-notif-btn {
+      background: var(--ice-blue);
+      border: 1px solid var(--border-soft);
+      color: var(--prussian);
+      border-radius: 8px;
+      padding: 0.34rem 0.65rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .header-profile-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--slate-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 0.28rem 0.68rem;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .status-indicators { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+    .room-pill {
+      background: var(--ice-blue);
+      border: 1px solid var(--border-soft);
+      color: var(--prussian);
+      padding: 0.26rem 0.68rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    .room-pill:hover { border-color: var(--action-blue); }
+
+    .sync-status-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.73rem;
+      border: none;
+      cursor: pointer;
+      color: var(--white);
+      background: var(--status-red);
+      transition: background 0.25s ease;
+    }
+    .sync-status-btn.synced { background: var(--status-green); }
+    .sync-status-btn .led { width: 8px; height: 8px; border-radius: 50%; background: var(--white); display: inline-block; }
+
+    .live-toast {
+      background: var(--pale-turq);
+      color: var(--prussian);
+      border: 1px solid var(--aqua);
+      padding: 0.24rem 0.7rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.73rem;
+      display: none;
+    }
+
+    .utility-actions { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; }
+
+    /* ================= FRANJA CONTEXTUAL REAL ================= */
+    .context-hero-strip {
+      background: linear-gradient(90deg, var(--prussian) 0%, var(--inst-blue) 100%);
+      color: var(--white);
+      padding: 0.8rem 1.3rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .context-hero-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .hero-center-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--aqua); }
+    .hero-center-name { font-size: 1.05rem; font-weight: 800; color: var(--white); margin-top: 0.12rem; }
+    .hero-commission-line { font-size: 0.78rem; color: var(--pale-turq); margin-top: 0.15rem; }
+
+    .hero-right-pills { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; }
+    .hero-meta-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(117, 213, 204, 0.35);
+      color: var(--white);
+      padding: 0.32rem 0.68rem;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    /* ================= CAJAS RETRÁCTILES Y EXPANDIBLES ================= */
+    .collapsible-box {
+      background: var(--slate-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .collapsible-header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+    .collapsible-preview {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .collapsible-body { display: none; margin-top: 0.6rem; }
+    .collapsible-body.open { display: block; }
+
+    /* ================= RECUADRO DINÁMICO DE DIRECTORES ================= */
+    .mesa-presence-bar {
+      background: var(--ice-blue);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0.58rem 1.3rem;
+      color: var(--prussian);
+    }
+
+    .mesa-presence-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .presence-left { display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; }
+    .presence-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--inst-blue); }
+    .directors-list-dynamic { display: inline-flex; flex-wrap: wrap; gap: 0.48rem; align-items: stretch; }
+
+    .director-chip {
+      background: var(--white);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 0.34rem 0.68rem;
+      border-left: 4px solid var(--action-blue);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 140px;
+    }
+
+    .director-chip-name { font-size: 0.79rem; font-weight: 700; color: var(--prussian); display: flex; align-items: center; gap: 0.32rem; }
+    .director-chip-role { font-size: 0.67rem; font-weight: 500; color: var(--text-muted); margin-top: 0.08rem; }
+    .remove-manual-dir { background: none; border: none; color: var(--status-red); font-size: 0.72rem; font-weight: 700; cursor: pointer; margin-left: 0.35rem; }
+
+    /* ================= CRONÓMETROS MAGEAC Y COLA DE ORADORES ================= */
+    .timers-wrapper {
+      background: var(--slate-bg);
+      color: var(--prussian);
+      padding: 0.85rem 1.3rem 1.05rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .timers-header {
+      max-width: 1440px;
+      margin: 0 auto 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .timers-header-title { font-size: 0.77rem; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: var(--prussian); }
+
+    .timers-grid {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      gap: 1rem;
+      align-items: start;
+    }
+
+    @media (max-width: 500px) { .timers-grid { grid-template-columns: 1fr; } }
+
+    .mageac-card {
+      background: var(--prussian);
+      color: var(--white);
+      border: 1px solid var(--inst-blue);
+      border-radius: 10px;
+      padding: 0.9rem 1.05rem;
+    }
+
+    .mageac-top { display: flex; justify-content: space-between; align-items: center; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.65rem; }
+    .mageac-title { font-size: 0.78rem; font-weight: 700; color: var(--aqua); text-transform: uppercase; letter-spacing: 0.4px; }
+    .preset-pills { display: flex; gap: 0.28rem; flex-wrap: wrap; }
+
+    .pill-btn {
+      background: var(--inst-blue);
+      color: var(--pale-turq);
+      border: 1px solid rgba(117, 213, 204, 0.35);
+      padding: 0.2rem 0.48rem;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn:hover { background: var(--action-blue); color: var(--white); }
+
+    .mageac-middle { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0.6rem; align-items: center; margin-bottom: 0.7rem; }
+
+    .mageac-select {
+      background: var(--white);
+      color: var(--prussian);
+      border: 1px solid var(--border-soft);
+      padding: 0.44rem 0.6rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      width: 100%;
+    }
+
+    .custom-time-box {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(216, 242, 239, 0.25);
+      padding: 0.28rem 0.45rem;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--pale-turq);
+    }
+
+    .custom-time-box input {
+      width: 38px;
+      background: var(--white);
+      border: 1px solid var(--border-soft);
+      color: var(--prussian);
+      text-align: center;
+      border-radius: 5px;
+      padding: 0.18rem;
+      font-weight: 700;
+    }
+
+    .mageac-bottom { display: flex; justify-content: space-between; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    .digital-clock { font-size: 2.15rem; font-weight: 800; color: var(--aqua); font-variant-numeric: tabular-nums; }
+    .clock-actions { display: flex; align-items: center; gap: 0.38rem; flex-wrap: wrap; }
+
+    .speakers-queue-panel { margin-top: 0.8rem; padding-top: 0.72rem; border-top: 1px dashed rgba(117, 213, 204, 0.3); }
+    .queue-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.4rem; }
+    .queue-subtitle { font-size: 0.71rem; font-weight: 700; text-transform: uppercase; color: var(--pale-turq); letter-spacing: 0.4px; }
+    .speaker-queue-list { display: flex; flex-direction: column; gap: 0.45rem; max-height: 260px; overflow-y: auto; padding-right: 0.2rem; }
+
+    .speaker-turn-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(216, 242, 239, 0.2);
+      border-radius: 8px;
+      padding: 0.5rem 0.68rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .speaker-turn-card.active-turn { background: var(--inst-blue); border: 1.5px solid var(--aqua); }
+    .turn-info { display: flex; align-items: center; gap: 0.55rem; min-width: 175px; flex: 1; }
+    .turn-badge { background: var(--inst-blue); color: var(--white); font-size: 0.69rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 6px; }
+    .speaker-turn-card.active-turn .turn-badge { background: var(--aqua); color: var(--prussian); }
+    .turn-score-actions { display: flex; align-items: center; gap: 0.36rem; flex-wrap: wrap; }
+
+    .speech-grade-input {
+      width: 52px;
+      background: var(--white);
+      border: 1.5px solid var(--aqua);
+      color: var(--prussian);
+      border-radius: 6px;
+      padding: 0.26rem 0.22rem;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.83rem;
+    }
+
+    .speech-session-ended-banner {
+      background: var(--pale-turq);
+      border: 1px solid var(--aqua);
+      color: var(--prussian);
+      border-radius: 8px;
+      padding: 0.52rem 0.8rem;
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    /* ================= BOTONES ================= */
+    .btn {
+      border-radius: 8px;
+      padding: 0.42rem 0.75rem;
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-azure { background: var(--action-blue); color: var(--white); border-color: var(--action-blue); }
+    .btn-azure:hover { background: var(--inst-blue); border-color: var(--inst-blue); }
+    .btn-frosted { background: var(--pale-turq); color: var(--prussian); border-color: var(--aqua); }
+    .btn-frosted:hover { background: var(--aqua); }
+    .btn-outline-light { background: var(--white); color: var(--prussian); border-color: var(--border-soft); }
+    .btn-outline-light:hover { background: var(--ice-blue); border-color: var(--action-blue); }
+    .mageac-card .btn-outline-light { background: rgba(255, 255, 255, 0.08); color: var(--pale-turq); border-color: rgba(216, 242, 239, 0.3); }
+    .mageac-card .btn-outline-light:hover { background: rgba(255, 255, 255, 0.16); }
+    .btn-danger { background: var(--status-red); color: var(--white); border-color: var(--status-red); }
+    .btn-green { background: var(--status-green); color: var(--white); border-color: var(--status-green); }
+    .btn-round { width: 29px; height: 29px; padding: 0; border-radius: 50%; }
+
+    /* ================= CONTENEDOR PRINCIPAL Y PESTAÑAS ================= */
+    .main-container { max-width: 1440px; margin: 1.05rem auto; padding: 0 1.25rem; width: 100%; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .locked-banner {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 0.72rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-weight: 600;
+      font-size: 0.81rem;
+    }
+
+    .panel-card { background: var(--white); border-radius: 10px; padding: 1.15rem 1.3rem; border: 1px solid var(--border-soft); }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border-soft);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .panel-title { font-size: 0.92rem; font-weight: 700; color: var(--prussian); }
+    .panel-subtitle { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.14rem; }
+
+    .district-tag {
+      background: var(--pale-turq);
+      color: var(--prussian);
+      border: 1px solid var(--aqua);
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+    }
+
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.78rem; }
+    @media (max-width: 600px) { .form-grid-2 { grid-template-columns: 1fr; } }
+
+    .field-group { margin-bottom: 0.68rem; }
+    .field-group label { display: block; font-size: 0.72rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.26rem; }
+
+    .field-input {
+      width: 100%;
+      padding: 0.5rem 0.7rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: var(--prussian);
+      background: var(--white);
+    }
+    .field-input:focus { outline: none; border-color: var(--action-blue); }
+
+    .session-clock-sub { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--pale-turq); }
+    .session-clock-digits { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--aqua); }
+    .session-clock-note { font-size: 0.73rem; font-weight: 600; color: var(--white); }
+
+    .quorum-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.65rem; margin: 0.85rem 0; }
+    @media (max-width: 960px) { .quorum-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 520px) { .quorum-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .stat-box {
+      border-radius: 10px;
+      padding: 0.72rem 0.52rem;
+      text-align: center;
+      border: 1px solid var(--border-soft);
+      background: var(--white);
+    }
+    .stat-box.present-v { background: var(--pale-turq); border-color: var(--aqua); }
+    .stat-box.present-o { background: var(--ice-blue); }
+    .stat-box.absent-b { background: #fef2f2; border-color: #fecdd3; }
+    .stat-box.dark-q { background: var(--prussian); color: var(--white); border-color: var(--prussian); }
+    .stat-box.dusk-q { background: var(--inst-blue); color: var(--white); border-color: var(--inst-blue); }
+
+    .stat-label { font-size: 0.67rem; font-weight: 600; color: var(--text-muted); }
+    .stat-box.dark-q .stat-label, .stat-box.dusk-q .stat-label { color: var(--pale-turq); }
+    .stat-value { font-size: 1.42rem; font-weight: 800; margin-top: 0.16rem; color: var(--prussian); }
+    .stat-box.dark-q .stat-value { color: var(--aqua); }
+    .stat-box.dusk-q .stat-value { color: var(--white); }
+
+    .table-container { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border-soft); margin-top: 0.68rem; background: var(--white); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+
+    thead th {
+      background: var(--prussian);
+      color: var(--white);
+      padding: 0.56rem 0.42rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.72rem;
+      vertical-align: middle;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .grp-conocimiento { background: var(--prussian) !important; color: var(--white) !important; text-align: center !important; }
+    .grp-comunicacion { background: var(--inst-blue) !important; color: var(--white) !important; text-align: center !important; }
+    .grp-negociacion  { background: var(--action-blue) !important; color: var(--white) !important; text-align: center !important; }
+    .grp-analisis     { background: var(--inst-blue) !important; color: var(--white) !important; text-align: center !important; }
+    .grp-interpers    { background: var(--prussian) !important; color: var(--white) !important; text-align: center !important; }
+    .grp-ref-part     { background: #0e7490 !important; color: var(--white) !important; text-align: center !important; }
+
+    .sub-header { background: #174973 !important; color: var(--white) !important; text-align: center !important; font-size: 0.69rem !important; line-height: 1.25; padding: 0.44rem 0.32rem !important; }
+
+    tbody td { padding: 0.48rem 0.44rem; border-bottom: 1px solid var(--border-soft); border-right: 1px solid #eef4f9; vertical-align: middle; background: var(--white); }
+    tbody tr:nth-child(even) td { background: #f8fbfe; }
+    tbody tr:hover td { background: var(--ice-blue); }
+    tbody tr.row-warn-high td { background: #fff1f2 !important; }
+    tbody tr.row-qualified td { background: #f0fdf4 !important; }
+
+    .sticky-col-1 { position: sticky; left: 0; z-index: 2; }
+    .sticky-col-2 { position: sticky; left: 36px; z-index: 2; }
+    thead .sticky-col-1, thead .sticky-col-2 { background: var(--prussian); z-index: 4; }
+
+    .table-input { width: 100%; padding: 0.36rem 0.54rem; border: 1px solid var(--border-soft); border-radius: 7px; font-size: 0.82rem; color: var(--prussian); background: var(--white); }
+
+    .part-badge { display: inline-block; padding: 0.14rem 0.48rem; border-radius: 999px; font-size: 0.67rem; font-weight: 700; margin-bottom: 0.24rem; }
+    .part-badge.alta { background: var(--pale-turq); color: var(--prussian); border: 1px solid var(--aqua); }
+    .part-badge.media { background: var(--ice-blue); color: var(--inst-blue); }
+    .part-badge.baja { background: var(--slate-bg); color: var(--text-muted); border: 1px solid var(--border-soft); }
+
+    .mini-counter-box { display: inline-flex; align-items: center; gap: 0.24rem; background: var(--slate-bg); border: 1px solid var(--border-soft); border-radius: 7px; padding: 0.16rem 0.34rem; }
+    .mini-counter-box.warn-active { background: #fffbeb; border-color: #fcd34d; }
+    .mini-counter-box.warn-danger { background: #fef2f2; border-color: #fecdd3; color: #991b1b; }
+
+    .mini-step-btn { width: 22px; height: 22px; border: 1px solid var(--border-soft); border-radius: 5px; font-weight: 700; font-size: 0.78rem; cursor: pointer; background: var(--white); color: var(--prussian); display: inline-flex; align-items: center; justify-content: center; }
+    .mini-step-val { min-width: 20px; text-align: center; font-weight: 700; font-size: 0.82rem; color: var(--prussian); }
+
+    .speaker-check-box { display: inline-flex; align-items: center; justify-content: center; gap: 0.32rem; background: var(--ice-blue); border: 1px solid var(--border-soft); padding: 0.28rem 0.52rem; border-radius: 7px; cursor: pointer; font-size: 0.72rem; font-weight: 600; color: var(--prussian); user-select: none; }
+    .speaker-check-box.in-queue { background: var(--action-blue); color: var(--white); border-color: var(--action-blue); }
+    .speaker-check-box input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--action-blue); cursor: pointer; }
+
+    .score-cell-wrap { position: relative; display: inline-block; }
+    .score-cell-input { width: 52px; padding: 0.35rem 0.2rem; text-align: center; font-weight: 700; font-size: 0.85rem; color: var(--prussian); background: var(--white); border: 1.5px solid var(--border-soft); border-radius: 6px; font-variant-numeric: tabular-nums; }
+    .score-cell-input:focus { outline: none; border-color: var(--action-blue); }
+
+    .canva-cursor-tag { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); color: var(--white); font-size: 0.6rem; font-weight: 700; padding: 1px 5px; border-radius: 4px; white-space: nowrap; pointer-events: none; z-index: 10; }
+
+    .attendance-group { display: inline-flex; border-radius: 7px; overflow: hidden; border: 1px solid var(--border-soft); }
+    .att-btn { padding: 0.32rem 0.52rem; font-size: 0.71rem; font-weight: 600; border: none; background: var(--white); color: var(--text-muted); cursor: pointer; }
+    .att-btn.active-pv { background: var(--action-blue); color: var(--white); }
+    .att-btn.active-p { background: var(--pale-turq); color: var(--prussian); font-weight: 700; }
+    .att-btn.active-a { background: var(--status-red); color: var(--white); }
+
+    .chat-fab { position: fixed; bottom: 1.25rem; right: 1.25rem; background: var(--action-blue); color: var(--white); border: none; border-radius: 999px; padding: 0.68rem 1.1rem; font-weight: 700; font-size: 0.8rem; cursor: pointer; z-index: 800; display: flex; align-items: center; gap: 0.45rem; }
+    .chat-badge-count { background: var(--status-red); color: var(--white); font-size: 0.7rem; padding: 0.1rem 0.45rem; border-radius: 999px; display: none; }
+
+    .chat-drawer { position: fixed; bottom: 4.5rem; right: 1.25rem; width: 365px; max-width: calc(100vw - 2.5rem); background: var(--white); border-radius: 10px; border: 1px solid var(--border-soft); display: none; flex-direction: column; overflow: hidden; z-index: 850; }
+    .chat-drawer.open { display: flex; }
+    .chat-header { background: var(--prussian); color: var(--white); padding: 0.72rem 1rem; font-weight: 700; font-size: 0.83rem; display: flex; justify-content: space-between; align-items: center; }
+    .chat-messages { height: 235px; overflow-y: auto; padding: 0.75rem; background: var(--slate-bg); display: flex; flex-direction: column; gap: 0.5rem; }
+    .chat-bubble { background: var(--white); border-radius: 8px; padding: 0.48rem 0.68rem; border: 1px solid var(--border-soft); border-left: 4px solid var(--action-blue); font-size: 0.79rem; word-break: break-word; }
+    .chat-bubble.urgent { background: #fff1f2; border-color: #fecdd3; border-left: 4px solid var(--status-red); }
+    .chat-bubble-author { font-weight: 700; font-size: 0.71rem; margin-bottom: 0.14rem; display: flex; justify-content: space-between; }
+    .chat-quick-chips { display: flex; gap: 0.3rem; flex-wrap: wrap; padding: 0.42rem 0.58rem 0.2rem; background: var(--white); border-top: 1px solid var(--border-soft); }
+    .quick-chip-btn { background: var(--ice-blue); color: var(--prussian); border: 1px solid var(--border-soft); border-radius: 999px; padding: 0.18rem 0.5rem; font-size: 0.68rem; font-weight: 600; cursor: pointer; }
+    .quick-chip-btn:hover { background: var(--action-blue); color: var(--white); }
+    .chat-input-row { display: flex; gap: 0.35rem; padding: 0.48rem 0.58rem; background: var(--white); align-items: center; border-top: 1px solid var(--border-soft); }
+
+    .vote-counter-card { background: var(--slate-bg); border: 1px solid var(--border-soft); border-radius: 10px; padding: 0.85rem; text-align: center; }
+    .vote-counter-card.favor { border-color: var(--aqua); background: var(--pale-turq); }
+    .vote-counter-card.contra { border-color: #fecdd3; background: #fef2f2; }
+    .vote-counter-card.abst { border-color: var(--border-soft); background: var(--ice-blue); }
+    .vote-big-num { font-size: 2.05rem; font-weight: 800; margin: 0.25rem 0; color: var(--prussian); }
+    .vote-result-banner { margin-top: 0.85rem; padding: 0.8rem; border-radius: 10px; text-align: center; font-weight: 700; font-size: 0.92rem; }
+    .vote-result-banner.approved { background: var(--pale-turq); color: var(--prussian); border: 1px solid var(--aqua); }
+    .vote-result-banner.rejected { background: #fef2f2; color: #991b1b; border: 1px solid #fecdd3; }
+
+    .auth-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin-bottom: 1rem; background: var(--slate-bg); padding: 0.35rem; border-radius: 8px; border: 1px solid var(--border-soft); }
+    .auth-tab-btn { border: none; background: transparent; padding: 0.48rem; border-radius: 6px; font-weight: 700; font-size: 0.76rem; color: var(--text-muted); cursor: pointer; }
+    .auth-tab-btn.active { background: var(--action-blue); color: var(--white); }
+
+    .portal-subtabs { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border-soft); }
+    .portal-subtab-btn { border: 1px solid var(--border-soft); background: var(--ice-blue); color: var(--prussian); padding: 0.44rem 0.78rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; }
+    .portal-subtab-btn.active { background: var(--inst-blue); color: var(--white); border-color: var(--inst-blue); }
+
+    .archive-model-card { background: var(--white); border: 1px solid var(--border-soft); border-left: 4px solid var(--action-blue); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    .pending-user-card, .active-user-card { background: var(--white); border: 1px solid var(--border-soft); border-radius: 8px; padding: 0.55rem 0.75rem; margin-bottom: 0.45rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .pending-user-card { border-color: #fcd34d; background: #fffbeb; }
+
+    .celider-team-chat-box { height: 265px; overflow-y: auto; background: var(--slate-bg); border: 1px solid var(--border-soft); border-radius: 10px; padding: 0.8rem; display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 0.7rem; }
+
+    .modal-box { display: none; position: fixed; inset: 0; background: rgba(8, 47, 79, 0.55); z-index: 9000; justify-content: center; align-items: center; padding: 1rem; }
+    .modal-box.open { display: flex; }
+    .modal-content { background: var(--white); border-radius: 10px; max-width: 560px; width: 100%; padding: 1.5rem; border: 1px solid var(--border-soft); max-height: 90vh; overflow-y: auto; }
+    .modal-content.wide { max-width: 840px; }
+    .modal-content.xl { max-width: 1120px; }
+
+    .guide-section-title { font-size: 0.82rem; font-weight: 700; color: var(--prussian); background: var(--ice-blue); border: 1px solid var(--border-soft); padding: 0.45rem 0.75rem; border-radius: 8px; margin: 0.9rem 0 0.55rem; }
+
+    .room-code-big { background: var(--ice-blue); color: var(--prussian); font-size: 1.55rem; font-weight: 800; letter-spacing: 2px; text-align: center; padding: 0.65rem; border-radius: 8px; margin: 0.55rem 0; border: 1px solid var(--border-soft); user-select: all; }
+
+    .fullscreen-overlay { display: none; position: fixed; inset: 0; background: var(--prussian); color: var(--white); z-index: 9999; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem; }
+    .fullscreen-overlay.open { display: flex; }
+    .fs-title { font-size: 1.35rem; color: var(--pale-turq); text-transform: uppercase; letter-spacing: 1.5px; }
+    .fs-delegate { font-size: 1.9rem; font-weight: 700; color: var(--white); margin-top: 0.4rem; }
+    .fs-time { font-size: 8.2rem; font-weight: 800; color: var(--aqua); font-variant-numeric: tabular-nums; margin: 1rem 0; }
+
+    @media (max-width: 1024px) {
+      .sidebar-nav { position: fixed; left: 0; top: 0; width: var(--sidebar-w); transform: translateX(-100%); }
+      .sidebar-nav.collapsed { width: var(--sidebar-w); }
+      .sidebar-nav.open { transform: translateX(0); }
+    }
+
+    @media (max-width: 768px) {
+      .top-utility-bar, .header-identity-strip { padding: 0.55rem 0.85rem; }
+      .utility-actions .btn { padding: 0.38rem 0.58rem; font-size: 0.74rem; }
+      .main-container { padding: 0 0.75rem; }
+      .panel-card { padding: 0.95rem; }
+      .mini-step-btn { width: 26px; height: 26px; font-size: 0.85rem; }
+      #celiderChangePassBox > div { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleMobileSidebar(false)"></div>
+
+  <div class="app-shell">
+    <!-- MENÚ LATERAL AZUL PRUSIANO CON LOGO INSTITUCIONAL Y MODO RETRÁCTIL -->
+    <aside class="sidebar-nav" id="sidebarNav">
+      <div>
+        <div class="sidebar-brand">
+          <div class="sidebar-brand-top">
+            <div class="sidebar-brand-left">
+              <span class="brand-logo-box" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#082F4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 10h18" />
+                  <path d="M5 10v8" />
+                  <path d="M9 10v8" />
+                  <path d="M15 10v8" />
+                  <path d="M19 10v8" />
+                  <path d="M2 20h20" />
+                  <path d="M12 3 2 10h20L12 3Z" />
+                </svg>
+              </span>
+              <div class="sidebar-brand-text">
+                <div class="sidebar-brand-title">PRE-MONUPE</div>
+                <div style="font-size:0.65rem; font-weight:700; color:var(--aqua); letter-spacing:0.6px;">EVALUACIONES</div>
+              </div>
+            </div>
+            <span class="admin-pill-badge">ADMIN</span>
+          </div>
+          <div class="sidebar-brand-sub">Gestión, seguimiento y evaluación de Modelos de Naciones Unidas • Distrito 01-03, Barahona</div>
+        </div>
+
+        <div class="sidebar-section-label">Módulos de Gestión</div>
+        <div class="sidebar-menu-list">
+          <button class="side-nav-btn active" id="sideTab0" title="1. Mesa, Pase de Lista y Oradores" onclick="switchTab(0); toggleMobileSidebar(false);">
+            <span>📋</span><span class="nav-btn-label">1. Mesa, Pase de Lista y Oradores</span>
+          </button>
+          <button class="side-nav-btn" id="sideTab1" title="2. Evaluación Manual (100 pts)" onclick="switchTab(1); toggleMobileSidebar(false);">
+            <span>📝</span><span class="nav-btn-label">2. Evaluación Manual (100 pts)</span>
+          </button>
+          <button class="side-nav-btn" id="sideTab2" title="3. Ranking, Diplomas y Cierre" onclick="switchTab(2); toggleMobileSidebar(false);">
+            <span>🏆</span><span class="nav-btn-label">3. Ranking, Diplomas y Cierre</span>
+          </button>
+          <button class="side-nav-btn" id="sideTab3" title="4. Google Sheets y WhatsApp" onclick="switchTab(3); toggleMobileSidebar(false);">
+            <span>📊</span><span class="nav-btn-label">4. Google Sheets y WhatsApp</span>
+          </button>
+        </div>
+
+        <div class="sidebar-section-label">Herramientas Rápidas</div>
+        <div class="sidebar-menu-list">
+          <button class="side-nav-btn" title="Archivo Distrital CELIDER" onclick="openCeliderPortal(); toggleMobileSidebar(false);">
+            <span>🗂</span><span class="nav-btn-label">Archivo Distrital CELIDER</span>
+          </button>
+          <button class="side-nav-btn" title="Votación en Vivo" onclick="openVotingModal(); toggleMobileSidebar(false);">
+            <span>🗳</span><span class="nav-btn-label">Votación en Vivo</span>
+          </button>
+          <button class="side-nav-btn" title="Bitácora de Sesión" onclick="openLogModal(); toggleMobileSidebar(false);">
+            <span>📜</span><span class="nav-btn-label">Bitácora de Sesión</span>
+          </button>
+          <button class="side-nav-btn" title="Guía Rápida MAGEAC" onclick="openModal('mageacGuideModal'); toggleMobileSidebar(false);">
+            <span>📖</span><span class="nav-btn-label">Guía Rápida MAGEAC</span>
+          </button>
+          <button class="side-nav-btn" title="Enlace y Código de Sala" onclick="openRoomHub(); toggleMobileSidebar(false);">
+            <span>🔗</span><span class="nav-btn-label">Enlace y Código de Sala</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div>PRE-MONUPE | CONTROL Y GESTIÓN • Distrito 01-03</div>
+      </div>
+    </aside>
+
+    <!-- COLUMNA DERECHA -->
+    <div class="workspace-column">
+      <header class="top-utility-bar">
+        <div class="status-indicators">
+          <button type="button" class="mobile-menu-toggle" title="Retraer o expandir menú lateral" onclick="toggleSidebarDrawer()">☰</button>
+          <span class="room-pill" id="roomCodeBadge" onclick="openRoomHub()">SALA: MON-0000</span>
+          <button class="sync-status-btn" id="syncStatusBtn" onclick="syncNowManual()" title="Rojo = Sincronizando / Verde = Todo sincronizado">
+            <span class="led"></span>
+            <span id="syncStatusLabel">Conectando...</span>
+          </button>
+          <span class="live-toast" id="liveUpdateToast">🔔 Nuevo integrante conectado</span>
+        </div>
+
+        <div class="utility-actions">
+          <button class="btn btn-azure" onclick="openCeliderPortal()">🔐 Archivo Distrital CELIDER</button>
+          <button class="btn btn-frosted" onclick="openVotingModal()">🗳 Votación</button>
+          <button class="btn btn-outline-light" onclick="openModal('mageacGuideModal')">📖 Guía MAGEAC</button>
+          <button class="btn btn-outline-light" onclick="openLogModal()">📜 Bitácora</button>
+          <button class="btn btn-outline-light" onclick="exportarJSON()">⬇ JSON</button>
+          <label class="btn btn-outline-light" style="cursor:pointer;">
+            ⬆ Subir JSON
+            <input type="file" accept=".json,application/json" style="display:none;" onchange="importarJSON(event)" />
+          </label>
+        </div>
+      </header>
+
+      <!-- CABECERA SUPERIOR CON FECHA, HORA, NOTIFICACIONES Y PERFIL -->
+      <div class="header-identity-strip">
+        <div class="header-title-block">
+          <h1>PRE-MONUPE | CONTROL Y GESTIÓN</h1>
+          <p>Sistema de control, seguimiento y evaluación de Modelos de Naciones Unidas — Distrito Educativo 01-03, Barahona</p>
+        </div>
+
+        <div class="header-right-cluster">
+          <span class="header-clock-chip" id="topDateDisplay">📅 —</span>
+          <span class="header-clock-chip" id="topClockDisplay">🕒 --:--:--</span>
+          <button type="button" class="header-notif-btn" onclick="openCeliderPortal()" title="Ver archivo y solicitudes">
+            🔔 <span id="topNotifCount">0</span>
+          </button>
+          <button type="button" class="header-profile-chip" onclick="openLoginModal()">
+            <span style="width:26px; height:26px; border-radius:50%; background:var(--inst-blue); color:var(--aqua); display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:0.75rem;" id="topUserInitial">U</span>
+            <div>
+              <div style="font-weight:700; font-size:0.76rem; color:var(--prussian);" id="topUserName">Configurar Perfil</div>
+              <div style="font-size:0.65rem; color:var(--text-muted);" id="topUserRole">Mesa Directiva</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- FRANJA CONTEXTUAL REAL -->
+      <section class="context-hero-strip">
+        <div class="context-hero-inner">
+          <div>
+            <div class="hero-center-label">Centro Educativo / Sede Activa</div>
+            <div class="hero-center-name" id="heroCenterDisplay">Centro Educativo sin asignar</div>
+            <div class="hero-commission-line" id="heroCommissionDisplay">Comisión: Asamblea General de las Naciones Unidas (AG)</div>
+          </div>
+          <div class="hero-right-pills">
+            <span class="hero-meta-pill" id="heroPresDisplay">Presidencia: —</span>
+            <span class="hero-meta-pill" id="heroScheduleDisplay">Horario: 08:00</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RECUADRO DINÁMICO DE DIRECTORES -->
+      <section class="mesa-presence-bar">
+        <div class="mesa-presence-inner">
+          <div class="presence-left">
+            <div class="presence-label">
+              <span>Mesa Directiva (<span id="connectedCount">0</span>/6):</span>
+            </div>
+            <div class="directors-list-dynamic" id="directorsPresenceList"></div>
+          </div>
+          <div>
+            <button class="btn btn-outline-light" style="padding:0.32rem 0.7rem; font-size:0.74rem;" onclick="openModal('manualDirectorModal')">
+              + Agregar integrante sin PC
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. CONFIGURACIÓN DE CENTRO EDUCATIVO, COMISIÓN, TÓPICO Y MESA (ARRIBA DE LOS RELOJES) -->
       <section style="max-width:1440px; width:100%; margin:0.95rem auto 0; padding:0 1.25rem;">
         <div class="panel-card">
           <div class="panel-header">
@@ -89,7 +1022,6 @@
         </div>
 
         <div class="timers-grid" id="timersBody">
-          <!-- COLUMNA IZQUIERDA: DISCURSOS Y COLA DE ORADORES -->
           <div class="mageac-card">
             <div class="mageac-top">
               <span class="mageac-title">Discursos / Lista de Oradores</span>
@@ -137,7 +1069,6 @@
             </div>
           </div>
 
-          <!-- COLUMNA DERECHA: CAUCUS ARRIBA + RELOJ GENERAL DE SESIÓN RETRÁCTIL ABAJO -->
           <div style="display:flex; flex-direction:column; gap:0.85rem;">
             <div class="mageac-card">
               <div class="mageac-top">
@@ -173,189 +1104,6 @@
               </div>
             </div>
 
-            <!-- RELOJ GENERAL DE SESIÓN (DEBAJO DE CAUCUS Y RETRÁCTIL) -->
-            <div class="mageac-card" style="padding:0.75rem 1rem;">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-                <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
-                  <span class="mageac-title" style="margin:0;">🕒 Reloj de Sesión:</span>
-                  <strong id="sessionCompactDigits" style="font-size:1.15rem; color:var(--aqua); font-variant-numeric:tabular-nums;">00:00:00</strong>
-                  <span id="sessionStatusTag" style="background:rgba(255,255,255,0.
-<!-- 1. CONFIGURACIÓN DE CENTRO EDUCATIVO, COMISIÓN, TÓPICO Y MESA (ARRIBA DE LOS RELOJES) -->
-      <section style="max-width:1440px; width:100%; margin:0.95rem auto 0; padding:0 1.25rem;">
-        <div class="panel-card">
-          <div class="panel-header">
-            <div>
-              <div class="panel-title">Configuración de Centro Educativo, Comisión, Tópico y Mesa Directiva</div>
-              <p class="panel-subtitle">Asigna el centro educativo y la comisión desde el inicio; el tópico permanece retráctil para ahorrar espacio.</p>
-            </div>
-            <span class="district-tag">Distrito 01-03 • Barahona</span>
-          </div>
-
-          <div class="form-grid-2">
-            <div class="field-group">
-              <label>Centro Educativo / Sede *</label>
-              <input type="text" id="cfgCentro" list="centrosDistrito0103" class="field-input" placeholder="Escribe o selecciona el centro educativo..." oninput="syncMeta()" onchange="syncMeta()" />
-              <datalist id="centrosDistrito0103">
-                <option value="Politécnico Cruce de Palo Alto"></option>
-                <option value="Liceo Dr. Federico Henríquez y Carvajal"></option>
-                <option value="Liceo Prof. Juan Bosch"></option>
-                <option value="Politécnico Cristo Rey"></option>
-                <option value="Colegio Divina Pastora"></option>
-                <option value="Liceo José A. Robert"></option>
-                <option value="Politécnico Fello Suberví"></option>
-                <option value="Liceo Francisco Amadís Peña"></option>
-                <option value="Centro Educativo Villa Central"></option>
-                <option value="Liceo Secundario El Peñón"></option>
-                <option value="Liceo Secundario Fundación"></option>
-                <option value="Liceo Secundario Pescadería"></option>
-                <option value="Liceo Secundario Jaquimeyes"></option>
-                <option value="Liceo Secundario Palo Alto"></option>
-              </datalist>
-            </div>
-            <div class="field-group">
-              <label>Comisión / Comité Oficial *</label>
-              <select id="cfgComision" class="field-input" onchange="onCommissionChange()">
-                <option value="Asamblea General de las Naciones Unidas (AG)">1. Asamblea General de las Naciones Unidas (AG)</option>
-                <option value="Organización Mundial de la Salud (OMS)">2. Organización Mundial de la Salud (OMS)</option>
-                <option value="Programa de las Naciones Unidas para el Medio Ambiente (PNUMA)">3. Programa de las Naciones Unidas para el Medio Ambiente (PNUMA)</option>
-                <option value="Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura (UNESCO)">4. Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura (UNESCO)</option>
-                <option value="Consejo Económico y Social de las Naciones Unidas (ECOSOC)">5. Consejo Económico y Social de las Naciones Unidas (ECOSOC)</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- TÓPICO RETRÁCTIL Y EXPANDIBLE -->
-          <div class="collapsible-box" style="margin-bottom:0.65rem;">
-            <div class="collapsible-header">
-              <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--prussian);">Tópico Oficial de la Comisión (Retráctil)</span>
-              <button type="button" class="btn btn-frosted" style="padding:0.22rem 0.55rem; font-size:0.71rem;" id="btnToggleTopicBox" onclick="toggleTopicCollapsible()">▾ Expandir / Editar Tópico</button>
-            </div>
-            <div class="collapsible-preview" id="topicPreviewSummary"></div>
-            <div class="collapsible-body" id="topicExpandedBody">
-              <textarea id="cfgTopico" rows="2" class="field-input" style="resize:vertical;" oninput="syncMeta()"></textarea>
-            </div>
-          </div>
-
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(215px, 1fr)); gap:0.75rem;">
-            <div class="field-group" style="margin:0;">
-              <label>Presidencia de Mesa *</label>
-              <input type="text" id="cfgPres" class="field-input" placeholder="Nombre del Presidente/a" oninput="syncMeta()" />
-            </div>
-            <div class="field-group" style="margin:0;">
-              <label>Vicepresidencia *</label>
-              <input type="text" id="cfgVice" class="field-input" placeholder="Nombre del Vicepresidente/a" oninput="syncMeta()" />
-            </div>
-            <div class="field-group" style="margin:0;">
-              <label>Secretaría / Relatoría *</label>
-              <input type="text" id="cfgRelator" class="field-input" placeholder="Nombre del Secretario/a" oninput="syncMeta()" />
-            </div>
-            <div class="field-group" style="margin:0;">
-              <label>Cantidad de Delegados</label>
-              <div style="display:flex; gap:0.45rem;">
-                <input type="number" id="cfgCantidad" class="field-input" value="15" min="1" max="60" />
-                <button class="btn btn-azure" onclick="aplicarFilas()">Aplicar Filas</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. PANEL RETRÁCTIL DE CRONÓMETROS MAGEAC, ORADORES Y RELOJ DE SESIÓN DEBAJO DE CAUCUS -->
-      <section class="timers-wrapper" style="margin-top:0.95rem;">
-        <div class="timers-header">
-          <div class="timers-header-title">Cronómetros Parlamentarios Oficiales y Lista de Oradores en Vivo <span style="font-size:0.7rem; font-weight:500; color:var(--text-muted);">(Atajo: Barra Espaciadora inicia/pausa discurso)</span></div>
-          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-            <button class="btn btn-outline-light" style="padding:0.28rem 0.65rem; font-size:0.74rem;" id="btnCollapseAllPanels" onclick="toggleAllCollapsiblePanels()">▴ / ▾ Retraer o Expandir Paneles</button>
-            <button class="btn btn-outline-light" style="padding:0.28rem 0.65rem; font-size:0.74rem;" id="btnToggleTimersSection" onclick="toggleTimersBody()">▴ Contraer Relojes</button>
-          </div>
-        </div>
-
-        <div class="timers-grid" id="timersBody">
-          <!-- COLUMNA IZQUIERDA: DISCURSOS Y COLA DE ORADORES -->
-          <div class="mageac-card">
-            <div class="mageac-top">
-              <span class="mageac-title">Discursos / Lista de Oradores</span>
-              <div class="preset-pills">
-                <button class="pill-btn" onclick="setClock(1, 45)">00:45</button>
-                <button class="pill-btn" onclick="setClock(1, 60)">01:00</button>
-                <button class="pill-btn" onclick="setClock(1, 90)">01:30</button>
-                <button class="pill-btn" onclick="setClock(1, 120)">02:00</button>
-                <button class="pill-btn" onclick="setClock(1, 180)">03:00</button>
-              </div>
-            </div>
-            <div class="mageac-middle">
-              <select id="speakerSelect" class="mageac-select">
-                <option value="">-- Seleccionar Delegado / País --</option>
-              </select>
-              <div class="custom-time-box">
-                <span>TIEMPO:</span>
-                <input type="number" id="c1Min" value="1" min="0" max="59" /> :
-                <input type="number" id="c1Sec" value="30" min="0" max="59" />
-                <button class="btn btn-azure" style="padding:0.22rem 0.45rem; font-size:0.7rem;" onclick="applyCustomClock(1)">Fijar</button>
-              </div>
-            </div>
-            <div class="mageac-bottom">
-              <div class="digital-clock" id="clock1Display">01:30</div>
-              <div class="clock-actions">
-                <button class="btn btn-azure" onclick="startClock(1)">▶ Iniciar</button>
-                <button class="btn btn-frosted btn-round" onclick="pauseClock(1)">⏸</button>
-                <button class="btn btn-outline-light btn-round" onclick="resetClock(1)">↺</button>
-                <button class="btn btn-outline-light" onclick="openFullscreenClock(1)">⛶ Pantalla Completa</button>
-              </div>
-            </div>
-
-            <div class="speakers-queue-panel">
-              <div class="queue-header-row">
-                <span class="queue-subtitle">Orden de Oradores (<span id="speakerQueueCount">0</span> en cola)</span>
-                <button class="btn btn-outline-light" style="padding:0.2rem 0.5rem; font-size:0.68rem;" onclick="clearSpeakerQueue()">Vaciar Cola</button>
-              </div>
-
-              <div class="speaker-queue-list" id="speakerQueueList"></div>
-
-              <div class="speech-session-ended-banner" id="speechEndedBanner" style="display:none;">
-                <span>🏁 SESIÓN DE DISCURSOS FINALIZADA</span>
-                <button class="btn btn-azure" style="padding:0.22rem 0.55rem; font-size:0.7rem;" onclick="dismissSpeechEndedBanner()">Nueva Ronda</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- COLUMNA DERECHA: CAUCUS ARRIBA + RELOJ GENERAL DE SESIÓN RETRÁCTIL ABAJO -->
-          <div style="display:flex; flex-direction:column; gap:0.85rem;">
-            <div class="mageac-card">
-              <div class="mageac-top">
-                <span class="mageac-title">Consultas Oficiosas / Caucus</span>
-                <div class="preset-pills">
-                  <button class="pill-btn" onclick="setClock(2, 180)">03:00</button>
-                  <button class="pill-btn" onclick="setClock(2, 300)">05:00</button>
-                  <button class="pill-btn" onclick="setClock(2, 600)">10:00</button>
-                  <button class="pill-btn" onclick="setClock(2, 900)">15:00</button>
-                </div>
-              </div>
-              <div class="mageac-middle">
-                <select id="caucusTypeSelect" class="mageac-select">
-                  <option value="Consulta de oficios moderados">Consulta de oficios moderados</option>
-                  <option value="Consulta de oficios regulares">Consulta de oficios regulares</option>
-                  <option value="Tiempo de redacción de anteproyecto">Tiempo de redacción de anteproyecto</option>
-                </select>
-                <div class="custom-time-box">
-                  <span>TIEMPO:</span>
-                  <input type="number" id="c2Min" value="10" min="0" max="59" /> :
-                  <input type="number" id="c2Sec" value="0" min="0" max="59" />
-                  <button class="btn btn-azure" style="padding:0.22rem 0.45rem; font-size:0.7rem;" onclick="applyCustomClock(2)">Fijar</button>
-                </div>
-              </div>
-              <div class="mageac-bottom">
-                <div class="digital-clock" id="clock2Display">10:00</div>
-                <div class="clock-actions">
-                  <button class="btn btn-azure" onclick="startClock(2)">▶ Iniciar</button>
-                  <button class="btn btn-frosted btn-round" onclick="pauseClock(2)">⏸</button>
-                  <button class="btn btn-outline-light btn-round" onclick="resetClock(2)">↺</button>
-                  <button class="btn btn-outline-light" onclick="openFullscreenClock(2)">⛶ Pantalla Completa</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- RELOJ GENERAL DE SESIÓN (DEBAJO DE CAUCUS Y RETRÁCTIL) -->
             <div class="mageac-card" style="padding:0.75rem 1rem;">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
                 <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
@@ -393,7 +1141,6 @@
           </div>
         </div>
       </section>
-
       <!-- ÁREA PRINCIPAL DE MÓDULOS (NAVEGACIÓN POR MENÚ LATERAL, SIN BARRA HORIZONTAL) -->
       <main class="main-container">
         <div class="locked-banner" id="lockedActaBanner">
@@ -585,15 +1332,15 @@
               <div style="background:var(--slate-bg); border:1px solid var(--border-soft); border-left:4px solid var(--inst-blue); border-radius:8px; padding:1.1rem;">
                 <strong style="font-size:0.9rem; color:var(--prussian);">Compartir Clasificados por WhatsApp y Enviar Correo</strong>
                 <p style="font-size:0.78rem; color:var(--text-muted); margin:0.45rem 0 0.9rem;">
-                  Envía por WhatsApp el <strong>nombre completo</strong> exclusivamente de quienes pasan a <strong>MONUPE II</strong>, o envía el reporte completo por correo electrónico.
+                  Envía por WhatsApp el <strong>nombre completo</strong> exclusivamente de quienes pasan a <strong>MONUPE II</strong>, o envía el reporte por correo electrónico.
                 </p>
-                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.75rem;">
-                  <button class="btn btn-frosted" onclick="enviarWhatsApp()">📲 WhatsApp Clasificados</button>
-                  <button class="btn btn-azure" onclick="enviarReportePorCorreo()">✉ Enviar Correo</button>
-                </div>
-                <div class="field-group" style="margin:0;">
+                <div class="field-group" style="margin-bottom:0.65rem;">
                   <label>Correo Destino (Opcional — si lo dejas vacío abre tu correo listo para enviar)</label>
-                  <input type="email" id="reportRecipientEmail" class="field-input" placeholder="coordinacion@ejemplo.com" />
+                  <input type="email" id="exportReportEmailInput" class="field-input" placeholder="coordinacion@ejemplo.com" />
+                </div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                  <button class="btn btn-frosted" onclick="enviarWhatsApp()">📲 WhatsApp Clasificados</button>
+                  <button class="btn btn-azure" onclick="enviarCorreoResultados()">✉ Enviar Correo</button>
                 </div>
               </div>
             </div>
@@ -1274,7 +2021,8 @@
       <button class="btn btn-danger" style="padding:0.8rem 1.5rem; font-size:1rem;" onclick="closeFullscreenClock()">✕ Salir</button>
     </div>
   </div>
-<script>
+
+  <script>
     function toggleSidebarDrawer() {
       const nav = document.getElementById('sidebarNav');
       const backdrop = document.getElementById('sidebarBackdrop');
@@ -1381,29 +2129,6 @@
     updateTopDateTime();
     setInterval(updateTopDateTime, 1000);
 
-    function refreshHeaderUserAndNotifs() {
-      const nameEl = document.getElementById('topUserName');
-      const roleEl = document.getElementById('topUserRole');
-      const initEl = document.getElementById('topUserInitial');
-      const notifEl = document.getElementById('topNotifCount');
-
-      const activeActor = currentMember || celiderAccount;
-      if (activeActor) {
-        const displayName = activeActor.fullName || activeActor.username || 'Integrante';
-        if (nameEl) nameEl.textContent = displayName;
-        if (roleEl) roleEl.textContent = activeActor.calidad || activeActor.cargo || 'Mesa Directiva';
-        if (initEl) initEl.textContent = displayName.trim().charAt(0).toUpperCase() || 'U';
-      } else {
-        if (nameEl) nameEl.textContent = 'Configurar Perfil';
-        if (roleEl) roleEl.textContent = 'Mesa Directiva';
-        if (initEl) initEl.textContent = 'U';
-      }
-
-      const pendingCount = Array.isArray(pendingUsersCache) ? pendingUsersCache.length : 0;
-      const totalNotifs = pendingCount + (unreadChatCount || 0);
-      if (notifEl) notifEl.textContent = String(totalNotifs);
-    }
-
     function playTripleBeep() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1460,7 +2185,7 @@
     }
     updateRoomBadges();
 
-    function getStorageKey() { return `monupe_v18_permanent_${roomId}`; }
+    function getStorageKey() { return `monupe_v19_permanent_${roomId}`; }
 
     function createEmptyDelegate(idx) {
       return {
@@ -1519,9 +2244,6 @@
       if (typeof d.participationNote !== 'string') d.participationNote = '';
     });
 
-    // =========================================================
-    // USUARIO DE 3 PRIMERAS LETRAS + GUION + APELLIDO Y CORREO
-    // =========================================================
     function cleanPartAlpha(str) {
       return (str || '')
         .normalize('NFD')
@@ -1572,7 +2294,6 @@
       localStorage.setItem(`celider_verify_${email.toLowerCase()}`, generatedEmailCode);
       document.getElementById('emailVerifyBox').style.display = 'block';
       document.getElementById('celEmailVerifyStatus').textContent = `Código generado para ${email}: ${generatedEmailCode} (cópialo o ingrésalo y pulsa Confirmar Correo).`;
-
       fetch(`${CLOUD_RELAY}?action=celider_auth&mode=send_verification&email=${encodeURIComponent(email)}&code=${encodeURIComponent(generatedEmailCode)}&t=${Date.now()}`).catch(() => {});
     }
 
@@ -1592,7 +2313,6 @@
       if (!email || !email.includes('@')) {
         return alert('Escribe el correo electrónico con el que registraste tu cuenta.');
       }
-
       const adminCreds = getLocalAdminCreds();
       const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
       const pendingLocal = JSON.parse(localStorage.getItem(LOCAL_PENDING_KEY) || '[]');
@@ -1612,7 +2332,6 @@
       recoveryEmailCode = String(Math.floor(100000 + Math.random() * 900000));
       document.getElementById('celRecoverResetBox').style.display = 'block';
       document.getElementById('celRecoveredUserNotice').innerHTML = `Cuenta encontrada: <strong>${found.fullName}</strong> • Usuario con guion: <strong>${found.username}</strong> • Código: <strong>${recoveryEmailCode}</strong>`;
-
       fetch(`${CLOUD_RELAY}?action=celider_auth&mode=recover_account&email=${encodeURIComponent(email)}&code=${encodeURIComponent(recoveryEmailCode)}&t=${Date.now()}`).catch(() => {});
     }
 
@@ -1643,16 +2362,12 @@
     const USER_SUBMISSIONS_KEY = 'celider_user_submissions_v1';
     const VISTO_BUENO_MAP_KEY = 'celider_visto_bueno_map_v1';
 
-    function getVistoBuenoMap() {
-      return JSON.parse(localStorage.getItem(VISTO_BUENO_MAP_KEY) || '{}');
-    }
-
+    function getVistoBuenoMap() { return JSON.parse(localStorage.getItem(VISTO_BUENO_MAP_KEY) || '{}'); }
     function setVistoBuenoForRoom(targetRoomId, approvedBool) {
       const map = getVistoBuenoMap();
       map[targetRoomId] = Boolean(approvedBool);
       localStorage.setItem(VISTO_BUENO_MAP_KEY, JSON.stringify(map));
     }
-
     function isRoomBlockedByVistoBueno() {
       if (!appData.submittedBy) return false;
       const vbMap = getVistoBuenoMap();
@@ -1661,10 +2376,7 @@
       if (celiderAccount && celiderAccount.isAdmin) return false;
       return true;
     }
-
-    function isEditingLockedNow() {
-      return Boolean(appData.isLocked || isRoomBlockedByVistoBueno());
-    }
+    function isEditingLockedNow() { return Boolean(appData.isLocked || isRoomBlockedByVistoBueno()); }
 
     function registerUserSubmissionRecord(modelPayload) {
       const actor = currentMember || celiderAccount;
@@ -1768,15 +2480,10 @@
 
       let list = JSON.parse(localStorage.getItem(DISTRICT_QUALIFIED_KEY) || '[]');
       const record = {
-        entryId,
-        roomId,
-        centro,
-        comision,
+        entryId, roomId, centro, comision,
         name: d.name || 'Delegado/a',
         country: d.country || 'Representación',
-        total: subs.total,
-        mention: mentionLabel,
-        updatedAt: Date.now()
+        total: subs.total, mention: mentionLabel, updatedAt: Date.now()
       };
 
       const idx = list.findIndex(item => item.entryId === entryId);
@@ -1808,14 +2515,12 @@
             const id = `${arch.roomId}__${d.id || (d.name + '_' + d.country)}`;
             if (!map.has(id)) {
               map.set(id, {
-                entryId: id,
-                roomId: arch.roomId,
+                entryId: id, roomId: arch.roomId,
                 centro: m.centro || 'Centro Educativo Sin Especificar',
                 comision: m.comision || '',
                 name: d.name || 'Delegado/a',
                 country: d.country || 'Representación',
-                total: subs.total,
-                mention: getFinalMentionLabel(d),
+                total: subs.total, mention: getFinalMentionLabel(d),
                 updatedAt: arch.archivedAt || Date.now()
               });
             }
@@ -1828,9 +2533,7 @@
 
     function updateQualifiedBadge() {
       const badge = document.getElementById('qualifiedTotalBadge');
-      if (badge) {
-        badge.textContent = getAllDistrictQualifiedList().length;
-      }
+      if (badge) badge.textContent = getAllDistrictQualifiedList().length;
     }
 
     function renderDistrictQualifiedList() {
@@ -1869,9 +2572,7 @@
     }
 
     const savedDistrictReportUrl = localStorage.getItem(DISTRICT_REPORT_URL_KEY);
-    if (savedDistrictReportUrl) {
-      showDistrictReportResult(savedDistrictReportUrl);
-    }
+    if (savedDistrictReportUrl) showDistrictReportResult(savedDistrictReportUrl);
 
     function copyDistrictReportUrl() {
       const val = document.getElementById('districtReportUrlInput').value;
@@ -1892,10 +2593,7 @@
         const res = await fetch(CLOUD_RELAY, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'export_district_report',
-            qualifiedList
-          })
+          body: JSON.stringify({ action: 'export_district_report', qualifiedList })
         });
         const data = await res.json();
         if (data && data.ok && data.url) {
@@ -2830,14 +3528,9 @@
       const colorIdx = Math.abs(existingId.split('').reduce((a, c) => a + c.charCodeAt(0), 0)) % DIRECTOR_COLORS.length;
 
       currentMember = {
-        id: existingId,
-        nombres,
-        apellidos,
+        id: existingId, nombres, apellidos,
         fullName: `${nombres} ${apellidos}`,
-        calidad,
-        rolMesa,
-        email,
-        pass,
+        calidad, rolMesa, email, pass,
         color: currentMember ? currentMember.color : DIRECTOR_COLORS[colorIdx]
       };
 
@@ -2866,13 +3559,9 @@
       }
 
       const newManual = {
-        id: 'man_' + Date.now(),
-        nombres,
-        apellidos,
+        id: 'man_' + Date.now(), nombres, apellidos,
         fullName: `${nombres} ${apellidos}`,
-        calidad,
-        rolMesa,
-        isManual: true,
+        calidad, rolMesa, isManual: true,
         color: DIRECTOR_COLORS[(appData.manualDirectors.length + 2) % DIRECTOR_COLORS.length]
       };
 
@@ -2898,6 +3587,29 @@
     let isChatOpen = false;
     let unreadChatCount = 0;
     let lastLocalInputAt = 0;
+
+    function refreshHeaderUserAndNotifs() {
+      const nameEl = document.getElementById('topUserName');
+      const roleEl = document.getElementById('topUserRole');
+      const initEl = document.getElementById('topUserInitial');
+      const notifEl = document.getElementById('topNotifCount');
+
+      const activeActor = currentMember || celiderAccount;
+      if (activeActor) {
+        const displayName = activeActor.fullName || activeActor.username || 'Integrante';
+        if (nameEl) nameEl.textContent = displayName;
+        if (roleEl) roleEl.textContent = activeActor.calidad || activeActor.cargo || 'Mesa Directiva';
+        if (initEl) initEl.textContent = displayName.trim().charAt(0).toUpperCase() || 'U';
+      } else {
+        if (nameEl) nameEl.textContent = 'Configurar Perfil';
+        if (roleEl) roleEl.textContent = 'Mesa Directiva';
+        if (initEl) initEl.textContent = 'U';
+      }
+
+      const pendingCount = Array.isArray(pendingUsersCache) ? pendingUsersCache.length : 0;
+      const totalNotifs = pendingCount + (unreadChatCount || 0);
+      if (notifEl) notifEl.textContent = String(totalNotifs);
+    }
 
     function setSyncIndicator(isSynced, customText) {
       const btn = document.getElementById('syncStatusBtn');
@@ -2970,13 +3682,11 @@
             packet.speakerQueue = appData.speakerQueue;
             packet.speechSessionEnded = appData.speechSessionEnded;
             packet.isLocked = Boolean(appData.isLocked);
+            packet.sessionLogs = appData.sessionLogs;
           }
-          if (includeMember && currentMember) {
-            packet.member = currentMember;
-          }
-          if (chatMsg) {
-            packet.chatMsg = chatMsg;
-          }
+          if (includeMember && currentMember) packet.member = currentMember;
+          if (chatMsg) packet.chatMsg = chatMsg;
+
           const encoded = encodeURIComponent(JSON.stringify(packet));
           if (encoded.length < 1800) {
             url += `&action=sync&payload=${encoded}`;
@@ -3004,6 +3714,7 @@
           appData.speakerQueue = remote.speakerQueue || appData.speakerQueue;
           appData.speechSessionEnded = Boolean(remote.speechSessionEnded);
           if (typeof remote.isLocked === 'boolean') appData.isLocked = remote.isLocked;
+          if (Array.isArray(remote.sessionLogs)) appData.sessionLogs = remote.sessionLogs;
           appData.updatedAt = remote.updatedAt;
           localStorage.setItem(getStorageKey(), JSON.stringify(appData));
 
@@ -3015,9 +3726,7 @@
           renderRanking();
         }
 
-        if (remote && remote.members) {
-          remoteMembers = remote.members;
-        }
+        if (remote && remote.members) remoteMembers = remote.members;
         renderConnectedDirectors();
 
         if (remote && Array.isArray(remote.chat)) {
@@ -3341,25 +4050,12 @@
       localStorage.setItem('monupe_last_room', roomId);
       window.history.replaceState({}, '', `${window.location.pathname}?sala=${encodeURIComponent(roomId)}`);
       appData = {
-        roomId,
-        updatedAt: Date.now(),
-        isLocked: false,
-        vistoBuenoGiven: false,
-        submittedBy: null,
-        sessionLogs: [],
+        roomId, updatedAt: Date.now(), isLocked: false, vistoBuenoGiven: false, submittedBy: null, sessionLogs: [],
         meta: {
-          centro: '',
-          comision: defaultCommission,
-          topico: OFFICIAL_TOPICS[defaultCommission],
-          presidente: '',
-          vicepresidente: '',
-          relator: '',
-          horaInicio: '08:00',
-          horaFin: ''
+          centro: '', comision: defaultCommission, topico: OFFICIAL_TOPICS[defaultCommission],
+          presidente: '', vicepresidente: '', relator: '', horaInicio: '08:00', horaFin: ''
         },
-        manualDirectors: [],
-        speakerQueue: [],
-        speechSessionEnded: false,
+        manualDirectors: [], speakerQueue: [], speechSessionEnded: false,
         delegates: Array.from({ length: 15 }, (_, i) => createEmptyDelegate(i))
       };
       if (currentMember) assignMemberToMesaMeta(currentMember);
@@ -3612,9 +4308,7 @@
       const searchQ = (document.getElementById('rollSearchInput')?.value || '').toLowerCase().trim();
 
       tbody.innerHTML = appData.delegates.map((d, i) => {
-        if (searchQ && !`${d.name || ''} ${d.country || ''}`.toLowerCase().includes(searchQ)) {
-          return '';
-        }
+        if (searchQ && !`${d.name || ''} ${d.country || ''}`.toLowerCase().includes(searchQ)) return '';
         const idStr = String(d.id);
         const queuePos = appData.speakerQueue.indexOf(idStr);
         const isInQueue = queuePos !== -1;
@@ -3811,9 +4505,7 @@
     function updateDelegateMention(idx, val) {
       if (isEditingLockedNow()) return;
       appData.delegates[idx].mention = val;
-      if (appData.delegates[idx].paseMonupe === 'SÍ - PASE A MONUPE II') {
-        recordQualifiedDelegateToDistrict(appData.delegates[idx]);
-      }
+      if (appData.delegates[idx].paseMonupe === 'SÍ - PASE A MONUPE II') recordQualifiedDelegateToDistrict(appData.delegates[idx]);
       saveState(true);
       renderRanking();
     }
@@ -3821,29 +4513,22 @@
     function updateCustomMentionText(idx, val) {
       if (isEditingLockedNow()) return;
       appData.delegates[idx].customMention = val;
-      if (appData.delegates[idx].paseMonupe === 'SÍ - PASE A MONUPE II') {
-        recordQualifiedDelegateToDistrict(appData.delegates[idx]);
-      }
+      if (appData.delegates[idx].paseMonupe === 'SÍ - PASE A MONUPE II') recordQualifiedDelegateToDistrict(appData.delegates[idx]);
       saveState(true);
     }
 
     function updateDelegatePase(idx, val) {
       if (isEditingLockedNow()) return;
       appData.delegates[idx].paseMonupe = val;
-      if (val === 'SÍ - PASE A MONUPE II') {
-        recordQualifiedDelegateToDistrict(appData.delegates[idx]);
-      } else {
-        removeQualifiedDelegateFromDistrict(appData.delegates[idx]);
-      }
+      if (val === 'SÍ - PASE A MONUPE II') recordQualifiedDelegateToDistrict(appData.delegates[idx]);
+      else removeQualifiedDelegateFromDistrict(appData.delegates[idx]);
       saveState(true);
       renderRanking();
     }
 
     function renderRanking() {
       const onlyPassed = Boolean(document.getElementById('filterOnlyMonupeII')?.checked);
-      const ranked = getSortedRankedDelegates().filter(d =>
-        !onlyPassed || d.paseMonupe === 'SÍ - PASE A MONUPE II'
-      );
+      const ranked = getSortedRankedDelegates().filter(d => !onlyPassed || d.paseMonupe === 'SÍ - PASE A MONUPE II');
       const disabledAttr = isEditingLockedNow() ? 'disabled' : '';
 
       document.getElementById('rankingTbody').innerHTML = ranked.map((d, pos) => {
@@ -3916,9 +4601,7 @@
       document.getElementById('generatedSheetBox').style.display = 'block';
     }
 
-    if (lastGeneratedSheetUrl) {
-      showGeneratedSheetResult(lastGeneratedSheetUrl);
-    }
+    if (lastGeneratedSheetUrl) showGeneratedSheetResult(lastGeneratedSheetUrl);
 
     async function exportarAGoogleSheets() {
       const btn = document.getElementById('btnExportSheets');
@@ -3928,20 +4611,14 @@
 
       try {
         const duracion = document.getElementById('sessionDigits').textContent || '00:00:00';
-
         await fetch(CLOUD_RELAY, {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            roomId: roomId,
-            updatedAt: Date.now(),
-            meta: appData.meta,
-            delegates: appData.delegates,
-            manualDirectors: appData.manualDirectors,
-            speakerQueue: appData.speakerQueue,
-            speechSessionEnded: appData.speechSessionEnded,
-            isLocked: Boolean(appData.isLocked),
+            roomId: roomId, updatedAt: Date.now(), meta: appData.meta, delegates: appData.delegates,
+            manualDirectors: appData.manualDirectors, speakerQueue: appData.speakerQueue,
+            speechSessionEnded: appData.speechSessionEnded, isLocked: Boolean(appData.isLocked),
             sessionLogs: appData.sessionLogs
           })
         });
@@ -4053,12 +4730,7 @@
             event.target.value = '';
             return;
           }
-          appData = {
-            ...appData,
-            ...imported,
-            roomId: roomId,
-            updatedAt: Date.now()
-          };
+          appData = { ...appData, ...imported, roomId: roomId, updatedAt: Date.now() };
           if (!Array.isArray(appData.manualDirectors)) appData.manualDirectors = [];
           if (!Array.isArray(appData.speakerQueue)) appData.speakerQueue = [];
           if (!Array.isArray(appData.sessionLogs)) appData.sessionLogs = [];
