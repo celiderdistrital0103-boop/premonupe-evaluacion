@@ -3702,7 +3702,7 @@
 
         const res = await fetch(url);
         if (!res.ok) return;
-        const remote = await res.json();
+        const remote = await res.json();setSyncIndicator(true, 'Sincronizado en vivo');
 
         const isEditingNow = (Date.now() - lastLocalInputAt) < 1600 ||
           ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
