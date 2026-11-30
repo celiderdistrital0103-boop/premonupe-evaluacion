@@ -4727,31 +4727,6 @@
       setSyncIndicator(true, 'Sincronizado en vivo');
       window.location.href = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullBody)}`;
     }
-      const { body } = buildPassedMonupeText();
-      const senderName = (currentMember && currentMember.fullName) || (celiderAccount && celiderAccount.fullName) || 'Mesa Directiva';
-      const senderMail = (currentMember && currentMember.email) || (celiderAccount && celiderAccount.email) || '';
-      const fullBody = `Enviado desde consola por: ${senderName}${senderMail ? ` (${senderMail})` : ''}\n\n` + body;
-      const subject = `Acta y Clasificados MONUPE II — ${appData.meta.comision} (${roomId})`;
-
-      setSyncIndicator(false, 'Enviando correo...');
-      try {
-        const shortBody = encodeURIComponent(body.slice(0, 1400));
-        const url = `${CLOUD_RELAY}?action=send_report_email&to=${encodeURIComponent(toEmail)}&subject=${encodeURIComponent(subject)}&body=${shortBody}&t=${Date.now()}`;
-        const res = await fetch(url);
-        const data = await res.json();
-
-        if (data && data.ok) {
-          appendSessionLog(`✉ Correo enviado a ${toEmail}`, true);
-          setSyncIndicator(true, 'Sincronizado en vivo');
-          showLiveToast(`✉ Correo enviado a ${toEmail}`);
-          alert(`✅ ¡Correo enviado correctamente a ${toEmail}!`);
-          return;
-        }
-      } catch (err) {}
-
-      setSyncIndicator(true, 'Sincronizado en vivo');
-      window.location.href = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    }
 
     function exportarJSON() {
       const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
