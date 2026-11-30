@@ -4693,7 +4693,7 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
-    async function enviarCorreoResultados() {
+  async function enviarCorreoResultados() {
       const toInput = document.getElementById('exportReportEmailInput');
       const toEmail = (toInput ? toInput.value : '').trim() || (currentMember && currentMember.email) || (celiderAccount && celiderAccount.email) || '';
       if (!toEmail || !toEmail.includes('@')) {
@@ -4717,15 +4717,46 @@
           setSyncIndicator(true, 'Sincronizado en vivo');
           showLiveToast(`✉ Correo enviado a ${toEmail}`);
           alert(`✅ ¡Correo enviado correctamente a ${toEmail}!`);
-        } else {
-          setSyncIndicator(true, 'Sincronizado en vivo');
-          window.location.href = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          return;
         }
-      } catch (err) {
-        setSyncIndicator(true, 'Sincronizado en vivo');
-        window.location.href = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      }
+      } catch (err) {}
+
+      setSyncIndicator(true, 'Sincronizado en vivo');
+      window.location.href = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
+
+    function exportarJSON() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Respaldo_Permanente_${roomId}.json`;
+      a.click();
+    }
+
+    function importarJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported || !Array.isArray(imported.delegates)) {
+            alert('El archivo seleccionado no es un respaldo JSON válido de MONUPE II.');
+            return;
+          }
+          if (!confirm(`¿Deseas restaurar este respaldo (${imported.delegates.length} delegados) en la sala actual ${roomId}?`)) {
+            event.target.value = '';
+            return;
+          }
+          appData = { ...appData, ...imported, roomId: roomId, updatedAt: Date.now() };
+          if (!Array.isArray(appData.manualDirectors)) appData.manualDirectors = [];
+          if (!Array.isArray(appData.speakerQueue)) appData.speakerQueue = [];
+          if (!Array.isArray(appData.sessionLogs)) appData.sessionLogs = [];
+          appData.delegates.forEach(d => {
+            if (typeof d.speechesCount !== 'number') d.speechesCount = 0;
+            if (typeof d.warningsCount !== 'number') d.warningsCount = 0;
+            if (typeof d.participationNote !== 'string') d.participationNote = '';
+            if (d.paseMonupe === 'SÍ - PASE A MONUPE II') recordQualifiedDelegateToDistrict(d);
           });
 
           appendSessionLog('⬆ Respaldo JSON restaurado en la consola', false);
@@ -4764,8 +4795,8 @@
       assignMemberToMesaMeta(currentMember);
       knownMemberIds.add(currentMember.id);
       renderConnectedDirectors();
-      syncWithCloud({ includeMember: true });
     }
+    syncWithCloud({ includeMember: Boolean(currentMember) });
   </script>
 </body>
 </html>
