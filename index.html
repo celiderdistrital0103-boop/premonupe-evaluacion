@@ -692,6 +692,17 @@
       font-weight: 700;
     }
 
+    .role-admin-tag {
+      background: var(--prussian);
+      color: var(--aqua);
+      border: 1px solid var(--inst-blue);
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+
     .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.72rem; }
     @media (max-width: 600px) { .form-grid-2 { grid-template-columns: 1fr; } }
 
@@ -721,6 +732,17 @@
       background: var(--white);
     }
     .field-input:focus { outline: none; border-color: var(--action-blue); }
+
+    .role-select-sm {
+      padding: 0.28rem 0.48rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--prussian);
+      background: var(--white);
+      max-width: 225px;
+    }
 
     .session-clock-sub { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--pale-turq); }
     .session-clock-digits { font-size: 1.88rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--aqua); }
@@ -866,19 +888,33 @@
       flex-shrink: 0;
     }
 
+    .room-history-card {
+      background: var(--white);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--inst-blue);
+      border-radius: 8px;
+      padding: 0.58rem 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
     .portal-subtabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.9rem; padding-bottom: 0.55rem; border-bottom: 1px solid var(--border-soft); }
     .portal-subtab-btn { border: 1px solid var(--border-soft); background: var(--ice-blue); color: var(--prussian); padding: 0.4rem 0.72rem; border-radius: 8px; font-size: 0.76rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; }
     .portal-subtab-btn.active { background: var(--inst-blue); color: var(--white); border-color: var(--inst-blue); }
 
     .archive-model-card { background: var(--white); border: 1px solid var(--border-soft); border-left: 4px solid var(--action-blue); border-radius: 10px; padding: 0.8rem 0.95rem; margin-bottom: 0.6rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.7rem; }
-    .pending-user-card, .active-user-card { background: var(--white); border: 1px solid var(--border-soft); border-radius: 8px; padding: 0.52rem 0.72rem; margin-bottom: 0.42rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .pending-user-card, .active-user-card { background: var(--white); border: 1px solid var(--border-soft); border-radius: 8px; padding: 0.6rem 0.78rem; margin-bottom: 0.48rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.55rem; }
     .pending-user-card { border-color: #fcd34d; background: #fffbeb; }
 
     .celider-team-chat-box { height: 255px; overflow-y: auto; background: var(--slate-bg); border: 1px solid var(--border-soft); border-radius: 10px; padding: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.65rem; }
 
     .modal-box { display: none; position: fixed; inset: 0; background: rgba(8, 47, 79, 0.55); z-index: 9000; justify-content: center; align-items: center; padding: 1rem; }
     .modal-box.open { display: flex; }
-    .modal-content { background: var(--white); border-radius: 10px; max-width: 560px; width: 100%; padding: 1.35rem; border: 1px solid var(--border-soft); max-height: 90vh; overflow-y: auto; }
+    .modal-content { background: var(--white); border-radius: 10px; max-width: 610px; width: 100%; padding: 1.35rem; border: 1px solid var(--border-soft); max-height: 90vh; overflow-y: auto; }
     .modal-content.wide { max-width: 840px; }
     .modal-content.xl { max-width: 1120px; }
 
@@ -978,7 +1014,7 @@
                 <div class="sidebar-brand-sys">CONTROL Y GESTIÓN</div>
               </div>
             </div>
-            <span class="admin-pill-badge">ADMIN</span>
+            <span class="admin-pill-badge" id="sidebarAdminBadge">ADMIN</span>
           </div>
           <div class="sidebar-brand-sub">Sistema de administración y evaluación de Modelos de Naciones Unidas • Distrito 01-03</div>
         </div>
@@ -1153,7 +1189,7 @@
       <!-- ÁREA PRINCIPAL DE MÓDULOS -->
       <main class="main-container">
         <div class="locked-banner" id="lockedActaBanner">
-          <span>EVALUACIÓN FINALIZADA Y ARCHIVADA EN CELIDER 01-03 — Las notas están bloqueadas. Solo con visto bueno o cuenta administradora puede reabrirse.</span>
+          <span>EVALUACIÓN FINALIZADA Y ARCHIVADA EN CELIDER 01-03 — Las notas están bloqueadas. Solo con visto bueno o cuenta directiva de CELIDER puede reabrirse.</span>
           <button type="button" class="btn btn-azure" style="padding:0.3rem 0.68rem; font-size:0.74rem;" onclick="requestUnlockActa()">
             <svg class="ico ico-sm"><use href="#icon-unlock"/></svg><span>Reabrir con Cuenta CELIDER</span>
           </button>
@@ -1504,7 +1540,7 @@
               <div>
                 <div class="panel-title">Ranking Oficial en Vivo (Con Desempate), Diplomas y Cierre Distrital</div>
                 <p class="panel-subtitle">
-                  Al pulsar <strong>Finalizar Evaluación y Subir</strong>, la rúbrica pasa a <strong>Evaluaciones Realizadas</strong>; una vez que reciba el <strong>Visto Bueno</strong>, sus clasificados entran oficialmente a la lista de <strong>MONUPE II</strong>.
+                  Al pulsar <strong>Finalizar Evaluación y Subir</strong>, la rúbrica pasa a <strong>Mis Salas y Evaluaciones</strong>; una vez que reciba el <strong>Visto Bueno</strong>, sus clasificados entran oficialmente a la lista de <strong>MONUPE II</strong>.
                 </p>
               </div>
               <div style="display:flex; gap:0.45rem; align-items:center; flex-wrap:wrap;">
@@ -1621,7 +1657,7 @@
     </div>
   </div>
 
-  <!-- MODAL UNIFICADO: INICIAR SESIÓN / CREAR CUENTA / MI PERFIL -->
+  <!-- MODAL UNIFICADO: INICIAR SESIÓN / CREAR CUENTA / MI PERFIL Y MIS SALAS -->
   <div class="modal-box" id="authModal">
     <div class="modal-content">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem; border-bottom:1px solid var(--border-soft); padding-bottom:0.6rem;">
@@ -1664,8 +1700,8 @@
 
         <!-- CREAR CUENTA -->
         <div id="formAuthRegister" style="display:none;">
-          <p style="font-size:0.75rem; color:var(--prussian); background:var(--ice-blue); border:1px solid var(--border-soft); padding:0.5rem 0.7rem; border-radius:8px; margin-bottom:0.7rem;">
-            Al registrarte te enviaremos un <strong>correo de confirmación</strong> con tu <strong>usuario y contraseña</strong>. Tu cuenta quedará lista en "Cuentas de Evaluadores" para aprobación de Presidencia Distrital.
+          <p style="font-size:0.75rem; color:var(--prussian); background:var(--ice-blue); border:1px solid var(--border-soft); padding:0.52rem 0.72rem; border-radius:8px; margin-bottom:0.7rem;">
+            Te enviaremos un correo institucional con tu <strong>Usuario, Contraseña y Calidad de Voluntario</strong>. Cuando CELIDER 01-03 apruebe tu cuenta (o te asigne un cargo directivo), recibirás la confirmación oficial en tu correo.
           </p>
 
           <div class="form-grid-2">
@@ -1745,14 +1781,14 @@
         </div>
       </div>
 
-      <!-- VISTA CUENTA ACTIVA (PERFIL, CAMBIO DE ROL, CONTRASEÑA Y CERRAR SESIÓN) -->
+      <!-- VISTA CUENTA ACTIVA (PERFIL, MIS SALAS INGRESADAS, CONTRASEÑA Y CERRAR SESIÓN) -->
       <div id="authLoggedView" style="display:none;">
         <div class="account-hero-card">
           <div class="account-avatar-lg" id="accProfileAvatar">U</div>
           <div style="flex:1; min-width:0;">
             <div style="font-weight:800; font-size:0.95rem; color:var(--prussian);" id="accProfileName">Usuario</div>
             <div style="font-size:0.75rem; color:var(--text-muted);" id="accProfileMeta">@usuario • correo</div>
-            <div style="margin-top:0.25rem;" id="accProfileBadge"></div>
+            <div style="margin-top:0.28rem; display:flex; gap:0.35rem; flex-wrap:wrap;" id="accProfileBadge"></div>
           </div>
         </div>
 
@@ -1773,11 +1809,19 @@
               <option value="Voluntario Regional">Voluntario Regional</option>
               <option value="Voluntario Nacional">Voluntario Nacional</option>
               <option value="Aprendiz">Aprendiz</option>
-              <option value="Presidencia Distrital CELIDER 01-03">Presidencia Distrital CELIDER 01-03</option>
             </select>
           </div>
         </div>
         <button type="button" class="btn btn-azure" style="width:100%; margin-bottom:0.85rem;" onclick="updateActiveMesaRole()">Actualizar Perfil en esta Sala</button>
+
+        <!-- MIS SALAS INGRESADAS / CÓDIGOS DE SALA -->
+        <div style="background:var(--slate-bg); border:1px solid var(--border-soft); border-radius:8px; padding:0.75rem; margin-bottom:0.85rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.48rem; gap:0.4rem;">
+            <strong style="font-size:0.78rem; color:var(--prussian);">Mis Salas Ingresadas / Realizadas (Códigos de Acceso)</strong>
+            <button type="button" class="btn btn-outline-light" style="padding:0.2rem 0.5rem; font-size:0.7rem;" onclick="syncMyRoomsFromCloud()"><svg class="ico ico-sm"><use href="#icon-refresh"/></svg><span>Refrescar</span></button>
+          </div>
+          <div id="authMyRoomsList" style="max-height:175px; overflow-y:auto;"></div>
+        </div>
 
         <div style="background:var(--slate-bg); border:1px solid var(--border-soft); border-radius:8px; padding:0.75rem; margin-bottom:0.85rem;">
           <strong style="font-size:0.78rem; color:var(--prussian); display:block; margin-bottom:0.45rem;">Cambiar Contraseña</strong>
@@ -1818,10 +1862,10 @@
             <svg class="ico ico-sm"><use href="#icon-award"/></svg><span>Clasificados MONUPE II (<span id="qualifiedTotalBadge">0</span>)</span>
           </button>
           <button type="button" class="portal-subtab-btn" id="subtabBtnAccount" onclick="switchPortalSubtab('account')">
-            <svg class="ico ico-sm"><use href="#icon-clipboard"/></svg><span>Evaluaciones Realizadas (<span id="myUploadedRubricsCount">0</span>)</span>
+            <svg class="ico ico-sm"><use href="#icon-clipboard"/></svg><span>Mis Salas y Evaluaciones (<span id="myUploadedRubricsCount">0</span>)</span>
           </button>
           <button type="button" class="portal-subtab-btn" id="subtabBtnTeam" onclick="switchPortalSubtab('team')">
-            <svg class="ico ico-sm"><use href="#icon-users"/></svg><span>Cuentas de Evaluadores</span>
+            <svg class="ico ico-sm"><use href="#icon-users"/></svg><span>Cuentas y Cargos CELIDER</span>
             <span class="chat-badge-count" id="teamPendingBadge" style="display:inline-block;">0</span>
           </button>
           <button type="button" class="portal-subtab-btn" id="subtabBtnChat" onclick="switchPortalSubtab('chat')"><svg class="ico ico-sm"><use href="#icon-message"/></svg><span>Chat Equipo CELIDER 01-03</span></button>
@@ -1934,6 +1978,21 @@
             </div>
           </div>
 
+          <!-- HISTORIAL DE SALAS INGRESADAS / REALIZADAS -->
+          <div class="panel-card" style="background:var(--ice-blue); margin-bottom:0.85rem;">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Mis Salas Ingresadas y Realizadas (Códigos de Recuperación)</div>
+                <p class="panel-subtitle">Accede nuevamente a cualquiera de tus salas con un clic o copia el código si surge algún inconveniente.</p>
+              </div>
+              <button type="button" class="btn btn-outline-light" style="padding:0.26rem 0.58rem; font-size:0.72rem;" onclick="syncMyRoomsFromCloud()">
+                <svg class="ico ico-sm"><use href="#icon-refresh"/></svg><span>Actualizar Salas</span>
+              </button>
+            </div>
+            <div id="myRoomsHistoryList"></div>
+          </div>
+
+          <!-- HISTORIAL DE EVALUACIONES SUBIDAS -->
           <div class="panel-card" style="background:var(--slate-bg);">
             <div class="panel-header">
               <div>
@@ -1946,9 +2005,12 @@
         </div>
 
         <div id="portalSubtabTeam" style="display:none;">
-          <div id="pendingApprovalsSection" style="display:none; margin-bottom:0.9rem; background:#fffbeb; border:1px solid #fcd34d; border-radius:10px; padding:0.8rem 0.95rem;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
-              <strong style="font-size:0.82rem; color:#92400e;">Solicitudes de Evaluadores Pendientes de Aprobación (<span id="pendingUsersCount">0</span>)</strong>
+          <div id="pendingApprovalsSection" style="display:none; margin-bottom:0.9rem; background:#fffbeb; border:1px solid #fcd34d; border-radius:10px; padding:0.85rem 0.95rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem; flex-wrap:wrap; gap:0.4rem;">
+              <div>
+                <strong style="font-size:0.82rem; color:#92400e;">Solicitudes Pendientes de Aprobación (<span id="pendingUsersCount">0</span>)</strong>
+                <div style="font-size:0.72rem; color:#92400e;">Elige si entra como Evaluador o con un Cargo Directivo de CELIDER 01-03 (con permisos de administración) antes de aprobar.</div>
+              </div>
               <button type="button" class="btn btn-frosted" style="padding:0.24rem 0.52rem; font-size:0.71rem;" onclick="loadCeliderUsersDirectory()"><svg class="ico ico-sm"><use href="#icon-refresh"/></svg><span>Refrescar</span></button>
             </div>
             <div id="pendingUsersList"></div>
@@ -1957,8 +2019,8 @@
           <div style="background:var(--slate-bg); border:1px solid var(--border-soft); border-radius:10px; padding:0.85rem 0.95rem;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.55rem; flex-wrap:wrap; gap:0.4rem;">
               <div>
-                <strong style="font-size:0.84rem; color:var(--prussian);">Administración de Cuentas de Evaluadores — CELIDER 01-03</strong>
-                <div style="font-size:0.72rem; color:var(--text-muted);">Aprueba solicitudes, cambia cargos, restablece contraseñas, suspende o elimina cuentas.</div>
+                <strong style="font-size:0.84rem; color:var(--prussian);">Administración de Cuentas y Cargos Directivos — CELIDER 01-03</strong>
+                <div style="font-size:0.72rem; color:var(--text-muted);">Asigna cargos directivos (Presidencia, Secretarías o Coordinación Agentes al 100) para otorgar permisos de administración, cambia calidad, restablece claves o suspende cuentas.</div>
               </div>
               <button type="button" class="btn btn-frosted" style="padding:0.24rem 0.52rem; font-size:0.71rem;" onclick="loadCeliderUsersDirectory()"><svg class="ico ico-sm"><use href="#icon-refresh"/></svg><span>Actualizar Lista</span></button>
             </div>
@@ -2272,7 +2334,30 @@
       <button type="button" class="btn btn-danger" style="padding:0.8rem 1.5rem; font-size:1rem;" onclick="closeFullscreenClock()">✕ Salir</button>
     </div>
   </div>
-  <script>
+<script>
+    const CELIDER_ROLE_OPTIONS = [
+      'Evaluador / Voluntario',
+      'Presidencia Distrital',
+      'Secretaría General',
+      'Secretaría de Proyectos',
+      'Secretaría de Comunicaciones',
+      'Secretaría de Capacitaciones',
+      'Coordinación de Agentes al 100'
+    ];
+
+    const CELIDER_ADMIN_ROLES = [
+      'Presidencia Distrital',
+      'Secretaría General',
+      'Secretaría de Proyectos',
+      'Secretaría de Comunicaciones',
+      'Secretaría de Capacitaciones',
+      'Coordinación de Agentes al 100'
+    ];
+
+    function isCeliderAdminRole(roleName) {
+      return CELIDER_ADMIN_ROLES.includes((roleName || '').trim());
+    }
+
     function toggleTopDropdown(panelId, event) {
       if (event) event.stopPropagation();
       const target = document.getElementById(panelId);
@@ -2459,14 +2544,14 @@
     localStorage.setItem('monupe_last_room', roomId);
     window.history.replaceState({}, '', `${window.location.pathname}?sala=${encodeURIComponent(roomId)}`);
 
-    function getDirectRoomUrl() {
-      return `${window.location.origin}${window.location.pathname}?sala=${encodeURIComponent(roomId)}`;
+    function getDirectRoomUrl(targetRoomId = roomId) {
+      return `${window.location.origin}${window.location.pathname}?sala=${encodeURIComponent(targetRoomId)}`;
     }
 
     function updateRoomBadges() {
       document.getElementById('roomCodeBadge').textContent = `SALA: ${roomId}`;
       document.getElementById('hubCurrentCode').textContent = roomId;
-      document.getElementById('hubDirectLink').value = getDirectRoomUrl();
+      document.getElementById('hubDirectLink').value = getDirectRoomUrl(roomId);
     }
     updateRoomBadges();
 
@@ -2530,7 +2615,7 @@
     });
 
     /* ========================================================================
-     * UTILIDADES DE USUARIO, AUTENTICACIÓN UNIFICADA Y PORTAL CELIDER
+     * AUTENTICACIÓN OBLIGATORIA, CARGOS CELIDER Y HISTORIAL DE SALAS
      * ======================================================================== */
     const LOCAL_ADMIN_CREDS_KEY = 'celider_local_admin_creds_v1';
     const LOCAL_PENDING_KEY = 'celider_local_pending_v1';
@@ -2541,15 +2626,23 @@
     const VISTO_BUENO_MAP_KEY = 'celider_visto_bueno_map_v1';
 
     let celiderAccount = JSON.parse(localStorage.getItem('celider_district_account')) || null;
+    if (celiderAccount && celiderAccount.pendingApproval) {
+      // Cuentas sin aprobación no pueden mantener sesión activa con bloqueo obligatorio
+      celiderAccount = null;
+      localStorage.removeItem('celider_district_account');
+    }
     let currentMember = JSON.parse(localStorage.getItem('monupe_volunteer_profile')) || null;
+    if (!celiderAccount) currentMember = null;
+
     let masterArchiveCache = [];
     let pendingUsersCache = [];
     let activeUsersCache = [];
     let celiderTeamChatCache = [];
+    let myRoomsCache = [];
     let selectedArchiveModel = null;
     let pendingUnlockAfterLogin = false;
     let pendingOpenPortalAfterLogin = false;
-    let accountPanelFilter = 'mine'; // 'mine' | 'approved' | 'pending' | 'all'
+    let accountPanelFilter = 'mine';
 
     let recoveryEmailCode = '';
     let recoveryTargetRecord = null;
@@ -2560,9 +2653,47 @@
         pass: 'CELIDER0103',
         fullName: 'Presidencia Distrital CELIDER 01-03',
         email: 'celiderdistrital0103@gmail.com',
-        cargo: 'Presidencia Distrital CELIDER 01-03',
-        isAdmin: true
+        calidad: 'Voluntario Distrital',
+        cargoCelider: 'Presidencia Distrital',
+        cargo: 'Presidencia Distrital',
+        isAdmin: true,
+        isMasterAdmin: true
       };
+    }
+
+    function hasAdminPrivileges() {
+      return Boolean(celiderAccount && (celiderAccount.isAdmin || isCeliderAdminRole(celiderAccount.cargoCelider)));
+    }
+
+    function enforceMandatoryAuth() {
+      const shell = document.querySelector('.app-shell');
+      const chatFab = document.querySelector('.chat-fab');
+      const authModal = document.getElementById('authModal');
+      const closeBtn = authModal ? authModal.querySelector('button[onclick*="closeModal(\'authModal\')"]') : null;
+      const isLogged = Boolean(celiderAccount && !celiderAccount.pendingApproval);
+
+      if (!isLogged) {
+        if (shell) {
+          shell.style.filter = 'blur(8px)';
+          shell.style.pointerEvents = 'none';
+          shell.style.userSelect = 'none';
+        }
+        if (chatFab) chatFab.style.display = 'none';
+        if (closeBtn) closeBtn.style.display = 'none';
+        if (authModal) {
+          authModal.style.background = 'linear-gradient(135deg, rgba(8, 47, 79, 0.96) 0%, rgba(16, 91, 145, 0.95) 100%)';
+        }
+        openAuthModal('login');
+      } else {
+        if (shell) {
+          shell.style.filter = '';
+          shell.style.pointerEvents = '';
+          shell.style.userSelect = '';
+        }
+        if (chatFab) chatFab.style.display = 'flex';
+        if (closeBtn) closeBtn.style.display = 'inline-flex';
+        if (authModal) authModal.style.background = '';
+      }
     }
 
     function cleanPartAlpha(str) {
@@ -2608,6 +2739,7 @@
       const apellidos = parts.slice(1).join(' ') || '';
       const existingId = (currentMember && currentMember.id) || ('dir_' + (accountObj.username || Math.random().toString(36).slice(2, 8)));
       const colorIdx = Math.abs(existingId.split('').reduce((a, c) => a + c.charCodeAt(0), 0)) % DIRECTOR_COLORS.length;
+      const isAdm = Boolean(accountObj.isAdmin || isCeliderAdminRole(accountObj.cargoCelider));
 
       currentMember = {
         id: existingId,
@@ -2615,8 +2747,9 @@
         nombres,
         apellidos,
         fullName: accountObj.fullName || accountObj.username,
-        calidad: accountObj.cargo || accountObj.calidad || 'Voluntario Distrital',
-        rolMesa: selectedRolMesa || (currentMember && currentMember.rolMesa) || (accountObj.isAdmin ? 'Presidencia' : 'Director/a de Evaluación'),
+        calidad: accountObj.calidad || accountObj.cargo || 'Voluntario Distrital',
+        cargoCelider: accountObj.cargoCelider || (isAdm ? 'Presidencia Distrital' : 'Evaluador / Voluntario'),
+        rolMesa: selectedRolMesa || (currentMember && currentMember.rolMesa) || (isAdm ? 'Presidencia' : 'Director/a de Evaluación'),
         email: accountObj.email || '',
         color: (currentMember && currentMember.color) || DIRECTOR_COLORS[colorIdx]
       };
@@ -2627,28 +2760,31 @@
     function openLoginModal() { openAuthModal('login'); }
 
     function openAuthModal(defaultTab = 'login') {
-      const isLogged = Boolean(celiderAccount);
+      const isLogged = Boolean(celiderAccount && !celiderAccount.pendingApproval);
       document.getElementById('authGuestView').style.display = isLogged ? 'none' : 'block';
       document.getElementById('authLoggedView').style.display = isLogged ? 'block' : 'none';
 
       if (isLogged) {
         document.getElementById('authModalTitle').textContent = 'Mi Cuenta — PRE-MONUPE';
-        document.getElementById('authModalSubtitle').textContent = 'Gestiona tu rol en esta sala, tu contraseña o cierra sesión';
+        document.getElementById('authModalSubtitle').textContent = 'Perfil oficial, historial de salas ingresadas, contraseña y cierre de sesión';
         const displayName = celiderAccount.fullName || celiderAccount.username;
         document.getElementById('accProfileAvatar').textContent = displayName.trim().charAt(0).toUpperCase() || 'U';
         document.getElementById('accProfileName').textContent = displayName;
         document.getElementById('accProfileMeta').textContent = `@${celiderAccount.username}${celiderAccount.email ? ' • ' + celiderAccount.email : ''}`;
-        const statusLabel = celiderAccount.isAdmin
-          ? `<span class="district-tag">Presidencia / Administrador</span>`
-          : (celiderAccount.pendingApproval
-              ? `<span class="part-badge" style="background:#fffbeb; color:#92400e; border:1px solid #fcd34d;">Cuenta de Evaluador (Pendiente de Aprobación Distrital)</span>`
-              : `<span class="district-tag">Cuenta de Evaluador Aprobada</span>`);
-        document.getElementById('accProfileBadge').innerHTML = statusLabel;
+
+        const cargoLabel = celiderAccount.cargoCelider || (hasAdminPrivileges() ? 'Presidencia Distrital' : 'Evaluador / Voluntario');
+        const calidadLabel = celiderAccount.calidad || celiderAccount.cargo || 'Voluntario Distrital';
+        const badgeHtml = hasAdminPrivileges()
+          ? `<span class="role-admin-tag">${cargoLabel} (Admin CELIDER)</span><span class="district-tag">${calidadLabel}</span>`
+          : `<span class="district-tag">Evaluador Aprobado • ${calidadLabel}</span>`;
+        document.getElementById('accProfileBadge').innerHTML = badgeHtml;
         document.getElementById('accEditRolMesa').value = (currentMember && currentMember.rolMesa) || 'Presidencia';
-        document.getElementById('accEditCalidad').value = (currentMember && currentMember.calidad) || celiderAccount.cargo || 'Voluntario Distrital';
+        document.getElementById('accEditCalidad').value = calidadLabel;
+        renderMyRoomsLists();
+        syncMyRoomsFromCloud();
       } else {
-        document.getElementById('authModalTitle').textContent = 'Acceso de Cuenta — PRE-MONUPE';
-        document.getElementById('authModalSubtitle').textContent = 'Inicia sesión o crea tu cuenta para participar en Mesa Directiva y Archivo Distrital';
+        document.getElementById('authModalTitle').textContent = 'Inicio de Sesión Obligatorio — PRE-MONUPE';
+        document.getElementById('authModalSubtitle').textContent = 'Inicia sesión con tu cuenta aprobada para evaluar. Si eres nuevo, crea tu cuenta y espera aprobación de CELIDER 01-03.';
         switchAuthTab(defaultTab);
       }
       openModal('authModal');
@@ -2664,13 +2800,29 @@
     }
 
     function finishUnifiedLogin(userObj, rolMesa) {
-      celiderAccount = userObj;
+      const cargoCelider = userObj.cargoCelider || (userObj.isAdmin ? 'Presidencia Distrital' : 'Evaluador / Voluntario');
+      const isAdm = Boolean(userObj.isAdmin || isCeliderAdminRole(cargoCelider));
+      celiderAccount = {
+        ...userObj,
+        calidad: userObj.calidad || userObj.cargo || 'Voluntario Distrital',
+        cargoCelider: cargoCelider,
+        cargo: isAdm ? cargoCelider : (userObj.calidad || userObj.cargo || 'Voluntario Distrital'),
+        isAdmin: isAdm,
+        pendingApproval: false
+      };
       localStorage.setItem('celider_district_account', JSON.stringify(celiderAccount));
       syncAccountToMesaMember(celiderAccount, rolMesa);
+
+      if (Array.isArray(userObj.rooms) && userObj.rooms.length > 0) {
+        mergeRoomsIntoLocalHistory(userObj.rooms);
+      }
+
       document.getElementById('authLoginPass').value = '';
+      enforceMandatoryAuth();
       refreshHeaderUserAndNotifs();
       renderConnectedDirectors();
-      appendSessionLog(`${currentMember.fullName} (${currentMember.calidad} • ${currentMember.rolMesa}) inició sesión`);
+      trackCurrentRoomForUser();
+      appendSessionLog(`${currentMember.fullName} (${celiderAccount.cargo} • ${currentMember.rolMesa}) inició sesión`);
       saveState(true);
       syncWithCloud({ includeData: true, includeMember: true });
       loadMasterArchive(true);
@@ -2713,7 +2865,7 @@
         const data = await res.json();
         if (data && data.ok && data.user) {
           if (data.user.suspended) {
-            alert('Tu cuenta de evaluador se encuentra suspendida temporalmente. Comunícate con la Presidencia Distrital.');
+            alert('Tu cuenta se encuentra suspendida temporalmente. Comunícate con la Presidencia Distrital.');
           } else {
             finishUnifiedLogin(data.user, rolMesa);
           }
@@ -2721,7 +2873,7 @@
           btn.textContent = 'Iniciar Sesión';
           return;
         } else if (data && data.pending) {
-          alert('Tu cuenta aún está pendiente de aprobación por la Presidencia Distrital CELIDER 01-03.');
+          alert('Tu cuenta aún está pendiente de aprobación por CELIDER 01-03.\n\nRecibirás un correo con tus credenciales confirmadas en cuanto sea aprobada.');
           btn.disabled = false;
           btn.textContent = 'Iniciar Sesión';
           return;
@@ -2733,8 +2885,11 @@
           username: adminCreds.username,
           fullName: adminCreds.fullName,
           email: adminCreds.email || 'celiderdistrital0103@gmail.com',
-          cargo: adminCreds.cargo,
-          isAdmin: true
+          calidad: adminCreds.calidad || 'Voluntario Distrital',
+          cargoCelider: adminCreds.cargoCelider || 'Presidencia Distrital',
+          cargo: adminCreds.cargo || 'Presidencia Distrital',
+          isAdmin: true,
+          isMasterAdmin: true
         }, rolMesa);
       } else if (localApprovedUser && localApprovedUser.pass === pass) {
         if (localApprovedUser.suspended) {
@@ -2744,8 +2899,10 @@
             username: localApprovedUser.username,
             fullName: localApprovedUser.fullName,
             email: localApprovedUser.email || '',
+            calidad: localApprovedUser.calidad || localApprovedUser.cargo || 'Voluntario Distrital',
+            cargoCelider: localApprovedUser.cargoCelider || 'Evaluador / Voluntario',
             cargo: localApprovedUser.cargo,
-            isAdmin: false
+            isAdmin: Boolean(localApprovedUser.isAdmin || isCeliderAdminRole(localApprovedUser.cargoCelider))
           }, rolMesa);
         }
       } else {
@@ -2763,8 +2920,7 @@
       const email = document.getElementById('authRegEmail').value.trim();
       let username = document.getElementById('authRegUser').value.trim().replace(/\s+/g, '');
       if (!username && (fn || ln)) username = buildThreeLetterHyphenUser(fn, ln);
-      const cargo = document.getElementById('authRegCargo').value.trim() || 'Voluntario Distrital';
-      const rolMesa = document.getElementById('authRegRolMesa').value;
+      const calidad = document.getElementById('authRegCargo').value.trim() || 'Voluntario Distrital';
       const pass = document.getElementById('authRegPass').value.trim();
 
       if (!fn || !ln || !email || !email.includes('@') || !username || !pass) {
@@ -2779,9 +2935,13 @@
 
       const btn = document.getElementById('btnSubmitAuthReg');
       btn.disabled = true;
-      btn.textContent = 'Creando cuenta y enviando correo...';
+      btn.textContent = 'Enviando solicitud y correo...';
 
-      const pendingObj = { username, fullName, email, cargo, pass, isAdmin: false, createdAt: Date.now() };
+      const pendingObj = {
+        username, fullName, email,
+        calidad, cargoCelider: 'Evaluador / Voluntario', cargo: calidad,
+        pass, isAdmin: false, createdAt: Date.now()
+      };
       const pendingList = JSON.parse(localStorage.getItem(LOCAL_PENDING_KEY) || '[]');
       if (!pendingList.some(p => p.username.toLowerCase() === username.toLowerCase())) {
         pendingList.push(pendingObj);
@@ -2790,21 +2950,12 @@
 
       let emailSentMsg = '';
       try {
-        const res = await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=register&user=${encodeURIComponent(username)}&pass=${encodeURIComponent(pass)}&name=${encodeURIComponent(fullName)}&email=${encodeURIComponent(email)}&cargo=${encodeURIComponent(cargo)}&t=${Date.now()}`);
+        const res = await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=register&user=${encodeURIComponent(username)}&pass=${encodeURIComponent(pass)}&name=${encodeURIComponent(fullName)}&email=${encodeURIComponent(email)}&cargo=${encodeURIComponent(calidad)}&t=${Date.now()}`);
         const data = await res.json();
         if (data && data.emailSent) {
-          emailSentMsg = `\n\nTe enviamos un correo de confirmación a ${email} con tu usuario y contraseña.`;
+          emailSentMsg = `\n\nSe envió un correo a ${email} con tu Usuario, Contraseña y Calidad de Voluntario.`;
         }
       } catch (e) {}
-
-      const sessionObj = {
-        username,
-        fullName,
-        email,
-        cargo,
-        isAdmin: false,
-        pendingApproval: true
-      };
 
       document.getElementById('authRegFirstName').value = '';
       document.getElementById('authRegLastName').value = '';
@@ -2812,8 +2963,10 @@
       document.getElementById('authRegUser').value = '';
       document.getElementById('authRegPass').value = '';
 
-      finishUnifiedLogin(sessionObj, rolMesa);
-      alert(`Cuenta creada correctamente.\n\nUsuario: ${username}\nContraseña: ${pass}\nCorreo: ${email}${emailSentMsg}\n\nYa estás conectado/a en la Mesa Directiva. Tu solicitud también quedó registrada en "Cuentas de Evaluadores" para aprobación de Presidencia Distrital.`);
+      document.getElementById('authLoginUser').value = username;
+      switchAuthTab('login');
+
+      alert(`Solicitud registrada correctamente.\n\n• Usuario: ${username}\n• Contraseña: ${pass}\n• Calidad: ${calidad}${emailSentMsg}\n\nPara entrar a evaluar necesitas que CELIDER 01-03 apruebe tu cuenta. Recibirás tu correo de confirmación oficial en cuanto esté activa.`);
 
       btn.disabled = false;
       btn.textContent = 'Crear Cuenta y Enviar Correo';
@@ -2823,11 +2976,13 @@
       if (!celiderAccount) return;
       const newRol = document.getElementById('accEditRolMesa').value;
       const newCalidad = document.getElementById('accEditCalidad').value;
-      celiderAccount.cargo = newCalidad;
+      celiderAccount.calidad = newCalidad;
+      if (!hasAdminPrivileges()) celiderAccount.cargo = newCalidad;
       localStorage.setItem('celider_district_account', JSON.stringify(celiderAccount));
       syncAccountToMesaMember(celiderAccount, newRol);
       refreshHeaderUserAndNotifs();
       renderConnectedDirectors();
+      trackCurrentRoomForUser();
       saveState(true);
       syncWithCloud({ includeData: true, includeMember: true });
       closeModal('authModal');
@@ -2851,7 +3006,7 @@
 
       if (!updatedRemote) {
         const adminCreds = getLocalAdminCreds();
-        if (celiderAccount.isAdmin) {
+        if (celiderAccount.isMasterAdmin) {
           if (oldPass !== adminCreds.pass) return alert('La contraseña actual no es correcta.');
           localStorage.setItem(LOCAL_ADMIN_CREDS_KEY, JSON.stringify({ ...adminCreds, pass: newPass }));
         } else {
@@ -2922,13 +3077,178 @@
     function logoutUnifiedAccount() {
       celiderAccount = null;
       currentMember = null;
+      myRoomsCache = [];
       localStorage.removeItem('celider_district_account');
       localStorage.removeItem('monupe_volunteer_profile');
-      closeModal('authModal');
       closeModal('celiderPortalModal');
       refreshHeaderUserAndNotifs();
       renderConnectedDirectors();
-      showLiveToast('Sesión cerrada correctamente');
+      enforceMandatoryAuth();
+      showLiveToast('Sesión cerrada');
+    }
+
+    /* ========================================================================
+     * HISTORIAL DE SALAS INGRESADAS / REALIZADAS (CON CÓDIGOS PARA REINGRESAR)
+     * ======================================================================== */
+    function getMyRoomsStorageKey() {
+      const u = (celiderAccount && celiderAccount.username) ? celiderAccount.username.toLowerCase() : 'guest';
+      return `celider_my_rooms_v1_${u}`;
+    }
+
+    function getLocalMyRooms() {
+      return JSON.parse(localStorage.getItem(getMyRoomsStorageKey()) || '[]');
+    }
+
+    function saveLocalMyRooms(list) {
+      localStorage.setItem(getMyRoomsStorageKey(), JSON.stringify(list.slice(0, 35)));
+    }
+
+    function mergeRoomsIntoLocalHistory(incomingRooms) {
+      const map = new Map();
+      getLocalMyRooms().forEach(r => map.set(r.roomId, r));
+      (incomingRooms || []).forEach(r => {
+        if (!r || !r.roomId) return;
+        const prev = map.get(r.roomId);
+        if (!prev || (r.lastAccess || 0) >= (prev.lastAccess || 0)) {
+          map.set(r.roomId, { ...prev, ...r });
+        }
+      });
+      const merged = Array.from(map.values()).sort((a, b) => (b.lastAccess || 0) - (a.lastAccess || 0));
+      myRoomsCache = merged;
+      saveLocalMyRooms(merged);
+      return merged;
+    }
+
+    let trackRoomDebounce = null;
+    function trackCurrentRoomForUser(immediate = false) {
+      if (!celiderAccount || !roomId) return;
+      const entry = {
+        roomId: roomId,
+        centro: (appData.meta.centro || '').trim() || 'Centro Educativo sin asignar',
+        comision: (appData.meta.comision || defaultCommission).trim(),
+        rolMesa: (currentMember && currentMember.rolMesa) || 'Mesa Directiva',
+        lastAccess: Date.now()
+      };
+      mergeRoomsIntoLocalHistory([entry]);
+      renderMyRoomsLists();
+
+      const pushFn = () => {
+        const u = celiderAccount && celiderAccount.username;
+        if (!u) return;
+        const url = `${CLOUD_RELAY}?action=celider_auth&mode=track_room&user=${encodeURIComponent(u)}&sala=${encodeURIComponent(entry.roomId)}&centro=${encodeURIComponent(entry.centro)}&comision=${encodeURIComponent(entry.comision)}&rolMesa=${encodeURIComponent(entry.rolMesa)}&t=${Date.now()}`;
+        fetch(url).catch(() => {});
+      };
+
+      clearTimeout(trackRoomDebounce);
+      if (immediate) pushFn();
+      else trackRoomDebounce = setTimeout(pushFn, 1200);
+    }
+
+    async function syncMyRoomsFromCloud() {
+      if (!celiderAccount) return;
+      let combined = getLocalMyRooms();
+      try {
+        const res = await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=my_rooms&user=${encodeURIComponent(celiderAccount.username)}&t=${Date.now()}`);
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.rooms)) {
+          combined = mergeRoomsIntoLocalHistory(data.rooms);
+        }
+      } catch (e) {}
+
+      // También añadir cualquier sala del archivo que pertenezca al usuario
+      const archiveMine = (masterArchiveCache || [])
+        .filter(arch => {
+          const u = (celiderAccount.username || '').toLowerCase();
+          const e = (celiderAccount.email || '').toLowerCase();
+          const n = (celiderAccount.fullName || '').toLowerCase();
+          const m = arch.meta || {};
+          return (u && (arch.submittedByUser || '').toLowerCase() === u) ||
+            (e && (arch.submittedByEmail || '').toLowerCase() === e) ||
+            (n && (arch.finalizedBy || '').toLowerCase() === n) ||
+            (n && (m.presidente || '').toLowerCase() === n);
+        })
+        .map(arch => ({
+          roomId: arch.roomId,
+          centro: (arch.meta && arch.meta.centro) || 'Centro Educativo Sin Especificar',
+          comision: (arch.meta && arch.meta.comision) || defaultCommission,
+          rolMesa: 'Evaluación Subida',
+          lastAccess: arch.archivedAt || Date.now()
+        }));
+
+      mergeRoomsIntoLocalHistory([...combined, ...archiveMine]);
+      renderMyRoomsLists();
+    }
+
+    function renderMyRoomsLists() {
+      const rooms = myRoomsCache.length ? myRoomsCache : getLocalMyRooms();
+      const targets = [
+        document.getElementById('authMyRoomsList'),
+        document.getElementById('myRoomsHistoryList')
+      ].filter(Boolean);
+
+      const emptyHtml = `<div style="font-size:0.76rem; color:var(--text-muted); padding:0.55rem; text-align:center; background:var(--white); border:1px solid var(--border-soft); border-radius:7px;">
+        Aún no tienes salas guardadas. Cada sala donde entres o evalúes aparecerá aquí con su código para volver cuando lo necesites.
+      </div>`;
+
+      const listHtml = rooms.length === 0 ? emptyHtml : rooms.map(r => {
+        const isCurrent = r.roomId === roomId;
+        const dateStr = r.lastAccess ? new Date(r.lastAccess).toLocaleString() : '';
+        return `
+          <div class="room-history-card" style="${isCurrent ? 'border-left-color:var(--status-green); background:#f0fdf4;' : ''}">
+            <div style="min-width:190px; flex:1;">
+              <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+                <span class="district-tag" style="font-family:Consolas, monospace; letter-spacing:0.5px;">${r.roomId}</span>
+                ${isCurrent ? `<span style="font-size:0.66rem; font-weight:800; color:var(--status-green);">SALA ACTUAL</span>` : ''}
+                <span style="font-size:0.67rem; color:var(--text-muted);">${dateStr}</span>
+              </div>
+              <div style="font-size:0.82rem; font-weight:700; color:var(--prussian); margin-top:0.18rem;">${r.centro || 'Centro Educativo sin asignar'}</div>
+              <div style="font-size:0.71rem; color:var(--text-muted);">${r.comision || ''} • ${r.rolMesa || 'Mesa Directiva'}</div>
+            </div>
+            <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-frosted" style="padding:0.24rem 0.5rem; font-size:0.7rem;" onclick="copySpecificRoomCode('${r.roomId}')"><svg class="ico ico-sm"><use href="#icon-copy"/></svg><span>Código</span></button>
+              ${!isCurrent ? `<button type="button" class="btn btn-azure" style="padding:0.24rem 0.56rem; font-size:0.7rem;" onclick="enterRoomFromHistory('${r.roomId}')">Entrar a Sala</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      targets.forEach(el => { el.innerHTML = listHtml; });
+    }
+
+    function copySpecificRoomCode(code) {
+      navigator.clipboard.writeText(`${code} — ${getDirectRoomUrl(code)}`);
+      showLiveToast(`Código ${code} y enlace copiados`);
+    }
+
+    async function enterRoomFromHistory(targetCode) {
+      const code = String(targetCode || '').trim().toUpperCase();
+      if (!code) return;
+      roomId = code;
+      localStorage.setItem('monupe_last_room', roomId);
+      window.history.replaceState({}, '', `${window.location.pathname}?sala=${encodeURIComponent(roomId)}`);
+
+      // Cargar desde localStorage si existe respaldo local para esa sala
+      const savedLocal = JSON.parse(localStorage.getItem(getStorageKey()));
+      if (savedLocal && Array.isArray(savedLocal.delegates)) {
+        appData = savedLocal;
+      } else {
+        appData.roomId = roomId;
+        appData.updatedAt = 0;
+      }
+
+      updateRoomBadges();
+      loadMetaUI();
+      updateLockUI();
+      renderRollCall();
+      renderSpeakerQueueUI();
+      renderMatrixEval();
+      renderRanking();
+      closeModal('authModal');
+      closeModal('celiderPortalModal');
+      await syncWithCloud({ includeMember: Boolean(currentMember) });
+      trackCurrentRoomForUser(true);
+      playTripleBeep();
+      showLiveToast(`Conectado a la sala ${roomId}`);
     }
 
     /* ========================================================================
@@ -2958,7 +3278,7 @@
       const cloudMatch = (masterArchiveCache || []).find(a => a.roomId === roomId);
       const hasVb = Boolean(appData.vistoBuenoGiven || (cloudMatch && cloudMatch.vistoBueno) || vbMap[roomId]);
       if (hasVb) return false;
-      if (celiderAccount && celiderAccount.isAdmin) return false;
+      if (hasAdminPrivileges()) return false;
       return true;
     }
 
@@ -2980,7 +3300,7 @@
         ownerUsername,
         ownerName,
         ownerEmail,
-        ownerCalidad: (actor && (actor.cargo || actor.calidad)) || 'Voluntario',
+        ownerCalidad: (actor && (actor.calidad || actor.cargo)) || 'Voluntario',
         roomId: modelPayload.roomId,
         centro: (modelPayload.meta && modelPayload.meta.centro) || 'Centro Educativo Sin Especificar',
         comision: (modelPayload.meta && modelPayload.meta.comision) || defaultCommission,
@@ -3068,8 +3388,10 @@
       const listBox = document.getElementById('myAccountModelsList');
       if (!listBox) return;
 
+      renderMyRoomsLists();
+
       const allModels = getMergedAccountModels();
-      const isAdmin = Boolean(celiderAccount && celiderAccount.isAdmin);
+      const isAdmin = hasAdminPrivileges();
       const myModels = actor ? allModels.filter(item => modelBelongsToActor(item, actor)) : [];
 
       const baseForStats = isAdmin ? allModels : myModels;
@@ -3122,6 +3444,7 @@
         const viewBtn = masterArchiveCache.some(a => a.roomId === s.roomId)
           ? `<button type="button" class="btn btn-azure" style="padding:0.28rem 0.62rem; font-size:0.72rem;" onclick="switchPortalSubtab('models'); openArchiveDetail('${s.roomId}')">Ver Rúbrica</button>`
           : '';
+        const enterBtn = `<button type="button" class="btn btn-outline-light" style="padding:0.28rem 0.56rem; font-size:0.72rem;" onclick="enterRoomFromHistory('${s.roomId}')">Entrar</button>`;
         const sheetBtn = s.sheetUrl
           ? `<a href="${s.sheetUrl}" target="_blank" class="btn btn-frosted" style="padding:0.28rem 0.62rem; font-size:0.72rem; text-decoration:none;">Sheet</a>`
           : '';
@@ -3136,10 +3459,11 @@
                 ${s.delegatesCount} delegados • <strong>${s.passedCount} propuestos para MONUPE II</strong>
               </div>
             </div>
-            <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
+            <div style="display:flex; gap:0.38rem; align-items:center; flex-wrap:wrap;">
               ${statusBadge}
               ${adminBtn}
               ${viewBtn}
+              ${enterBtn}
               ${sheetBtn}
             </div>
           </div>
@@ -3148,8 +3472,8 @@
     }
 
     async function toggleVistoBueno(targetRoomId, approve) {
-      if (!celiderAccount || !celiderAccount.isAdmin) {
-        return alert('Solo la Presidencia Distrital puede otorgar o retirar el visto bueno.');
+      if (!hasAdminPrivileges()) {
+        return alert('Solo cuentas con cargo directivo de CELIDER 01-03 pueden otorgar o retirar el visto bueno.');
       }
 
       setLocalVistoBueno(targetRoomId, approve);
@@ -3305,7 +3629,7 @@
     }
 
     /* ========================================================================
-     * PORTAL DISTRITAL CELIDER Y ADMINISTRACIÓN DE CUENTAS DE EVALUADORES
+     * PORTAL DISTRITAL CELIDER Y ADMINISTRACIÓN DE CARGOS DIRECTIVOS
      * ======================================================================== */
     function openCeliderPortal() {
       if (!celiderAccount) {
@@ -3313,20 +3637,24 @@
         openAuthModal('login');
         return;
       }
-      if (celiderAccount.pendingApproval && !celiderAccount.isAdmin) {
-        alert('Tu cuenta de evaluador está pendiente de aprobación por la Presidencia Distrital para entrar al Portal Distrital CELIDER.\n\nMientras tanto puedes seguir evaluando normalmente en tu sala de Mesa Directiva.');
-        return;
-      }
       pendingUnlockAfterLogin = false;
-      document.getElementById('celiderLoggedHeader').textContent = `Sesión activa: ${celiderAccount.fullName} — ${celiderAccount.cargo} (@${celiderAccount.username})`;
+      const isAdm = hasAdminPrivileges();
+      const roleDesc = celiderAccount.cargoCelider || celiderAccount.cargo || 'Evaluador / Voluntario';
+      document.getElementById('celiderLoggedHeader').textContent = `Sesión activa: ${celiderAccount.fullName} — ${roleDesc} (@${celiderAccount.username})`;
+
+      // Ocultar pestaña de administración de cuentas a quienes no tengan cargo directivo CELIDER
+      const teamBtn = document.getElementById('subtabBtnTeam');
+      if (teamBtn) teamBtn.style.display = isAdm ? 'inline-flex' : 'none';
+
       closeArchiveDetail();
       openModal('celiderPortalModal');
-      switchPortalSubtab('models');
-      loadCeliderUsersDirectory();
+      switchPortalSubtab(isAdm ? 'models' : 'account');
+      if (isAdm) loadCeliderUsersDirectory();
+      syncMyRoomsFromCloud();
     }
 
     function requestUnlockActa() {
-      if (celiderAccount && celiderAccount.isAdmin) {
+      if (hasAdminPrivileges()) {
         appData.isLocked = false;
         appData.vistoBuenoGiven = true;
         toggleVistoBueno(roomId, true);
@@ -3356,11 +3684,18 @@
         else renderDistrictQualifiedList();
       }
       if (sub === 'account') {
+        syncMyRoomsFromCloud();
         if (!masterArchiveCache.length) loadMasterArchive();
         else renderMyAccountPanel();
       }
       if (sub === 'team') loadCeliderUsersDirectory();
       if (sub === 'chat') loadCeliderTeamChat();
+    }
+
+    function buildRoleOptionsHtml(selectedVal) {
+      return CELIDER_ROLE_OPTIONS.map(opt =>
+        `<option value="${opt}" ${opt === selectedVal ? 'selected' : ''}>${opt}${isCeliderAdminRole(opt) ? ' (Admin)' : ''}</option>`
+      ).join('');
     }
 
     async function loadCeliderUsersDirectory() {
@@ -3369,20 +3704,31 @@
       const approvedLocalObj = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
       const adminCreds = getLocalAdminCreds();
       let mergedActive = [
-        { username: adminCreds.username, fullName: adminCreds.fullName, email: adminCreds.email || '', cargo: adminCreds.cargo, isAdmin: true, suspended: false },
-        ...Object.values(approvedLocalObj).map(u => ({ ...u, isAdmin: false }))
+        {
+          username: adminCreds.username,
+          fullName: adminCreds.fullName,
+          email: adminCreds.email || '',
+          calidad: adminCreds.calidad || 'Voluntario Distrital',
+          cargoCelider: adminCreds.cargoCelider || 'Presidencia Distrital',
+          cargo: adminCreds.cargo || 'Presidencia Distrital',
+          isAdmin: true,
+          isMasterAdmin: true,
+          suspended: false
+        },
+        ...Object.values(approvedLocalObj).map(u => ({
+          ...u,
+          calidad: u.calidad || u.cargo || 'Voluntario Distrital',
+          cargoCelider: u.cargoCelider || 'Evaluador / Voluntario',
+          isAdmin: Boolean(u.isAdmin || isCeliderAdminRole(u.cargoCelider))
+        }))
       ];
 
       try {
         const res = await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=list_users&user=${encodeURIComponent(celiderAccount.username)}&t=${Date.now()}`);
         const data = await res.json();
         if (data && data.ok) {
-          if (Array.isArray(data.pending)) {
-            mergedPending = data.pending;
-          }
-          if (Array.isArray(data.active) && data.active.length > 0) {
-            mergedActive = data.active;
-          }
+          if (Array.isArray(data.pending)) mergedPending = data.pending;
+          if (Array.isArray(data.active) && data.active.length > 0) mergedActive = data.active;
         }
       } catch (e) {}
 
@@ -3392,48 +3738,66 @@
       if (teamBadge) teamBadge.textContent = pendingUsersCache.length;
       refreshHeaderUserAndNotifs();
 
+      const isAdm = hasAdminPrivileges();
       const section = document.getElementById('pendingApprovalsSection');
-      if (!celiderAccount.isAdmin || pendingUsersCache.length === 0) {
+      if (!isAdm || pendingUsersCache.length === 0) {
         if (section) section.style.display = 'none';
       } else {
         section.style.display = 'block';
         document.getElementById('pendingUsersCount').textContent = pendingUsersCache.length;
-        document.getElementById('pendingUsersList').innerHTML = pendingUsersCache.map(u => `
-          <div class="pending-user-card">
-            <div>
-              <strong style="color:var(--prussian); font-size:0.84rem;">${u.fullName}</strong>
-              <span style="font-size:0.75rem; color:var(--text-muted);"> (@${u.username}) • ${u.cargo}${u.email ? ` • ${u.email}` : ''}</span>
+        document.getElementById('pendingUsersList').innerHTML = pendingUsersCache.map(u => {
+          const safeId = u.username.replace(/[^a-zA-Z0-9_-]/g, '');
+          const cal = u.calidad || u.cargo || 'Voluntario Distrital';
+          return `
+            <div class="pending-user-card">
+              <div>
+                <strong style="color:var(--prussian); font-size:0.84rem;">${u.fullName}</strong>
+                <span style="font-size:0.74rem; color:var(--text-muted);"> (@${u.username}) • ${cal}${u.email ? ` • ${u.email}` : ''}</span>
+              </div>
+              <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
+                <select id="pendingRole_${safeId}" class="role-select-sm" title="Cargo a asignar al aprobar">
+                  ${buildRoleOptionsHtml('Evaluador / Voluntario')}
+                </select>
+                <button type="button" class="btn btn-green" style="padding:0.28rem 0.62rem; font-size:0.73rem;" onclick="decidePendingUser('${u.username}', 'approve', 'pendingRole_${safeId}')">Aprobar y Enviar Correo</button>
+                <button type="button" class="btn btn-danger" style="padding:0.28rem 0.62rem; font-size:0.73rem;" onclick="decidePendingUser('${u.username}', 'reject')">Rechazar</button>
+              </div>
             </div>
-            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-              <button type="button" class="btn btn-green" style="padding:0.28rem 0.62rem; font-size:0.73rem;" onclick="decidePendingUser('${u.username}', 'approve')">Aprobar Evaluador</button>
-              <button type="button" class="btn btn-danger" style="padding:0.28rem 0.62rem; font-size:0.73rem;" onclick="decidePendingUser('${u.username}', 'reject')">Rechazar</button>
-            </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
 
       const activeBox = document.getElementById('activeCeliderUsersList');
       if (!activeBox) return;
       activeBox.innerHTML = activeUsersCache.map(u => {
         const isSelf = u.username.toLowerCase() === celiderAccount.username.toLowerCase();
-        const canManage = Boolean(celiderAccount.isAdmin) && !u.isAdmin && !isSelf;
+        const isMaster = Boolean(u.isMasterAdmin) || u.username.toLowerCase() === 'alejandrosipiran';
+        const canManage = isAdm && !isMaster && !isSelf;
+        const currentRole = u.cargoCelider || (u.isAdmin ? 'Presidencia Distrital' : 'Evaluador / Voluntario');
+        const currentCalidad = u.calidad || u.cargo || 'Voluntario Distrital';
+        const uIsAdmin = Boolean(u.isAdmin || isCeliderAdminRole(currentRole));
+
         const statusPill = u.suspended
           ? `<span class="part-badge" style="background:#fef2f2; color:#991b1b; border:1px solid #fecdd3; margin-left:0.35rem;">Suspendida</span>`
-          : (u.isAdmin ? `<span class="district-tag" style="margin-left:0.35rem; font-size:0.67rem;">Presidencia / Admin</span>` : `<span class="part-badge alta" style="margin-left:0.35rem;">Evaluador Activo</span>`);
+          : (uIsAdmin
+              ? `<span class="role-admin-tag" style="margin-left:0.35rem;">${currentRole}</span>`
+              : `<span class="part-badge alta" style="margin-left:0.35rem;">Evaluador Activo</span>`);
 
         return `
           <div class="active-user-card">
             <div>
               <strong style="color:var(--prussian); font-size:0.84rem;">${u.fullName}</strong>
-              <span style="font-size:0.74rem; color:var(--text-muted);"> (@${u.username})${u.email ? ` • ${u.email}` : ''} • ${u.cargo}</span>
+              <span style="font-size:0.74rem; color:var(--text-muted);"> (@${u.username})${u.email ? ` • ${u.email}` : ''} • ${currentCalidad}</span>
               ${statusPill}
             </div>
-            <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+            <div style="display:flex; gap:0.35rem; align-items:center; flex-wrap:wrap;">
               ${canManage ? `
-                <button type="button" class="btn btn-outline-light" style="padding:0.25rem 0.55rem; font-size:0.71rem;" onclick="adminChangeEvaluatorCargo('${u.username}', '${(u.cargo || '').replace(/'/g, '')}')">Cargo</button>
-                <button type="button" class="btn btn-frosted" style="padding:0.25rem 0.55rem; font-size:0.71rem;" onclick="adminResetEvaluatorPass('${u.username}')">Clave</button>
-                <button type="button" class="btn btn-outline-light" style="padding:0.25rem 0.55rem; font-size:0.71rem;" onclick="adminToggleSuspendEvaluator('${u.username}', ${!u.suspended})">${u.suspended ? 'Reactivar' : 'Suspender'}</button>
-                <button type="button" class="btn btn-danger" style="padding:0.25rem 0.55rem; font-size:0.71rem;" onclick="deleteActiveCeliderUser('${u.username}')">Eliminar</button>
+                <select class="role-select-sm" title="Asignar cargo directivo CELIDER" onchange="adminAssignCeliderRole('${u.username}', this.value)">
+                  ${buildRoleOptionsHtml(currentRole)}
+                </select>
+                <button type="button" class="btn btn-outline-light" style="padding:0.25rem 0.52rem; font-size:0.71rem;" onclick="adminChangeEvaluatorCargo('${u.username}', '${currentCalidad.replace(/'/g, '')}')">Calidad</button>
+                <button type="button" class="btn btn-frosted" style="padding:0.25rem 0.52rem; font-size:0.71rem;" onclick="adminResetEvaluatorPass('${u.username}')">Clave</button>
+                <button type="button" class="btn btn-outline-light" style="padding:0.25rem 0.52rem; font-size:0.71rem;" onclick="adminToggleSuspendEvaluator('${u.username}', ${!u.suspended})">${u.suspended ? 'Reactivar' : 'Suspender'}</button>
+                <button type="button" class="btn btn-danger" style="padding:0.25rem 0.52rem; font-size:0.71rem;" onclick="deleteActiveCeliderUser('${u.username}')">Eliminar</button>
               ` : ''}
             </div>
           </div>
@@ -3441,8 +3805,12 @@
       }).join('');
     }
 
-    async function decidePendingUser(targetUser, decision) {
-      if (!celiderAccount || !celiderAccount.isAdmin) return;
+    async function decidePendingUser(targetUser, decision, roleSelectId) {
+      if (!hasAdminPrivileges()) return;
+      const roleEl = roleSelectId ? document.getElementById(roleSelectId) : null;
+      const assignedRole = roleEl ? roleEl.value : 'Evaluador / Voluntario';
+      const grantsAdmin = isCeliderAdminRole(assignedRole);
+
       const pendingList = JSON.parse(localStorage.getItem(LOCAL_PENDING_KEY) || '[]');
       const targetObj = pendingList.find(p => p.username.toLowerCase() === targetUser.toLowerCase());
       const remaining = pendingList.filter(p => p.username.toLowerCase() !== targetUser.toLowerCase());
@@ -3450,39 +3818,75 @@
 
       if (decision === 'approve' && targetObj) {
         const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
-        approvedLocal[targetObj.username.toLowerCase()] = { ...targetObj, suspended: false };
+        approvedLocal[targetObj.username.toLowerCase()] = {
+          ...targetObj,
+          cargoCelider: assignedRole,
+          isAdmin: grantsAdmin,
+          cargo: grantsAdmin ? assignedRole : (targetObj.calidad || targetObj.cargo || 'Voluntario Distrital'),
+          suspended: false
+        };
         localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
       }
 
+      let emailConfirm = '';
       try {
-        await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=${decision}&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&t=${Date.now()}`);
+        const res = await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=${decision}&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&cargoCelider=${encodeURIComponent(assignedRole)}&t=${Date.now()}`);
+        const data = await res.json();
+        if (data && data.emailSent) emailConfirm = ' y correo de confirmación enviado';
       } catch (e) {}
 
-      showLiveToast(decision === 'approve' ? `Evaluador @${targetUser} aprobado y notificado por correo` : `Solicitud de @${targetUser} rechazada`);
+      showLiveToast(decision === 'approve'
+        ? `@${targetUser} aprobado como ${assignedRole}${emailConfirm}`
+        : `Solicitud de @${targetUser} rechazada`
+      );
       loadCeliderUsersDirectory();
     }
 
-    async function adminChangeEvaluatorCargo(targetUser, currentCargo) {
-      if (!celiderAccount || !celiderAccount.isAdmin) return;
-      const nextCargo = prompt(`Nueva calidad / cargo para @${targetUser}:`, currentCargo || 'Voluntario Distrital');
-      if (!nextCargo || !nextCargo.trim()) return;
+    async function adminAssignCeliderRole(targetUser, newRole) {
+      if (!hasAdminPrivileges()) return;
+      const grantsAdmin = isCeliderAdminRole(newRole);
 
       const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
-      if (approvedLocal[targetUser.toLowerCase()]) {
-        approvedLocal[targetUser.toLowerCase()].cargo = nextCargo.trim();
+      const key = targetUser.toLowerCase();
+      if (approvedLocal[key]) {
+        approvedLocal[key].cargoCelider = newRole;
+        approvedLocal[key].isAdmin = grantsAdmin;
+        if (grantsAdmin) approvedLocal[key].cargo = newRole;
         localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
       }
 
       try {
-        await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=update_cargo&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&cargo=${encodeURIComponent(nextCargo.trim())}&t=${Date.now()}`);
+        await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=assign_celider_role&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&cargoCelider=${encodeURIComponent(newRole)}&t=${Date.now()}`);
       } catch (e) {}
 
-      showLiveToast(`Cargo actualizado para @${targetUser}`);
+      showLiveToast(grantsAdmin
+        ? `Cargo "${newRole}" asignado a @${targetUser} (Permisos Admin activados y correo enviado)`
+        : `@${targetUser} actualizado a Evaluador / Voluntario`
+      );
+      loadCeliderUsersDirectory();
+    }
+
+    async function adminChangeEvaluatorCargo(targetUser, currentCalidad) {
+      if (!hasAdminPrivileges()) return;
+      const nextCalidad = prompt(`Nueva calidad de voluntario para @${targetUser} (ej. Voluntario Distrital, Voluntario Regional, Voluntario Nacional, Aprendiz):`, currentCalidad || 'Voluntario Distrital');
+      if (!nextCalidad || !nextCalidad.trim()) return;
+
+      const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
+      if (approvedLocal[targetUser.toLowerCase()]) {
+        approvedLocal[targetUser.toLowerCase()].calidad = nextCalidad.trim();
+        localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
+      }
+
+      try {
+        await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=update_cargo&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&cargo=${encodeURIComponent(nextCalidad.trim())}&t=${Date.now()}`);
+      } catch (e) {}
+
+      showLiveToast(`Calidad actualizada para @${targetUser}`);
       loadCeliderUsersDirectory();
     }
 
     async function adminResetEvaluatorPass(targetUser) {
-      if (!celiderAccount || !celiderAccount.isAdmin) return;
+      if (!hasAdminPrivileges()) return;
       const newPass = prompt(`Escribe la nueva contraseña para @${targetUser} (mínimo 4 caracteres):`);
       if (!newPass || newPass.trim().length < 4) return;
 
@@ -3496,12 +3900,12 @@
         await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=admin_reset_pass&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&newPass=${encodeURIComponent(newPass.trim())}&t=${Date.now()}`);
       } catch (e) {}
 
-      alert(`Contraseña actualizada para @${targetUser}. Si tiene correo registrado, se le envió la notificación.`);
+      alert(`Contraseña actualizada para @${targetUser}. Se le envió notificación por correo.`);
       loadCeliderUsersDirectory();
     }
 
     async function adminToggleSuspendEvaluator(targetUser, suspendFlag) {
-      if (!celiderAccount || !celiderAccount.isAdmin) return;
+      if (!hasAdminPrivileges()) return;
       const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
       if (approvedLocal[targetUser.toLowerCase()]) {
         approvedLocal[targetUser.toLowerCase()].suspended = Boolean(suspendFlag);
@@ -3517,8 +3921,8 @@
     }
 
     async function deleteActiveCeliderUser(targetUser) {
-      if (!celiderAccount || !celiderAccount.isAdmin) return;
-      if (!confirm(`¿Seguro que deseas eliminar la cuenta @${targetUser}? Perderá el acceso al Portal Distrital.`)) return;
+      if (!hasAdminPrivileges()) return;
+      if (!confirm(`¿Seguro que deseas eliminar la cuenta @${targetUser}? Perderá el acceso al sistema.`)) return;
 
       const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
       delete approvedLocal[targetUser.toLowerCase()];
@@ -3575,7 +3979,7 @@
       const msg = {
         id: 'cmsg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
         author: celiderAccount.fullName,
-        cargo: celiderAccount.cargo,
+        cargo: celiderAccount.cargoCelider || celiderAccount.cargo,
         text: text,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
@@ -3642,13 +4046,15 @@
         return;
       }
 
+      const isAdm = hasAdminPrivileges();
+
       container.innerHTML = filtered.map((item) => {
         const m = item.meta || {};
         const dateStr = item.archivedAt ? new Date(item.archivedAt).toLocaleString() : '';
         const totalDels = (item.delegates || []).length;
         const passedCount = (item.delegates || []).filter(d => d.paseMonupe === 'SÍ - PASE A MONUPE II').length;
         const hasVb = isModelApprovedVistoBueno(item);
-        const adminVbBtn = (celiderAccount && celiderAccount.isAdmin)
+        const adminVbBtn = isAdm
           ? `<button type="button" class="btn ${hasVb ? 'btn-outline-light' : 'btn-green'}" onclick="toggleVistoBueno('${item.roomId}', ${!hasVb})">${hasVb ? 'Quitar Visto Bueno' : 'Dar Visto Bueno'}</button>`
           : '';
 
@@ -3743,20 +4149,21 @@
       renderSpeakerQueueUI();
       renderMatrixEval();
       renderRanking();
+      trackCurrentRoomForUser(true);
       if (selectedArchiveModel.sheetUrl) showGeneratedSheetResult(selectedArchiveModel.sheetUrl);
       closeModal('celiderPortalModal');
       showLiveToast(`Modelo de Sala ${roomId} cargado en consola`);
     }
 
     async function finalizeAndUploadArchive() {
-      if (!confirm('¿Confirmas que la Mesa Directiva ha concluido la evaluación?\n\nSe registrará en "Evaluaciones Realizadas" y quedará pendiente de Visto Bueno de la Presidencia Distrital para pasar oficialmente a la lista de MONUPE II.')) {
+      if (!confirm('¿Confirmas que la Mesa Directiva ha concluido la evaluación?\n\nSe registrará en "Mis Salas y Evaluaciones" y quedará pendiente de Visto Bueno de CELIDER 01-03 para pasar oficialmente a la lista de MONUPE II.')) {
         return;
       }
 
       const actorName = (appData.meta.presidente || '').trim() || (celiderAccount ? celiderAccount.fullName : (currentMember ? currentMember.fullName : 'Mesa Directiva'));
       const actorUser = (celiderAccount && celiderAccount.username) || (currentMember && currentMember.username) || '';
       const actorEmail = (celiderAccount && celiderAccount.email) || (currentMember && currentMember.email) || '';
-      const autoApproved = Boolean(celiderAccount && celiderAccount.isAdmin);
+      const autoApproved = hasAdminPrivileges();
 
       appData.submittedBy = actorName;
       appData.vistoBuenoGiven = autoApproved;
@@ -3802,6 +4209,7 @@
           vistoBueno: autoApproved,
           sheetUrl
         });
+        trackCurrentRoomForUser(true);
 
         const newArchItem = {
           roomId,
@@ -3830,7 +4238,7 @@
           setSyncIndicator(true, 'Sincronizado en vivo');
           alert(autoApproved
             ? 'Evaluación finalizada con Visto Bueno automático. Sus clasificados ya aparecen en la lista oficial de MONUPE II.'
-            : 'Evaluación enviada correctamente. Ya aparece en tu panel "Evaluaciones Realizadas" como Pendiente de Visto Bueno; al ser aprobada por Presidencia Distrital, sus clasificados pasarán a MONUPE II.');
+            : 'Evaluación enviada correctamente. Ya aparece en "Mis Salas y Evaluaciones" como Pendiente de Visto Bueno; al ser aprobada por CELIDER 01-03, sus clasificados pasarán a MONUPE II.');
         } else {
           alert('Se guardó localmente; revisa la conexión si deseas confirmar el envío remoto.');
         }
@@ -3843,6 +4251,7 @@
     }
 
     document.addEventListener('keydown', (e) => {
+      if (!celiderAccount) return;
       if (e.code === 'Space') {
         const tag = document.activeElement.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -4060,8 +4469,8 @@
       if (locked) {
         const span = banner.querySelector('span');
         span.textContent = isRoomBlockedByVistoBueno()
-          ? 'RÚBRICA ENVIADA — Bloqueada para edición hasta que la Presidencia Distrital otorgue el visto bueno.'
-          : 'EVALUACIÓN FINALIZADA — Las notas están bloqueadas. Solo con visto bueno o cuenta administradora puede reabrirse.';
+          ? 'RÚBRICA ENVIADA — Bloqueada para edición hasta que CELIDER 01-03 otorgue el visto bueno.'
+          : 'EVALUACIÓN FINALIZADA — Las notas están bloqueadas. Solo con visto bueno o cuenta directiva CELIDER puede reabrirse.';
       }
       const btn = document.getElementById('btnFinalizeArchive');
       if (btn) {
@@ -4126,20 +4535,28 @@
       const roleEl = document.getElementById('topUserRole');
       const initEl = document.getElementById('topUserInitial');
       const notifEl = document.getElementById('topNotifCount');
+      const adminPill = document.getElementById('sidebarAdminBadge');
 
       const activeActor = celiderAccount || currentMember;
       if (activeActor) {
         const displayName = activeActor.fullName || activeActor.username || 'Integrante';
         if (nameEl) nameEl.textContent = displayName;
-        if (roleEl) roleEl.textContent = (currentMember && currentMember.rolMesa) || activeActor.cargo || activeActor.calidad || 'Cuenta activa';
+        const subRole = hasAdminPrivileges()
+          ? (celiderAccount.cargoCelider || 'Admin CELIDER')
+          : ((currentMember && currentMember.rolMesa) || activeActor.calidad || 'Evaluador');
+        if (roleEl) roleEl.textContent = subRole;
         if (initEl) initEl.textContent = displayName.trim().charAt(0).toUpperCase() || 'U';
       } else {
         if (nameEl) nameEl.textContent = 'Iniciar Sesión';
-        if (roleEl) roleEl.textContent = 'Crear cuenta o entrar';
+        if (roleEl) roleEl.textContent = 'Acceso obligatorio';
         if (initEl) initEl.textContent = 'U';
       }
 
-      const pendingCount = Array.isArray(pendingUsersCache) ? pendingUsersCache.length : 0;
+      if (adminPill) {
+        adminPill.textContent = hasAdminPrivileges() ? 'ADMIN' : 'MESA';
+      }
+
+      const pendingCount = (hasAdminPrivileges() && Array.isArray(pendingUsersCache)) ? pendingUsersCache.length : 0;
       const totalNotifs = pendingCount + (unreadChatCount || 0);
       if (notifEl) notifEl.textContent = String(totalNotifs);
     }
@@ -4192,7 +4609,7 @@
       appData.updatedAt = Date.now();
       localStorage.setItem(getStorageKey(), JSON.stringify(appData));
 
-      if (pushRemote) {
+      if (pushRemote && celiderAccount) {
         setSyncIndicator(false, 'Guardando en nube...');
         clearTimeout(syncDebounce);
         syncDebounce = setTimeout(() => syncWithCloud({ includeData: true, includeMember: true }), 450);
@@ -4200,6 +4617,7 @@
     }
 
     async function syncWithCloud({ includeData = false, includeMember = false, chatMsg = null } = {}) {
+      if (!celiderAccount) return;
       if (!navigator.onLine) {
         setSyncIndicator(false, 'Sin internet (Guardado local)');
         return;
@@ -4275,12 +4693,15 @@
     }
 
     function syncNowManual() {
+      if (!celiderAccount) return enforceMandatoryAuth();
       setSyncIndicator(false, 'Sincronizando...');
       syncWithCloud({ includeData: true, includeMember: true });
     }
 
     setInterval(() => {
-      syncWithCloud({ includeMember: Boolean(currentMember) });
+      if (celiderAccount) {
+        syncWithCloud({ includeMember: Boolean(currentMember) });
+      }
     }, 2500);
 
     function adjustDelegateCounter(idx, field, delta) {
@@ -4607,6 +5028,7 @@
       renderRanking();
       renderConnectedDirectors();
       renderChatMessages();
+      trackCurrentRoomForUser(true);
     }
 
     async function joinExistingRoom() {
@@ -4618,6 +5040,7 @@
       updateRoomBadges();
       appData.updatedAt = 0;
       await syncWithCloud({ includeMember: true });
+      trackCurrentRoomForUser(true);
       playTripleBeep();
       closeModal('roomHubModal');
     }
@@ -4794,6 +5217,7 @@
       appData.meta.horaFin = document.getElementById('horaFin').value;
       updateContextHero();
       saveState(true);
+      trackCurrentRoomForUser(false);
     }
 
     function loadMetaUI() {
@@ -5358,7 +5782,10 @@
     }
 
     function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function closeModal(id) {
+      if (id === 'authModal' && !celiderAccount) return; // Obligatorio iniciar sesión
+      document.getElementById(id).classList.remove('open');
+    }
 
     // Inicialización al cargar
     loadMetaUI();
@@ -5369,16 +5796,19 @@
     renderMatrixEval();
     renderRanking();
 
-    if (currentMember) {
+    if (celiderAccount) {
+      if (!currentMember) syncAccountToMesaMember(celiderAccount);
       assignMemberToMesaMeta(currentMember);
       knownMemberIds.add(currentMember.id);
       renderConnectedDirectors();
-    }
-    if (celiderAccount) {
+      trackCurrentRoomForUser(false);
+      syncMyRoomsFromCloud();
       loadMasterArchive(true);
-      loadCeliderUsersDirectory();
+      if (hasAdminPrivileges()) loadCeliderUsersDirectory();
+      syncWithCloud({ includeMember: true });
     }
-    syncWithCloud({ includeMember: Boolean(currentMember) });
+
+    enforceMandatoryAuth();
   </script>
 </body>
 </html>
