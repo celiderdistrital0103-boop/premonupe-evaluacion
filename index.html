@@ -1138,7 +1138,7 @@
             <span style="width:26px; height:26px; border-radius:50%; background:var(--inst-blue); color:var(--aqua); display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:0.74rem;" id="topUserInitial">U</span>
             <div>
               <div style="font-weight:700; font-size:0.75rem; color:var(--prussian);" id="topUserName">Iniciar Sesión</div>
-              <div style="font-size:0.64rem; color:var(--text-muted);" id="topUserRole">Crear cuenta o entrar</div>
+              <div style="font-size:0.64rem; color:var(--text-muted);" id="topUserRole">Acceso obligatorio</div>
             </div>
           </button>
         </div>
@@ -2020,7 +2020,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.55rem; flex-wrap:wrap; gap:0.4rem;">
               <div>
                 <strong style="font-size:0.84rem; color:var(--prussian);">Administración de Cuentas y Cargos Directivos — CELIDER 01-03</strong>
-                <div style="font-size:0.72rem; color:var(--text-muted);">Asigna cargos directivos (Presidencia, Secretarías o Coordinación Agentes al 100) para otorgar permisos de administración, cambia calidad, restablece claves o suspende cuentas.</div>
+                <div style="font-size:0.72rem; color:var(--text-muted);">Asigna cargos directivos (Presidencia, Secretarías o Coordinación Agentes al 100) para otorgar permisos de administración, cambia calidad, restablece claves, suspende o elimina cuentas.</div>
               </div>
               <button type="button" class="btn btn-frosted" style="padding:0.24rem 0.52rem; font-size:0.71rem;" onclick="loadCeliderUsersDirectory()"><svg class="ico ico-sm"><use href="#icon-refresh"/></svg><span>Actualizar Lista</span></button>
             </div>
@@ -2334,7 +2334,7 @@
       <button type="button" class="btn btn-danger" style="padding:0.8rem 1.5rem; font-size:1rem;" onclick="closeFullscreenClock()">✕ Salir</button>
     </div>
   </div>
-<script>
+  <script>
     const CELIDER_ROLE_OPTIONS = [
       'Evaluador / Voluntario',
       'Presidencia Distrital',
@@ -2529,7 +2529,7 @@
       "Consejo Económico y Social de las Naciones Unidas (ECOSOC)": "El futuro del empleo juvenil ante el avance de la inteligencia artificial: medidas para garantizar la capacitación, inclusión y protección laboral de las nuevas generaciones."
     };
 
-    const CLOUD_RELAY = 'https://script.google.com/macros/s/AKfycbyfGOU7Ix099Sz4v7yHxgAqmYXIi61tNir4FJkU3kaaJC_gerJiryPUgoPBhRQopEYp/exec';
+    const CLOUD_RELAY = 'https://script.google.com/macros/s/AKfycbzh_in_Fh-2DJiB4QHBlnIoNc3LPO6SIKHqntdtWcqJnlp2odqM-1mn4qPUi1qCtqAs/exec';
     const urlParams = new URLSearchParams(window.location.search);
 
     function randomRoomCode() {
@@ -2555,7 +2555,7 @@
     }
     updateRoomBadges();
 
-    function getStorageKey() { return `monupe_v19_permanent_${roomId}`; }
+    function getStorageKey(targetRoomId = roomId) { return `monupe_v19_permanent_${targetRoomId}`; }
 
     function createEmptyDelegate(idx) {
       return {
@@ -2581,38 +2581,57 @@
     }
 
     const defaultCommission = "Asamblea General de las Naciones Unidas (AG)";
-    let appData = JSON.parse(localStorage.getItem(getStorageKey())) || {
-      roomId: roomId,
-      updatedAt: 0,
-      isLocked: false,
-      vistoBuenoGiven: false,
-      submittedBy: null,
-      sessionLogs: [],
-      meta: {
-        centro: '',
-        comision: defaultCommission,
-        topico: OFFICIAL_TOPICS[defaultCommission],
-        presidente: '',
-        vicepresidente: '',
-        relator: '',
-        horaInicio: '08:00',
-        horaFin: ''
-      },
-      manualDirectors: [],
-      speakerQueue: [],
-      speechSessionEnded: false,
-      delegates: Array.from({ length: 15 }, (_, i) => createEmptyDelegate(i))
-    };
 
-    if (!Array.isArray(appData.manualDirectors)) appData.manualDirectors = [];
-    if (!Array.isArray(appData.speakerQueue)) appData.speakerQueue = [];
-    if (!Array.isArray(appData.sessionLogs)) appData.sessionLogs = [];
-    if (typeof appData.vistoBuenoGiven !== 'boolean') appData.vistoBuenoGiven = false;
-    appData.delegates.forEach(d => {
-      if (typeof d.speechesCount !== 'number') d.speechesCount = 0;
-      if (typeof d.warningsCount !== 'number') d.warningsCount = 0;
-      if (typeof d.participationNote !== 'string') d.participationNote = '';
-    });
+    function createBlankRoomData(targetRoomId) {
+      return {
+        roomId: targetRoomId,
+        updatedAt: 0,
+        isLocked: false,
+        vistoBuenoGiven: false,
+        submittedBy: null,
+        sessionLogs: [],
+        meta: {
+          centro: '',
+          comision: defaultCommission,
+          topico: OFFICIAL_TOPICS[defaultCommission],
+          presidente: '',
+          vicepresidente: '',
+          relator: '',
+          horaInicio: '08:00',
+          horaFin: ''
+        },
+        manualDirectors: [],
+        speakerQueue: [],
+        speechSessionEnded: false,
+        delegates: Array.from({ length: 15 }, (_, i) => createEmptyDelegate(i))
+      };
+    }
+
+    function normalizeAppData(obj, targetRoomId) {
+      const base = createBlankRoomData(targetRoomId);
+      const merged = {
+        ...base,
+        ...(obj || {}),
+        roomId: targetRoomId,
+        meta: { ...base.meta, ...((obj && obj.meta) || {}) }
+      };
+      if (!Array.isArray(merged.manualDirectors)) merged.manualDirectors = [];
+      if (!Array.isArray(merged.speakerQueue)) merged.speakerQueue = [];
+      if (!Array.isArray(merged.sessionLogs)) merged.sessionLogs = [];
+      if (!Array.isArray(merged.delegates) || merged.delegates.length === 0) {
+        merged.delegates = base.delegates;
+      }
+      if (typeof merged.vistoBuenoGiven !== 'boolean') merged.vistoBuenoGiven = false;
+      merged.delegates.forEach(d => {
+        if (typeof d.speechesCount !== 'number') d.speechesCount = 0;
+        if (typeof d.warningsCount !== 'number') d.warningsCount = 0;
+        if (typeof d.participationNote !== 'string') d.participationNote = '';
+        if (!d.rubric) d.rubric = createEmptyDelegate(0).rubric;
+      });
+      return merged;
+    }
+
+    let appData = normalizeAppData(JSON.parse(localStorage.getItem(getStorageKey(roomId))), roomId);
 
     /* ========================================================================
      * AUTENTICACIÓN OBLIGATORIA, CARGOS CELIDER Y HISTORIAL DE SALAS
@@ -2627,7 +2646,6 @@
 
     let celiderAccount = JSON.parse(localStorage.getItem('celider_district_account')) || null;
     if (celiderAccount && celiderAccount.pendingApproval) {
-      // Cuentas sin aprobación no pueden mantener sesión activa con bloqueo obligatorio
       celiderAccount = null;
       localStorage.removeItem('celider_district_account');
     }
@@ -2824,9 +2842,9 @@
       trackCurrentRoomForUser();
       appendSessionLog(`${currentMember.fullName} (${celiderAccount.cargo} • ${currentMember.rolMesa}) inició sesión`);
       saveState(true);
-      syncWithCloud({ includeData: true, includeMember: true });
+      syncWithCloud({ includeData: false, includeMember: true, forceLoad: true });
       loadMasterArchive(true);
-      loadCeliderUsersDirectory();
+      if (hasAdminPrivileges()) loadCeliderUsersDirectory();
       closeModal('authModal');
       playTripleBeep();
       showLiveToast(`Bienvenido/a, ${celiderAccount.fullName}`);
@@ -3088,7 +3106,7 @@
     }
 
     /* ========================================================================
-     * HISTORIAL DE SALAS INGRESADAS / REALIZADAS (CON CÓDIGOS PARA REINGRESAR)
+     * HISTORIAL DE SALAS INGRESADAS / REALIZADAS Y CONEXIÓN DIRECTA POR CÓDIGO
      * ======================================================================== */
     function getMyRoomsStorageKey() {
       const u = (celiderAccount && celiderAccount.username) ? celiderAccount.username.toLowerCase() : 'guest';
@@ -3155,7 +3173,6 @@
         }
       } catch (e) {}
 
-      // También añadir cualquier sala del archivo que pertenezca al usuario
       const archiveMine = (masterArchiveCache || [])
         .filter(arch => {
           const u = (celiderAccount.username || '').toLowerCase();
@@ -3220,20 +3237,137 @@
       showLiveToast(`Código ${code} y enlace copiados`);
     }
 
-    async function enterRoomFromHistory(targetCode) {
-      const code = String(targetCode || '').trim().toUpperCase();
-      if (!code) return;
-      roomId = code;
+    function hasRealRoomPayload(obj) {
+      if (!obj) return false;
+      const hasDels = Array.isArray(obj.delegates) && obj.delegates.length > 0;
+      const hasMeta = Boolean(obj.meta && ((obj.meta.centro || '').trim() || (obj.meta.presidente || '').trim()));
+      const hasNamedDels = hasDels && obj.delegates.some(d => (d.name || '').trim() || (d.country || '').trim());
+      return Boolean((obj.updatedAt && obj.updatedAt > 0 && hasDels) || hasMeta || hasNamedDels);
+    }
+
+    async function connectToRoomCode(rawCode) {
+      let clean = String(rawCode || '').trim().toUpperCase().replace(/\s+/g, '');
+      if (!clean) return;
+
+      // Quitar foco del input para evitar que isEditingNow bloquee la carga
+      if (document.activeElement && document.activeElement.blur) {
+        document.activeElement.blur();
+      }
+      lastLocalInputAt = 0;
+
+      const candidates = [clean];
+      if (!clean.startsWith('MON-') && clean.length === 4) {
+        candidates.push('MON-' + clean);
+      }
+
+      setSyncIndicator(false, `Buscando sala ${clean}...`);
+
+      let foundCode = null;
+      let loadedData = null;
+      let loadedMembers = {};
+      let loadedChat = [];
+      let loadedSheetUrl = '';
+
+      // 1. Buscar directamente en ROOM_XXXX.json vía action=sync
+      for (const cand of candidates) {
+        try {
+          const res = await fetch(`${CLOUD_RELAY}?action=sync&sala=${encodeURIComponent(cand)}&t=${Date.now()}`);
+          if (res.ok) {
+            const remote = await res.json();
+            if (hasRealRoomPayload(remote)) {
+              foundCode = cand;
+              loadedData = normalizeAppData({
+                roomId: cand,
+                updatedAt: remote.updatedAt || Date.now(),
+                meta: remote.meta,
+                delegates: remote.delegates,
+                manualDirectors: remote.manualDirectors,
+                speakerQueue: remote.speakerQueue,
+                speechSessionEnded: Boolean(remote.speechSessionEnded),
+                isLocked: Boolean(remote.isLocked),
+                sessionLogs: remote.sessionLogs || []
+              }, cand);
+              loadedMembers = remote.members || {};
+              loadedChat = Array.isArray(remote.chat) ? remote.chat : [];
+              loadedSheetUrl = remote.sheetUrl || '';
+              break;
+            }
+          }
+        } catch (e) {}
+      }
+
+      // 2. Respaldo: buscar en el Archivo Distrital (ARCHIVE_INDEX.json)
+      if (!loadedData) {
+        try {
+          const resArch = await fetch(`${CLOUD_RELAY}?action=get_archive&t=${Date.now()}`);
+          if (resArch.ok) {
+            const dataArch = await resArch.json();
+            const list = (dataArch && Array.isArray(dataArch.archive)) ? dataArch.archive : [];
+            if (list.length > 0) masterArchiveCache = list;
+            const match = list.find(item => {
+              const rid = String(item.roomId || '').toUpperCase().trim();
+              return candidates.includes(rid);
+            });
+            if (match) {
+              foundCode = String(match.roomId).toUpperCase().trim();
+              const hasVb = isModelApprovedVistoBueno(match);
+              loadedData = normalizeAppData({
+                roomId: foundCode,
+                updatedAt: match.archivedAt || Date.now(),
+                meta: match.meta,
+                delegates: match.delegates,
+                sessionLogs: match.sessionLogs || [],
+                isLocked: !hasVb,
+                vistoBuenoGiven: hasVb,
+                submittedBy: match.finalizedBy || null
+              }, foundCode);
+              loadedSheetUrl = match.sheetUrl || '';
+            }
+          }
+        } catch (e) {}
+      }
+
+      // 3. Respaldo local si existe en este navegador
+      if (!loadedData) {
+        for (const cand of candidates) {
+          const savedLocal = JSON.parse(localStorage.getItem(getStorageKey(cand)));
+          if (hasRealRoomPayload(savedLocal)) {
+            foundCode = cand;
+            loadedData = normalizeAppData(savedLocal, cand);
+            break;
+          }
+        }
+      }
+
+      // 4. Si no existe en ningún lado, avisar claro y dar opción de abrirla vacía
+      if (!loadedData) {
+        setSyncIndicator(true, 'Sincronizado en vivo');
+        const createAnyway = confirm(`No encontramos ninguna sala guardada con el código "${clean}" en la nube ni en el Archivo Distrital.\n\n• Verifica que el código esté bien escrito (ej. MON-4821).\n• Si la sala se subió antes de actualizar el script, revisa que los archivos JSON estén en la carpeta "PRE-MONUPE 01-03 — Actas y Base de Datos" de Google Drive.\n\n¿Deseas abrir "${candidates[candidates.length - 1]}" como una sala nueva vacía?`);
+        if (!createAnyway) return;
+        foundCode = candidates[candidates.length - 1];
+        loadedData = createBlankRoomData(foundCode);
+      }
+
+      // Aplicar sala cargada a la consola
+      roomId = foundCode;
       localStorage.setItem('monupe_last_room', roomId);
       window.history.replaceState({}, '', `${window.location.pathname}?sala=${encodeURIComponent(roomId)}`);
 
-      // Cargar desde localStorage si existe respaldo local para esa sala
-      const savedLocal = JSON.parse(localStorage.getItem(getStorageKey()));
-      if (savedLocal && Array.isArray(savedLocal.delegates)) {
-        appData = savedLocal;
+      appData = loadedData;
+      localStorage.setItem(getStorageKey(roomId), JSON.stringify(appData));
+      remoteMembers = loadedMembers;
+      remoteChat = loadedChat;
+
+      if (loadedSheetUrl) {
+        showGeneratedSheetResult(loadedSheetUrl);
       } else {
-        appData.roomId = roomId;
-        appData.updatedAt = 0;
+        const storedSheet = localStorage.getItem(`monupe_sheet_url_${roomId}`) || '';
+        if (storedSheet) showGeneratedSheetResult(storedSheet);
+        else {
+          lastGeneratedSheetUrl = '';
+          const box = document.getElementById('generatedSheetBox');
+          if (box) box.style.display = 'none';
+        }
       }
 
       updateRoomBadges();
@@ -3243,12 +3377,41 @@
       renderSpeakerQueueUI();
       renderMatrixEval();
       renderRanking();
+      renderConnectedDirectors();
+      renderChatMessages();
+
+      const joinInput = document.getElementById('joinCodeInput');
+      if (joinInput) joinInput.value = '';
+
+      closeModal('roomHubModal');
       closeModal('authModal');
       closeModal('celiderPortalModal');
-      await syncWithCloud({ includeMember: Boolean(currentMember) });
+
       trackCurrentRoomForUser(true);
+      syncWithCloud({ includeData: false, includeMember: Boolean(currentMember) });
+      setSyncIndicator(true, 'Sincronizado en vivo');
       playTripleBeep();
       showLiveToast(`Conectado a la sala ${roomId}`);
+    }
+
+    async function enterRoomFromHistory(targetCode) {
+      await connectToRoomCode(targetCode);
+    }
+
+    async function joinExistingRoom() {
+      const code = (document.getElementById('joinCodeInput')?.value || '').trim().toUpperCase();
+      if (!code) return alert('Escribe un código de sala válido (ej. MON-4821).');
+      await connectToRoomCode(code);
+    }
+
+    const joinCodeEl = document.getElementById('joinCodeInput');
+    if (joinCodeEl) {
+      joinCodeEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          joinExistingRoom();
+        }
+      });
     }
 
     /* ========================================================================
@@ -3642,7 +3805,6 @@
       const roleDesc = celiderAccount.cargoCelider || celiderAccount.cargo || 'Evaluador / Voluntario';
       document.getElementById('celiderLoggedHeader').textContent = `Sesión activa: ${celiderAccount.fullName} — ${roleDesc} (@${celiderAccount.username})`;
 
-      // Ocultar pestaña de administración de cuentas a quienes no tengan cargo directivo CELIDER
       const teamBtn = document.getElementById('subtabBtnTeam');
       if (teamBtn) teamBtn.style.display = isAdm ? 'inline-flex' : 'none';
 
@@ -3812,58 +3974,86 @@
       const grantsAdmin = isCeliderAdminRole(assignedRole);
 
       const pendingList = JSON.parse(localStorage.getItem(LOCAL_PENDING_KEY) || '[]');
-      const targetObj = pendingList.find(p => p.username.toLowerCase() === targetUser.toLowerCase());
-      const remaining = pendingList.filter(p => p.username.toLowerCase() !== targetUser.toLowerCase());
-      localStorage.setItem(LOCAL_PENDING_KEY, JSON.stringify(remaining));
+      const targetObj = pendingList.find(p => (p.username || '').toLowerCase() === targetUser.toLowerCase())
+        || pendingUsersCache.find(p => (p.username || '').toLowerCase() === targetUser.toLowerCase())
+        || {};
 
-      if (decision === 'approve' && targetObj) {
-        const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
-        approvedLocal[targetObj.username.toLowerCase()] = {
-          ...targetObj,
-          cargoCelider: assignedRole,
-          isAdmin: grantsAdmin,
-          cargo: grantsAdmin ? assignedRole : (targetObj.calidad || targetObj.cargo || 'Voluntario Distrital'),
-          suspended: false
-        };
-        localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
+      let url = `${CLOUD_RELAY}?action=celider_auth&mode=${decision}&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&cargoCelider=${encodeURIComponent(assignedRole)}&t=${Date.now()}`;
+      if (decision === 'approve') {
+        if (targetObj.fullName) url += `&name=${encodeURIComponent(targetObj.fullName)}`;
+        if (targetObj.email) url += `&email=${encodeURIComponent(targetObj.email)}`;
+        if (targetObj.pass) url += `&pass=${encodeURIComponent(targetObj.pass)}`;
+        if (targetObj.calidad || targetObj.cargo) url += `&calidad=${encodeURIComponent(targetObj.calidad || targetObj.cargo)}`;
       }
 
-      let emailConfirm = '';
       try {
-        const res = await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=${decision}&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&cargoCelider=${encodeURIComponent(assignedRole)}&t=${Date.now()}`);
+        const res = await fetch(url);
         const data = await res.json();
-        if (data && data.emailSent) emailConfirm = ' y correo de confirmación enviado';
-      } catch (e) {}
+        if (!data || !data.ok) {
+          alert(`El servidor no completó la acción:\n${(data && data.error) || 'Verifica haber publicado la Nueva versión en Apps Script.'}`);
+          return;
+        }
 
-      showLiveToast(decision === 'approve'
-        ? `@${targetUser} aprobado como ${assignedRole}${emailConfirm}`
-        : `Solicitud de @${targetUser} rechazada`
-      );
-      loadCeliderUsersDirectory();
+        const remaining = pendingList.filter(p => (p.username || '').toLowerCase() !== targetUser.toLowerCase());
+        localStorage.setItem(LOCAL_PENDING_KEY, JSON.stringify(remaining));
+
+        if (decision === 'approve') {
+          const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
+          approvedLocal[targetUser.toLowerCase()] = {
+            ...targetObj,
+            username: targetUser,
+            cargoCelider: assignedRole,
+            isAdmin: grantsAdmin,
+            cargo: grantsAdmin ? assignedRole : (targetObj.calidad || targetObj.cargo || 'Voluntario Distrital'),
+            suspended: false
+          };
+          localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
+
+          if (data.emailSent) {
+            showLiveToast(`@${targetUser} aprobado como ${assignedRole} y correo enviado`);
+          } else {
+            alert(`Cuenta @${targetUser} aprobada, pero el correo NO se pudo enviar.\nDetalle: ${data.emailError || 'Sin correo registrado o falta publicar Nueva versión en Apps Script.'}`);
+          }
+        } else {
+          showLiveToast(`Solicitud de @${targetUser} rechazada`);
+        }
+
+        loadCeliderUsersDirectory();
+      } catch (e) {
+        alert('Error de conexión con Google Apps Script al procesar la solicitud: ' + e.message);
+      }
     }
 
     async function adminAssignCeliderRole(targetUser, newRole) {
       if (!hasAdminPrivileges()) return;
       const grantsAdmin = isCeliderAdminRole(newRole);
 
-      const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
-      const key = targetUser.toLowerCase();
-      if (approvedLocal[key]) {
-        approvedLocal[key].cargoCelider = newRole;
-        approvedLocal[key].isAdmin = grantsAdmin;
-        if (grantsAdmin) approvedLocal[key].cargo = newRole;
-        localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
-      }
-
       try {
-        await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=assign_celider_role&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&cargoCelider=${encodeURIComponent(newRole)}&t=${Date.now()}`);
-      } catch (e) {}
+        const res = await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=assign_celider_role&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&cargoCelider=${encodeURIComponent(newRole)}&t=${Date.now()}`);
+        const data = await res.json();
+        if (!data || !data.ok) {
+          alert(`No se pudo asignar el cargo:\n${(data && data.error) || 'Error en servidor'}`);
+          loadCeliderUsersDirectory();
+          return;
+        }
 
-      showLiveToast(grantsAdmin
-        ? `Cargo "${newRole}" asignado a @${targetUser} (Permisos Admin activados y correo enviado)`
-        : `@${targetUser} actualizado a Evaluador / Voluntario`
-      );
-      loadCeliderUsersDirectory();
+        const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
+        const key = targetUser.toLowerCase();
+        if (approvedLocal[key]) {
+          approvedLocal[key].cargoCelider = newRole;
+          approvedLocal[key].isAdmin = grantsAdmin;
+          if (grantsAdmin) approvedLocal[key].cargo = newRole;
+          localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
+        }
+
+        showLiveToast(grantsAdmin
+          ? `Cargo "${newRole}" asignado a @${targetUser} (Permisos Admin activados y correo enviado)`
+          : `@${targetUser} actualizado a Evaluador / Voluntario`
+        );
+        loadCeliderUsersDirectory();
+      } catch (e) {
+        alert('Error al asignar el cargo: ' + e.message);
+      }
     }
 
     async function adminChangeEvaluatorCargo(targetUser, currentCalidad) {
@@ -3916,24 +4106,35 @@
         await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=toggle_suspend&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&suspended=${suspendFlag ? 'true' : 'false'}&t=${Date.now()}`);
       } catch (e) {}
 
-      showLiveToast(suspendFlag ? `Cuenta @${targetUser} suspendida` : `Cuenta @${targetUser} reactivada`);
+      showLiveToast(suspendFlag ? `Cuenta @${targetUser} suspendida (sesión revocada)` : `Cuenta @${targetUser} reactivada`);
       loadCeliderUsersDirectory();
     }
 
     async function deleteActiveCeliderUser(targetUser) {
       if (!hasAdminPrivileges()) return;
-      if (!confirm(`¿Seguro que deseas eliminar la cuenta @${targetUser}? Perderá el acceso al sistema.`)) return;
-
-      const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
-      delete approvedLocal[targetUser.toLowerCase()];
-      localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
+      if (!confirm(`¿Seguro que deseas eliminar la cuenta @${targetUser}?\nSe le cerrará la sesión automáticamente y perderá acceso al sistema.`)) return;
 
       try {
-        await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=delete_user&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&t=${Date.now()}`);
-      } catch (e) {}
+        const res = await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=delete_user&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&t=${Date.now()}`);
+        const data = await res.json();
+        if (!data || !data.ok) {
+          alert(`No se pudo eliminar @${targetUser} en el servidor:\n${(data && data.error) || 'Verifica haber publicado la Nueva versión en Apps Script.'}`);
+          return;
+        }
 
-      showLiveToast(`Cuenta @${targetUser} eliminada`);
-      loadCeliderUsersDirectory();
+        const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
+        delete approvedLocal[targetUser.toLowerCase()];
+        localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
+
+        const pendingLocal = JSON.parse(localStorage.getItem(LOCAL_PENDING_KEY) || '[]')
+          .filter(p => (p.username || '').toLowerCase() !== targetUser.toLowerCase());
+        localStorage.setItem(LOCAL_PENDING_KEY, JSON.stringify(pendingLocal));
+
+        showLiveToast(`Cuenta @${targetUser} eliminada y sesión revocada`);
+        loadCeliderUsersDirectory();
+      } catch (e) {
+        alert('Error al conectar con el servidor para eliminar la cuenta: ' + e.message);
+      }
     }
 
     async function loadCeliderTeamChat() {
@@ -4133,15 +4334,17 @@
       roomId = selectedArchiveModel.roomId;
       localStorage.setItem('monupe_last_room', roomId);
       window.history.replaceState({}, '', `${window.location.pathname}?sala=${encodeURIComponent(roomId)}`);
-      appData = {
-        ...appData,
+      appData = normalizeAppData({
         roomId: roomId,
+        updatedAt: selectedArchiveModel.archivedAt || Date.now(),
         isLocked: !isModelApprovedVistoBueno(selectedArchiveModel),
         vistoBuenoGiven: isModelApprovedVistoBueno(selectedArchiveModel),
-        meta: selectedArchiveModel.meta || appData.meta,
+        submittedBy: selectedArchiveModel.finalizedBy || null,
+        meta: selectedArchiveModel.meta || {},
         delegates: selectedArchiveModel.delegates || [],
         sessionLogs: selectedArchiveModel.sessionLogs || []
-      };
+      }, roomId);
+      localStorage.setItem(getStorageKey(roomId), JSON.stringify(appData));
       updateRoomBadges();
       updateLockUI();
       loadMetaUI();
@@ -4607,7 +4810,7 @@
       lastLocalInputAt = Date.now();
       appData.roomId = roomId;
       appData.updatedAt = Date.now();
-      localStorage.setItem(getStorageKey(), JSON.stringify(appData));
+      localStorage.setItem(getStorageKey(roomId), JSON.stringify(appData));
 
       if (pushRemote && celiderAccount) {
         setSyncIndicator(false, 'Guardando en nube...');
@@ -4616,7 +4819,7 @@
       }
     }
 
-    async function syncWithCloud({ includeData = false, includeMember = false, chatMsg = null } = {}) {
+    async function syncWithCloud({ includeData = false, includeMember = false, chatMsg = null, forceLoad = false } = {}) {
       if (!celiderAccount) return;
       if (!navigator.onLine) {
         setSyncIndicator(false, 'Sin internet (Guardado local)');
@@ -4656,19 +4859,28 @@
         const remote = await res.json();
         setSyncIndicator(true, 'Sincronizado en vivo');
 
-        const isEditingNow = (Date.now() - lastLocalInputAt) < 1600 ||
-          ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
+        const isEditingNow = !forceLoad && (
+          (Date.now() - lastLocalInputAt) < 1600 ||
+          ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)
+        );
 
-        if (remote && Array.isArray(remote.delegates) && remote.delegates.length > 0 && remote.updatedAt > (appData.updatedAt || 0) && !isEditingNow) {
-          appData.meta = remote.meta || appData.meta;
-          appData.delegates = remote.delegates;
-          appData.manualDirectors = remote.manualDirectors || appData.manualDirectors;
-          appData.speakerQueue = remote.speakerQueue || appData.speakerQueue;
-          appData.speechSessionEnded = Boolean(remote.speechSessionEnded);
-          if (typeof remote.isLocked === 'boolean') appData.isLocked = remote.isLocked;
-          if (Array.isArray(remote.sessionLogs)) appData.sessionLogs = remote.sessionLogs;
-          appData.updatedAt = remote.updatedAt;
-          localStorage.setItem(getStorageKey(), JSON.stringify(appData));
+        const shouldApplyRemote = remote && Array.isArray(remote.delegates) && remote.delegates.length > 0 &&
+          !isEditingNow && (forceLoad || remote.updatedAt > (appData.updatedAt || 0));
+
+        if (shouldApplyRemote) {
+          appData = normalizeAppData({
+            ...appData,
+            roomId: roomId,
+            meta: remote.meta || appData.meta,
+            delegates: remote.delegates,
+            manualDirectors: remote.manualDirectors || appData.manualDirectors,
+            speakerQueue: remote.speakerQueue || appData.speakerQueue,
+            speechSessionEnded: Boolean(remote.speechSessionEnded),
+            isLocked: typeof remote.isLocked === 'boolean' ? remote.isLocked : appData.isLocked,
+            sessionLogs: Array.isArray(remote.sessionLogs) ? remote.sessionLogs : appData.sessionLogs,
+            updatedAt: remote.updatedAt || Date.now()
+          }, roomId);
+          localStorage.setItem(getStorageKey(roomId), JSON.stringify(appData));
 
           loadMetaUI();
           updateLockUI();
@@ -5004,15 +5216,8 @@
       roomId = randomRoomCode();
       localStorage.setItem('monupe_last_room', roomId);
       window.history.replaceState({}, '', `${window.location.pathname}?sala=${encodeURIComponent(roomId)}`);
-      appData = {
-        roomId, updatedAt: Date.now(), isLocked: false, vistoBuenoGiven: false, submittedBy: null, sessionLogs: [],
-        meta: {
-          centro: '', comision: defaultCommission, topico: OFFICIAL_TOPICS[defaultCommission],
-          presidente: '', vicepresidente: '', relator: '', horaInicio: '08:00', horaFin: ''
-        },
-        manualDirectors: [], speakerQueue: [], speechSessionEnded: false,
-        delegates: Array.from({ length: 15 }, (_, i) => createEmptyDelegate(i))
-      };
+      appData = createBlankRoomData(roomId);
+      appData.updatedAt = Date.now();
       if (currentMember) assignMemberToMesaMeta(currentMember);
       remoteMembers = {};
       remoteChat = [];
@@ -5029,20 +5234,6 @@
       renderConnectedDirectors();
       renderChatMessages();
       trackCurrentRoomForUser(true);
-    }
-
-    async function joinExistingRoom() {
-      const code = document.getElementById('joinCodeInput').value.trim().toUpperCase();
-      if (!code) return;
-      roomId = code;
-      localStorage.setItem('monupe_last_room', roomId);
-      window.history.replaceState({}, '', `${window.location.pathname}?sala=${encodeURIComponent(roomId)}`);
-      updateRoomBadges();
-      appData.updatedAt = 0;
-      await syncWithCloud({ includeMember: true });
-      trackCurrentRoomForUser(true);
-      playTripleBeep();
-      closeModal('roomHubModal');
     }
 
     function switchTab(idx) {
@@ -5752,15 +5943,7 @@
             event.target.value = '';
             return;
           }
-          appData = { ...appData, ...imported, roomId: roomId, updatedAt: Date.now() };
-          if (!Array.isArray(appData.manualDirectors)) appData.manualDirectors = [];
-          if (!Array.isArray(appData.speakerQueue)) appData.speakerQueue = [];
-          if (!Array.isArray(appData.sessionLogs)) appData.sessionLogs = [];
-          appData.delegates.forEach(d => {
-            if (typeof d.speechesCount !== 'number') d.speechesCount = 0;
-            if (typeof d.warningsCount !== 'number') d.warningsCount = 0;
-            if (typeof d.participationNote !== 'string') d.participationNote = '';
-          });
+          appData = normalizeAppData({ ...appData, ...imported, updatedAt: Date.now() }, roomId);
 
           appendSessionLog('Respaldo JSON restaurado en la consola', false);
           saveState(true);
@@ -5783,8 +5966,38 @@
 
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) {
-      if (id === 'authModal' && !celiderAccount) return; // Obligatorio iniciar sesión
+      if (id === 'authModal' && !celiderAccount) return;
       document.getElementById(id).classList.remove('open');
+    }
+
+    async function verifyActiveSessionWithCloud() {
+      if (!celiderAccount || celiderAccount.isMasterAdmin) return;
+      if (!navigator.onLine) return;
+      try {
+        const res = await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=verify_session&user=${encodeURIComponent(celiderAccount.username)}&t=${Date.now()}`);
+        const data = await res.json();
+        if (!data || !data.ok) return;
+
+        if (data.valid === false) {
+          const msg = data.reason === 'suspended'
+            ? 'Tu cuenta ha sido suspendida por la administración de CELIDER 01-03. Se cerró tu sesión.'
+            : 'Tu cuenta fue eliminada por la administración de CELIDER 01-03. Se cerró tu sesión.';
+          logoutUnifiedAccount();
+          alert(msg);
+          return;
+        }
+
+        if (data.valid === true && data.user) {
+          const changedRole = (data.user.cargoCelider !== celiderAccount.cargoCelider) ||
+            (Boolean(data.user.isAdmin) !== Boolean(celiderAccount.isAdmin));
+          if (changedRole) {
+            celiderAccount = { ...celiderAccount, ...data.user, pendingApproval: false };
+            localStorage.setItem('celider_district_account', JSON.stringify(celiderAccount));
+            refreshHeaderUserAndNotifs();
+            showLiveToast(`Tu cargo fue actualizado a: ${celiderAccount.cargoCelider}`);
+          }
+        }
+      } catch (e) {}
     }
 
     // Inicialización al cargar
@@ -5805,9 +6018,11 @@
       syncMyRoomsFromCloud();
       loadMasterArchive(true);
       if (hasAdminPrivileges()) loadCeliderUsersDirectory();
-      syncWithCloud({ includeMember: true });
+      syncWithCloud({ includeMember: true, forceLoad: true });
+      verifyActiveSessionWithCloud();
     }
 
+    setInterval(verifyActiveSessionWithCloud, 15000);
     enforceMandatoryAuth();
   </script>
 </body>
