@@ -299,10 +299,12 @@
       background: var(--slate-bg);
       border: 1px solid var(--border-soft);
       border-radius: 8px;
-      padding: 0.24rem 0.62rem;
+      padding: 0.24rem 0.65rem;
       cursor: pointer;
       text-align: left;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
+    .header-profile-chip:hover { border-color: var(--action-blue); background: var(--ice-blue); }
 
     .room-pill {
       background: var(--ice-blue);
@@ -443,8 +445,10 @@
     .timers-wrapper {
       background: var(--slate-bg);
       color: var(--prussian);
-      padding: 0.76rem 1.25rem 0.9rem;
-      border-bottom: 1px solid var(--border-soft);
+      padding: 0.76rem 1.1rem 0.9rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      margin-bottom: 0.95rem;
     }
 
     .timers-header {
@@ -662,6 +666,7 @@
     }
 
     .panel-card { background: var(--white); border-radius: 10px; padding: 1.05rem 1.2rem; border: 1px solid var(--border-soft); }
+    .panel-card + .panel-card { margin-top: 0.95rem; }
 
     .panel-header {
       display: flex;
@@ -836,6 +841,31 @@
     .auth-tab-btn { border: none; background: transparent; padding: 0.45rem; border-radius: 6px; font-weight: 700; font-size: 0.75rem; color: var(--text-muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; }
     .auth-tab-btn.active { background: var(--action-blue); color: var(--white); }
 
+    .account-hero-card {
+      background: var(--ice-blue);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .account-avatar-lg {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--prussian);
+      color: var(--aqua);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
     .portal-subtabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.9rem; padding-bottom: 0.55rem; border-bottom: 1px solid var(--border-soft); }
     .portal-subtab-btn { border: 1px solid var(--border-soft); background: var(--ice-blue); color: var(--prussian); padding: 0.4rem 0.72rem; border-radius: 8px; font-size: 0.76rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; }
     .portal-subtab-btn.active { background: var(--inst-blue); color: var(--white); border-color: var(--inst-blue); }
@@ -870,11 +900,10 @@
 
     @media (max-width: 768px) {
       body { padding-bottom: 5.5rem; }
-      .top-utility-bar, .header-identity-strip, .context-hero-strip, .mesa-presence-bar, .timers-wrapper { padding-left: 0.8rem; padding-right: 0.8rem; }
+      .top-utility-bar, .header-identity-strip, .context-hero-strip, .mesa-presence-bar { padding-left: 0.8rem; padding-right: 0.8rem; }
       .main-container { padding: 0 0.7rem; }
       .panel-card { padding: 0.85rem; }
       .mini-step-btn { width: 26px; height: 26px; font-size: 0.85rem; }
-      #celiderChangePassBox > div { grid-template-columns: 1fr !important; }
       .chat-fab { bottom: 0.8rem; right: 0.8rem; padding: 0.48rem 0.8rem; font-size: 0.73rem; }
     }
   </style>
@@ -921,6 +950,7 @@
     <symbol id="icon-unlock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
     <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="icon-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+    <symbol id="icon-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
   </svg>
 
   <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleMobileSidebar(false)"></div>
@@ -1068,11 +1098,11 @@
           <button type="button" class="header-notif-btn" onclick="openCeliderPortal()" title="Ver archivo y solicitudes">
             <svg class="ico ico-sm"><use href="#icon-bell"/></svg><span id="topNotifCount">0</span>
           </button>
-          <button type="button" class="header-profile-chip" onclick="openLoginModal()">
-            <span style="width:25px; height:25px; border-radius:50%; background:var(--inst-blue); color:var(--aqua); display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:0.74rem;" id="topUserInitial">U</span>
+          <button type="button" class="header-profile-chip" onclick="openAuthModal()">
+            <span style="width:26px; height:26px; border-radius:50%; background:var(--inst-blue); color:var(--aqua); display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:0.74rem;" id="topUserInitial">U</span>
             <div>
-              <div style="font-weight:700; font-size:0.75rem; color:var(--prussian);" id="topUserName">Configurar Perfil</div>
-              <div style="font-size:0.64rem; color:var(--text-muted);" id="topUserRole">Mesa Directiva</div>
+              <div style="font-weight:700; font-size:0.75rem; color:var(--prussian);" id="topUserName">Iniciar Sesión</div>
+              <div style="font-size:0.64rem; color:var(--text-muted);" id="topUserRole">Crear cuenta o entrar</div>
             </div>
           </button>
         </div>
@@ -1120,239 +1150,6 @@
         </div>
       </section>
 
-      <!-- 1. CONFIGURACIÓN DE CENTRO EDUCATIVO, COMISIÓN, TÓPICO Y MESA -->
-      <section style="max-width:1440px; width:100%; margin:0.85rem auto 0; padding:0 1.25rem;">
-        <div class="panel-card">
-          <div class="panel-header">
-            <div>
-              <div class="panel-title">Configuración de Sesión y Mesa Directiva</div>
-              <p class="panel-subtitle">Sede, comisión, tópico retráctil y autoridades de mesa del Distrito 01-03.</p>
-            </div>
-            <span class="district-tag">Distrito 01-03 • Barahona</span>
-          </div>
-
-          <!-- Bloque A: Identificación de la sesión -->
-          <div class="form-grid-2">
-            <div class="field-group">
-              <label>Centro Educativo / Sede *</label>
-              <input type="text" id="cfgCentro" list="centrosDistrito0103" class="field-input" placeholder="Escribe o selecciona el centro educativo..." oninput="syncMeta()" onchange="syncMeta()" />
-              <datalist id="centrosDistrito0103">
-                <option value="Politécnico Cruce de Palo Alto"></option>
-                <option value="Liceo Dr. Federico Henríquez y Carvajal"></option>
-                <option value="Liceo Prof. Juan Bosch"></option>
-                <option value="Politécnico Cristo Rey"></option>
-                <option value="Colegio Divina Pastora"></option>
-                <option value="Liceo José A. Robert"></option>
-                <option value="Politécnico Fello Suberví"></option>
-                <option value="Liceo Francisco Amadís Peña"></option>
-                <option value="Centro Educativo Villa Central"></option>
-                <option value="Liceo Secundario El Peñón"></option>
-                <option value="Liceo Secundario Fundación"></option>
-                <option value="Liceo Secundario Pescadería"></option>
-                <option value="Liceo Secundario Jaquimeyes"></option>
-                <option value="Liceo Secundario Palo Alto"></option>
-              </datalist>
-            </div>
-            <div class="field-group">
-              <label>Comisión / Comité Oficial *</label>
-              <select id="cfgComision" class="field-input" onchange="onCommissionChange()">
-                <option value="Asamblea General de las Naciones Unidas (AG)">1. Asamblea General de las Naciones Unidas (AG)</option>
-                <option value="Organización Mundial de la Salud (OMS)">2. Organización Mundial de la Salud (OMS)</option>
-                <option value="Programa de las Naciones Unidas para el Medio Ambiente (PNUMA)">3. Programa de las Naciones Unidas para el Medio Ambiente (PNUMA)</option>
-                <option value="Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura (UNESCO)">4. Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura (UNESCO)</option>
-                <option value="Consejo Económico y Social de las Naciones Unidas (ECOSOC)">5. Consejo Económico y Social de las Naciones Unidas (ECOSOC)</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Bloque B: Tópico oficial retráctil -->
-          <div class="collapsible-box">
-            <div class="collapsible-header">
-              <span style="font-size:0.71rem; font-weight:700; text-transform:uppercase; color:var(--prussian);">Tópico Oficial de la Comisión</span>
-              <button type="button" class="btn btn-frosted" style="padding:0.2rem 0.52rem; font-size:0.7rem;" id="btnToggleTopicBox" onclick="toggleTopicCollapsible()">
-                <svg class="ico ico-sm"><use href="#icon-chevron-down"/></svg><span>Expandir Tópico</span>
-              </button>
-            </div>
-            <div class="collapsible-preview" id="topicPreviewSummary"></div>
-            <div class="collapsible-body" id="topicExpandedBody">
-              <textarea id="cfgTopico" rows="2" class="field-input" style="resize:vertical;" oninput="syncMeta()"></textarea>
-            </div>
-          </div>
-
-          <!-- Bloque C: Mesa directiva y delegados -->
-          <div class="config-block-c">
-            <div class="field-group" style="margin:0;">
-              <label>Presidencia de Mesa *</label>
-              <input type="text" id="cfgPres" class="field-input" placeholder="Nombre del Presidente/a" oninput="syncMeta()" />
-            </div>
-            <div class="field-group" style="margin:0;">
-              <label>Vicepresidencia *</label>
-              <input type="text" id="cfgVice" class="field-input" placeholder="Nombre del Vicepresidente/a" oninput="syncMeta()" />
-            </div>
-            <div class="field-group" style="margin:0;">
-              <label>Secretaría / Relatoría *</label>
-              <input type="text" id="cfgRelator" class="field-input" placeholder="Nombre del Secretario/a" oninput="syncMeta()" />
-            </div>
-            <div class="field-group" style="margin:0;">
-              <label>Cantidad de Delegados</label>
-              <input type="number" id="cfgCantidad" class="field-input" value="15" min="1" max="60" />
-            </div>
-            <div style="display:flex; align-items:end;">
-              <button type="button" class="btn btn-azure" style="width:100%;" onclick="aplicarFilas()">Aplicar Filas</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. PANEL DE CRONÓMETROS PARLAMENTARIOS Y LISTA DE ORADORES -->
-      <section class="timers-wrapper" style="margin-top:0.85rem;">
-        <div class="timers-header">
-          <div class="timers-header-title">
-            CRONÓMETROS PARLAMENTARIOS OFICIALES Y LISTA DE ORADORES EN VIVO
-            <span style="font-size:0.69rem; font-weight:500; color:var(--text-muted);">(Atajo: Barra Espaciadora inicia/pausa discurso)</span>
-          </div>
-          <div style="display:flex; gap:0.38rem; flex-wrap:wrap;">
-            <button type="button" class="btn btn-outline-light" style="padding:0.26rem 0.6rem; font-size:0.72rem;" id="btnCollapseAllPanels" onclick="toggleAllCollapsiblePanels()">
-              <svg class="ico ico-sm"><use href="#icon-chevron-up"/></svg><span>Retraer / Expandir</span>
-            </button>
-            <button type="button" class="btn btn-outline-light" style="padding:0.26rem 0.6rem; font-size:0.72rem;" id="btnToggleTimersSection" onclick="toggleTimersBody()">
-              <svg class="ico ico-sm"><use href="#icon-chevron-up"/></svg><span>Contraer Relojes</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="timers-grid" id="timersBody">
-          <!-- Panel A: Discursos / Lista de Oradores -->
-          <div class="mageac-card" id="clockCard1">
-            <div class="mageac-top">
-              <div class="mageac-title-wrap">
-                <span class="mageac-title">Discursos / Lista de Oradores</span>
-                <span class="clock-state-badge" id="clock1StateBadge">En pausa</span>
-              </div>
-              <div class="preset-pills" id="clock1Presets">
-                <button type="button" class="pill-btn" data-sec="45" onclick="setClock(1, 45)">00:45</button>
-                <button type="button" class="pill-btn" data-sec="60" onclick="setClock(1, 60)">01:00</button>
-                <button type="button" class="pill-btn selected-preset" data-sec="90" onclick="setClock(1, 90)">01:30</button>
-                <button type="button" class="pill-btn" data-sec="120" onclick="setClock(1, 120)">02:00</button>
-                <button type="button" class="pill-btn" data-sec="180" onclick="setClock(1, 180)">03:00</button>
-              </div>
-            </div>
-            <div class="mageac-middle">
-              <select id="speakerSelect" class="mageac-select">
-                <option value="">-- Seleccionar Delegado / País --</option>
-              </select>
-              <div class="custom-time-box">
-                <span>TIEMPO:</span>
-                <input type="number" id="c1Min" value="1" min="0" max="59" /> :
-                <input type="number" id="c1Sec" value="30" min="0" max="59" />
-                <button type="button" class="btn btn-azure" style="padding:0.2rem 0.42rem; font-size:0.69rem;" onclick="applyCustomClock(1)">Fijar</button>
-              </div>
-            </div>
-            <div class="mageac-bottom">
-              <div class="digital-clock" id="clock1Display">01:30</div>
-              <div class="clock-actions">
-                <button type="button" class="btn btn-azure" onclick="startClock(1)"><svg class="ico ico-sm"><use href="#icon-play"/></svg><span>Iniciar</span></button>
-                <button type="button" class="btn btn-frosted btn-round" title="Pausar" onclick="pauseClock(1)"><svg class="ico ico-sm"><use href="#icon-pause"/></svg></button>
-                <button type="button" class="btn btn-outline-light btn-round" title="Reiniciar" onclick="resetClock(1)"><svg class="ico ico-sm"><use href="#icon-reset"/></svg></button>
-                <button type="button" class="btn btn-outline-light" onclick="openFullscreenClock(1)"><svg class="ico ico-sm"><use href="#icon-expand"/></svg><span>Pantalla Completa</span></button>
-              </div>
-            </div>
-
-            <div class="speakers-queue-panel">
-              <div class="queue-header-row">
-                <span class="queue-subtitle">Orden de Oradores (<span id="speakerQueueCount">0</span> en cola)</span>
-                <button type="button" class="btn btn-outline-light" style="padding:0.18rem 0.48rem; font-size:0.68rem;" onclick="clearSpeakerQueue()">Vaciar Cola</button>
-              </div>
-
-              <div class="speaker-queue-list" id="speakerQueueList"></div>
-
-              <div class="speech-session-ended-banner" id="speechEndedBanner" style="display:none;">
-                <span>SESIÓN DE DISCURSOS FINALIZADA</span>
-                <button type="button" class="btn btn-azure" style="padding:0.2rem 0.52rem; font-size:0.69rem;" onclick="dismissSpeechEndedBanner()">Nueva Ronda</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Panel B: Consultas Oficiosas / Caucus + Reloj de Sesión -->
-          <div style="display:flex; flex-direction:column; gap:0.75rem;">
-            <div class="mageac-card" id="clockCard2">
-              <div class="mageac-top">
-                <div class="mageac-title-wrap">
-                  <span class="mageac-title">Consultas Oficiosas / Caucus</span>
-                  <span class="clock-state-badge" id="clock2StateBadge">En pausa</span>
-                </div>
-                <div class="preset-pills" id="clock2Presets">
-                  <button type="button" class="pill-btn" data-sec="180" onclick="setClock(2, 180)">03:00</button>
-                  <button type="button" class="pill-btn" data-sec="300" onclick="setClock(2, 300)">05:00</button>
-                  <button type="button" class="pill-btn selected-preset" data-sec="600" onclick="setClock(2, 600)">10:00</button>
-                  <button type="button" class="pill-btn" data-sec="900" onclick="setClock(2, 900)">15:00</button>
-                </div>
-              </div>
-              <div class="mageac-middle">
-                <select id="caucusTypeSelect" class="mageac-select">
-                  <option value="Consulta de oficios moderados">Consulta de oficios moderados</option>
-                  <option value="Consulta de oficios regulares">Consulta de oficios regulares</option>
-                  <option value="Tiempo de redacción de anteproyecto">Tiempo de redacción de anteproyecto</option>
-                </select>
-                <div class="custom-time-box">
-                  <span>TIEMPO:</span>
-                  <input type="number" id="c2Min" value="10" min="0" max="59" /> :
-                  <input type="number" id="c2Sec" value="0" min="0" max="59" />
-                  <button type="button" class="btn btn-azure" style="padding:0.2rem 0.42rem; font-size:0.69rem;" onclick="applyCustomClock(2)">Fijar</button>
-                </div>
-              </div>
-              <div class="mageac-bottom">
-                <div class="digital-clock" id="clock2Display">10:00</div>
-                <div class="clock-actions">
-                  <button type="button" class="btn btn-azure" onclick="startClock(2)"><svg class="ico ico-sm"><use href="#icon-play"/></svg><span>Iniciar</span></button>
-                  <button type="button" class="btn btn-frosted btn-round" title="Pausar" onclick="pauseClock(2)"><svg class="ico ico-sm"><use href="#icon-pause"/></svg></button>
-                  <button type="button" class="btn btn-outline-light btn-round" title="Reiniciar" onclick="resetClock(2)"><svg class="ico ico-sm"><use href="#icon-reset"/></svg></button>
-                  <button type="button" class="btn btn-outline-light" onclick="openFullscreenClock(2)"><svg class="ico ico-sm"><use href="#icon-expand"/></svg><span>Pantalla Completa</span></button>
-                </div>
-              </div>
-            </div>
-
-            <div class="mageac-card" style="padding:0.68rem 0.92rem;">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-                <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-                  <svg class="ico ico-sm" style="color:var(--aqua);"><use href="#icon-clock"/></svg>
-                  <span class="mageac-title" style="margin:0;">Reloj de Sesión:</span>
-                  <strong id="sessionCompactDigits" style="font-size:1.1rem; color:var(--aqua); font-variant-numeric:tabular-nums;">00:00:00</strong>
-                  <span id="sessionStatusTag" class="clock-state-badge">En espera</span>
-                </div>
-                <div style="display:flex; gap:0.32rem; align-items:center;">
-                  <button type="button" class="btn btn-azure" style="padding:0.24rem 0.52rem; font-size:0.7rem;" title="Iniciar sesión" onclick="iniciarSesionGeneral()"><svg class="ico ico-sm"><use href="#icon-play"/></svg></button>
-                  <button type="button" class="btn btn-danger" style="padding:0.24rem 0.52rem; font-size:0.7rem;" title="Finalizar sesión" onclick="finalizarSesionGeneral()"><svg class="ico ico-sm"><use href="#icon-stop"/></svg></button>
-                  <button type="button" class="btn btn-outline-light" style="padding:0.24rem 0.52rem; font-size:0.7rem;" id="btnToggleSessionClockBox" onclick="toggleSessionClockCollapsible()">
-                    <svg class="ico ico-sm"><use href="#icon-chevron-down"/></svg><span>Expandir</span>
-                  </button>
-                </div>
-              </div>
-
-              <div class="collapsible-body" id="sessionClockExpandedBody" style="margin-top:0.55rem; padding-top:0.55rem; border-top:1px dashed rgba(117,213,204,0.3);">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-                  <div>
-                    <div class="session-clock-sub">Duración Total Transcurrida</div>
-                    <div class="session-clock-digits" id="sessionDigits" style="font-size:1.75rem; margin:0.12rem 0;">00:00:00</div>
-                    <div class="session-clock-note" id="sessionNote">Listo para iniciar sesión parlamentaria</div>
-                  </div>
-                  <div style="display:flex; gap:0.45rem;">
-                    <div class="field-group" style="margin:0;">
-                      <label style="color:var(--pale-turq);">Inicio</label>
-                      <input type="time" id="horaInicio" class="field-input" value="08:00" style="padding:0.3rem 0.45rem; font-size:0.76rem;" onchange="syncMeta()" />
-                    </div>
-                    <div class="field-group" style="margin:0;">
-                      <label style="color:var(--pale-turq);">Fin</label>
-                      <input type="time" id="horaFin" class="field-input" style="padding:0.3rem 0.45rem; font-size:0.76rem;" onchange="syncMeta()" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- ÁREA PRINCIPAL DE MÓDULOS -->
       <main class="main-container">
         <div class="locked-banner" id="lockedActaBanner">
@@ -1362,8 +1159,240 @@
           </button>
         </div>
 
-        <!-- MÓDULO 1: PASE DE LISTA Y ORADORES -->
+        <!-- PANEL DE CRONÓMETROS (VISIBLE EN MÓDULOS 1 Y 2) -->
+        <section class="timers-wrapper" id="timersSection">
+          <div class="timers-header">
+            <div class="timers-header-title">
+              CRONÓMETROS PARLAMENTARIOS OFICIALES Y LISTA DE ORADORES EN VIVO
+              <span style="font-size:0.69rem; font-weight:500; color:var(--text-muted);">(Atajo: Barra Espaciadora inicia/pausa discurso)</span>
+            </div>
+            <div style="display:flex; gap:0.38rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline-light" style="padding:0.26rem 0.6rem; font-size:0.72rem;" id="btnCollapseAllPanels" onclick="toggleAllCollapsiblePanels()">
+                <svg class="ico ico-sm"><use href="#icon-chevron-up"/></svg><span>Retraer / Expandir</span>
+              </button>
+              <button type="button" class="btn btn-outline-light" style="padding:0.26rem 0.6rem; font-size:0.72rem;" id="btnToggleTimersSection" onclick="toggleTimersBody()">
+                <svg class="ico ico-sm"><use href="#icon-chevron-up"/></svg><span>Contraer Relojes</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="timers-grid" id="timersBody">
+            <!-- Panel A: Discursos / Lista de Oradores -->
+            <div class="mageac-card" id="clockCard1">
+              <div class="mageac-top">
+                <div class="mageac-title-wrap">
+                  <span class="mageac-title">Discursos / Lista de Oradores</span>
+                  <span class="clock-state-badge" id="clock1StateBadge">En pausa</span>
+                </div>
+                <div class="preset-pills" id="clock1Presets">
+                  <button type="button" class="pill-btn" data-sec="45" onclick="setClock(1, 45)">00:45</button>
+                  <button type="button" class="pill-btn" data-sec="60" onclick="setClock(1, 60)">01:00</button>
+                  <button type="button" class="pill-btn selected-preset" data-sec="90" onclick="setClock(1, 90)">01:30</button>
+                  <button type="button" class="pill-btn" data-sec="120" onclick="setClock(1, 120)">02:00</button>
+                  <button type="button" class="pill-btn" data-sec="180" onclick="setClock(1, 180)">03:00</button>
+                </div>
+              </div>
+              <div class="mageac-middle">
+                <select id="speakerSelect" class="mageac-select">
+                  <option value="">-- Seleccionar Delegado / País --</option>
+                </select>
+                <div class="custom-time-box">
+                  <span>TIEMPO:</span>
+                  <input type="number" id="c1Min" value="1" min="0" max="59" /> :
+                  <input type="number" id="c1Sec" value="30" min="0" max="59" />
+                  <button type="button" class="btn btn-azure" style="padding:0.2rem 0.42rem; font-size:0.69rem;" onclick="applyCustomClock(1)">Fijar</button>
+                </div>
+              </div>
+              <div class="mageac-bottom">
+                <div class="digital-clock" id="clock1Display">01:30</div>
+                <div class="clock-actions">
+                  <button type="button" class="btn btn-azure" onclick="startClock(1)"><svg class="ico ico-sm"><use href="#icon-play"/></svg><span>Iniciar</span></button>
+                  <button type="button" class="btn btn-frosted btn-round" title="Pausar" onclick="pauseClock(1)"><svg class="ico ico-sm"><use href="#icon-pause"/></svg></button>
+                  <button type="button" class="btn btn-outline-light btn-round" title="Reiniciar" onclick="resetClock(1)"><svg class="ico ico-sm"><use href="#icon-reset"/></svg></button>
+                  <button type="button" class="btn btn-outline-light" onclick="openFullscreenClock(1)"><svg class="ico ico-sm"><use href="#icon-expand"/></svg><span>Pantalla Completa</span></button>
+                </div>
+              </div>
+
+              <div class="speakers-queue-panel">
+                <div class="queue-header-row">
+                  <span class="queue-subtitle">Orden de Oradores (<span id="speakerQueueCount">0</span> en cola)</span>
+                  <button type="button" class="btn btn-outline-light" style="padding:0.18rem 0.48rem; font-size:0.68rem;" onclick="clearSpeakerQueue()">Vaciar Cola</button>
+                </div>
+
+                <div class="speaker-queue-list" id="speakerQueueList"></div>
+
+                <div class="speech-session-ended-banner" id="speechEndedBanner" style="display:none;">
+                  <span>SESIÓN DE DISCURSOS FINALIZADA</span>
+                  <button type="button" class="btn btn-azure" style="padding:0.2rem 0.52rem; font-size:0.69rem;" onclick="dismissSpeechEndedBanner()">Nueva Ronda</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel B: Consultas Oficiosas / Caucus + Reloj de Sesión -->
+            <div style="display:flex; flex-direction:column; gap:0.75rem;">
+              <div class="mageac-card" id="clockCard2">
+                <div class="mageac-top">
+                  <div class="mageac-title-wrap">
+                    <span class="mageac-title">Consultas Oficiosas / Caucus</span>
+                    <span class="clock-state-badge" id="clock2StateBadge">En pausa</span>
+                  </div>
+                  <div class="preset-pills" id="clock2Presets">
+                    <button type="button" class="pill-btn" data-sec="180" onclick="setClock(2, 180)">03:00</button>
+                    <button type="button" class="pill-btn" data-sec="300" onclick="setClock(2, 300)">05:00</button>
+                    <button type="button" class="pill-btn selected-preset" data-sec="600" onclick="setClock(2, 600)">10:00</button>
+                    <button type="button" class="pill-btn" data-sec="900" onclick="setClock(2, 900)">15:00</button>
+                  </div>
+                </div>
+                <div class="mageac-middle">
+                  <select id="caucusTypeSelect" class="mageac-select">
+                    <option value="Consulta de oficios moderados">Consulta de oficios moderados</option>
+                    <option value="Consulta de oficios regulares">Consulta de oficios regulares</option>
+                    <option value="Tiempo de redacción de anteproyecto">Tiempo de redacción de anteproyecto</option>
+                  </select>
+                  <div class="custom-time-box">
+                    <span>TIEMPO:</span>
+                    <input type="number" id="c2Min" value="10" min="0" max="59" /> :
+                    <input type="number" id="c2Sec" value="0" min="0" max="59" />
+                    <button type="button" class="btn btn-azure" style="padding:0.2rem 0.42rem; font-size:0.69rem;" onclick="applyCustomClock(2)">Fijar</button>
+                  </div>
+                </div>
+                <div class="mageac-bottom">
+                  <div class="digital-clock" id="clock2Display">10:00</div>
+                  <div class="clock-actions">
+                    <button type="button" class="btn btn-azure" onclick="startClock(2)"><svg class="ico ico-sm"><use href="#icon-play"/></svg><span>Iniciar</span></button>
+                    <button type="button" class="btn btn-frosted btn-round" title="Pausar" onclick="pauseClock(2)"><svg class="ico ico-sm"><use href="#icon-pause"/></svg></button>
+                    <button type="button" class="btn btn-outline-light btn-round" title="Reiniciar" onclick="resetClock(2)"><svg class="ico ico-sm"><use href="#icon-reset"/></svg></button>
+                    <button type="button" class="btn btn-outline-light" onclick="openFullscreenClock(2)"><svg class="ico ico-sm"><use href="#icon-expand"/></svg><span>Pantalla Completa</span></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mageac-card" style="padding:0.68rem 0.92rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                  <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                    <svg class="ico ico-sm" style="color:var(--aqua);"><use href="#icon-clock"/></svg>
+                    <span class="mageac-title" style="margin:0;">Reloj de Sesión:</span>
+                    <strong id="sessionCompactDigits" style="font-size:1.1rem; color:var(--aqua); font-variant-numeric:tabular-nums;">00:00:00</strong>
+                    <span id="sessionStatusTag" class="clock-state-badge">En espera</span>
+                  </div>
+                  <div style="display:flex; gap:0.32rem; align-items:center;">
+                    <button type="button" class="btn btn-azure" style="padding:0.24rem 0.52rem; font-size:0.7rem;" title="Iniciar sesión" onclick="iniciarSesionGeneral()"><svg class="ico ico-sm"><use href="#icon-play"/></svg></button>
+                    <button type="button" class="btn btn-danger" style="padding:0.24rem 0.52rem; font-size:0.7rem;" title="Finalizar sesión" onclick="finalizarSesionGeneral()"><svg class="ico ico-sm"><use href="#icon-stop"/></svg></button>
+                    <button type="button" class="btn btn-outline-light" style="padding:0.24rem 0.52rem; font-size:0.7rem;" id="btnToggleSessionClockBox" onclick="toggleSessionClockCollapsible()">
+                      <svg class="ico ico-sm"><use href="#icon-chevron-down"/></svg><span>Expandir</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="collapsible-body" id="sessionClockExpandedBody" style="margin-top:0.55rem; padding-top:0.55rem; border-top:1px dashed rgba(117,213,204,0.3);">
+                  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                    <div>
+                      <div class="session-clock-sub">Duración Total Transcurrida</div>
+                      <div class="session-clock-digits" id="sessionDigits" style="font-size:1.75rem; margin:0.12rem 0;">00:00:00</div>
+                      <div class="session-clock-note" id="sessionNote">Listo para iniciar sesión parlamentaria</div>
+                    </div>
+                    <div style="display:flex; gap:0.45rem;">
+                      <div class="field-group" style="margin:0;">
+                        <label style="color:var(--pale-turq);">Inicio</label>
+                        <input type="time" id="horaInicio" class="field-input" value="08:00" style="padding:0.3rem 0.45rem; font-size:0.76rem;" onchange="syncMeta()" />
+                      </div>
+                      <div class="field-group" style="margin:0;">
+                        <label style="color:var(--pale-turq);">Fin</label>
+                        <input type="time" id="horaFin" class="field-input" style="padding:0.3rem 0.45rem; font-size:0.76rem;" onchange="syncMeta()" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MÓDULO 1: CONFIGURACIÓN (SOLO AQUÍ), PASE DE LISTA Y ORADORES -->
         <section class="tab-panel active" id="tab0">
+          <!-- CONFIGURACIÓN DE SESIÓN Y MESA DIRECTIVA (EXCLUSIVA DE PESTAÑA 1) -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Configuración de Sesión y Mesa Directiva</div>
+                <p class="panel-subtitle">Sede, comisión, tópico retráctil y autoridades de mesa del Distrito 01-03.</p>
+              </div>
+              <span class="district-tag">Distrito 01-03 • Barahona</span>
+            </div>
+
+            <!-- Bloque A: Identificación de la sesión -->
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label>Centro Educativo / Sede *</label>
+                <input type="text" id="cfgCentro" list="centrosDistrito0103" class="field-input" placeholder="Escribe o selecciona el centro educativo..." oninput="syncMeta()" onchange="syncMeta()" />
+                <datalist id="centrosDistrito0103">
+                  <option value="Politécnico Cruce de Palo Alto"></option>
+                  <option value="Liceo Dr. Federico Henríquez y Carvajal"></option>
+                  <option value="Liceo Prof. Juan Bosch"></option>
+                  <option value="Politécnico Cristo Rey"></option>
+                  <option value="Colegio Divina Pastora"></option>
+                  <option value="Liceo José A. Robert"></option>
+                  <option value="Politécnico Fello Suberví"></option>
+                  <option value="Liceo Francisco Amadís Peña"></option>
+                  <option value="Centro Educativo Villa Central"></option>
+                  <option value="Liceo Secundario El Peñón"></option>
+                  <option value="Liceo Secundario Fundación"></option>
+                  <option value="Liceo Secundario Pescadería"></option>
+                  <option value="Liceo Secundario Jaquimeyes"></option>
+                  <option value="Liceo Secundario Palo Alto"></option>
+                </datalist>
+              </div>
+              <div class="field-group">
+                <label>Comisión / Comité Oficial *</label>
+                <select id="cfgComision" class="field-input" onchange="onCommissionChange()">
+                  <option value="Asamblea General de las Naciones Unidas (AG)">1. Asamblea General de las Naciones Unidas (AG)</option>
+                  <option value="Organización Mundial de la Salud (OMS)">2. Organización Mundial de la Salud (OMS)</option>
+                  <option value="Programa de las Naciones Unidas para el Medio Ambiente (PNUMA)">3. Programa de las Naciones Unidas para el Medio Ambiente (PNUMA)</option>
+                  <option value="Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura (UNESCO)">4. Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura (UNESCO)</option>
+                  <option value="Consejo Económico y Social de las Naciones Unidas (ECOSOC)">5. Consejo Económico y Social de las Naciones Unidas (ECOSOC)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Bloque B: Tópico oficial retráctil -->
+            <div class="collapsible-box">
+              <div class="collapsible-header">
+                <span style="font-size:0.71rem; font-weight:700; text-transform:uppercase; color:var(--prussian);">Tópico Oficial de la Comisión</span>
+                <button type="button" class="btn btn-frosted" style="padding:0.2rem 0.52rem; font-size:0.7rem;" id="btnToggleTopicBox" onclick="toggleTopicCollapsible()">
+                  <svg class="ico ico-sm"><use href="#icon-chevron-down"/></svg><span>Expandir Tópico</span>
+                </button>
+              </div>
+              <div class="collapsible-preview" id="topicPreviewSummary"></div>
+              <div class="collapsible-body" id="topicExpandedBody">
+                <textarea id="cfgTopico" rows="2" class="field-input" style="resize:vertical;" oninput="syncMeta()"></textarea>
+              </div>
+            </div>
+
+            <!-- Bloque C: Mesa directiva y delegados -->
+            <div class="config-block-c">
+              <div class="field-group" style="margin:0;">
+                <label>Presidencia de Mesa *</label>
+                <input type="text" id="cfgPres" class="field-input" placeholder="Nombre del Presidente/a" oninput="syncMeta()" />
+              </div>
+              <div class="field-group" style="margin:0;">
+                <label>Vicepresidencia *</label>
+                <input type="text" id="cfgVice" class="field-input" placeholder="Nombre del Vicepresidente/a" oninput="syncMeta()" />
+              </div>
+              <div class="field-group" style="margin:0;">
+                <label>Secretaría / Relatoría *</label>
+                <input type="text" id="cfgRelator" class="field-input" placeholder="Nombre del Secretario/a" oninput="syncMeta()" />
+              </div>
+              <div class="field-group" style="margin:0;">
+                <label>Cantidad de Delegados</label>
+                <input type="number" id="cfgCantidad" class="field-input" value="15" min="1" max="60" />
+              </div>
+              <div style="display:flex; align-items:end;">
+                <button type="button" class="btn btn-azure" style="width:100%;" onclick="aplicarFilas()">Aplicar Filas</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PASE DE LISTA -->
           <div class="panel-card">
             <div class="panel-header">
               <div>
@@ -1475,7 +1504,7 @@
               <div>
                 <div class="panel-title">Ranking Oficial en Vivo (Con Desempate), Diplomas y Cierre Distrital</div>
                 <p class="panel-subtitle">
-                  Al marcar <strong>SÍ - PASE A MONUPE II</strong> o pulsar <strong>Finalizar Evaluación y Subir</strong>, los clasificados se acumulan en la lista general del Archivo Distrital CELIDER.
+                  Al pulsar <strong>Finalizar Evaluación y Subir</strong>, la rúbrica pasa a <strong>Evaluaciones Realizadas</strong>; una vez que reciba el <strong>Visto Bueno</strong>, sus clasificados entran oficialmente a la lista de <strong>MONUPE II</strong>.
                 </p>
               </div>
               <div style="display:flex; gap:0.45rem; align-items:center; flex-wrap:wrap;">
@@ -1592,143 +1621,207 @@
     </div>
   </div>
 
-  <!-- MODAL: PORTAL DISTRITAL CELIDER 01-03 -->
-  <div class="modal-box" id="celiderPortalModal">
-    <div class="modal-content xl">
+  <!-- MODAL UNIFICADO: INICIAR SESIÓN / CREAR CUENTA / MI PERFIL -->
+  <div class="modal-box" id="authModal">
+    <div class="modal-content">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem; border-bottom:1px solid var(--border-soft); padding-bottom:0.6rem;">
         <div>
-          <h3 style="color:var(--prussian);">Portal Distrital CELIDER 01-03 — Archivo Oficial y Rendición</h3>
-          <span style="font-size:0.75rem; color:var(--text-muted);" id="celiderLoggedHeader">Inicia sesión, solicita tu cuenta o recupera acceso por correo</span>
+          <h3 style="color:var(--prussian);" id="authModalTitle">Acceso de Cuenta — PRE-MONUPE</h3>
+          <span style="font-size:0.74rem; color:var(--text-muted);" id="authModalSubtitle">Inicia sesión o crea tu cuenta para participar en Mesa Directiva y Archivo Distrital</span>
         </div>
-        <div style="display:flex; gap:0.42rem; align-items:center; flex-wrap:wrap;">
-          <button type="button" class="btn btn-frosted" id="btnCeliderChangePassToggle" style="display:none;" onclick="toggleChangePassBox()"><svg class="ico ico-sm"><use href="#icon-key"/></svg><span>Cambiar Usuario / Contraseña</span></button>
-          <button type="button" class="btn btn-danger" id="btnCeliderLogout" style="display:none;" onclick="logoutCelider()">Cerrar Sesión</button>
-          <button type="button" class="btn btn-outline-light" onclick="closeModal('celiderPortalModal')">✕ Cerrar</button>
-        </div>
+        <button type="button" class="btn btn-outline-light" onclick="closeModal('authModal')">✕ Cerrar</button>
       </div>
 
-      <div id="celiderAuthView" style="max-width:520px; margin:0.45rem auto;">
+      <!-- VISTA INVITADO (LOGIN / REGISTRO / RECUPERAR) -->
+      <div id="authGuestView">
         <div class="auth-tabs">
-          <button type="button" class="auth-tab-btn active" id="tabBtnLoginCelider" onclick="switchCeliderAuthTab('login')"><svg class="ico ico-sm"><use href="#icon-lock"/></svg><span>Iniciar Sesión</span></button>
-          <button type="button" class="auth-tab-btn" id="tabBtnRegCelider" onclick="switchCeliderAuthTab('register')"><svg class="ico ico-sm"><use href="#icon-user-plus"/></svg><span>Crear Cuenta</span></button>
-          <button type="button" class="auth-tab-btn" id="tabBtnRecCelider" onclick="switchCeliderAuthTab('recover')"><svg class="ico ico-sm"><use href="#icon-mail"/></svg><span>Recuperar Correo</span></button>
+          <button type="button" class="auth-tab-btn active" id="tabBtnAuthLogin" onclick="switchAuthTab('login')"><svg class="ico ico-sm"><use href="#icon-lock"/></svg><span>Iniciar Sesión</span></button>
+          <button type="button" class="auth-tab-btn" id="tabBtnAuthRegister" onclick="switchAuthTab('register')"><svg class="ico ico-sm"><use href="#icon-user-plus"/></svg><span>Crear Cuenta</span></button>
+          <button type="button" class="auth-tab-btn" id="tabBtnAuthRecover" onclick="switchAuthTab('recover')"><svg class="ico ico-sm"><use href="#icon-mail"/></svg><span>Recuperar</span></button>
         </div>
 
-        <div id="formCeliderLogin">
+        <!-- INICIAR SESIÓN -->
+        <div id="formAuthLogin">
           <div class="field-group">
-            <label>Usuario (3 letras-apellido) o Correo Registrado</label>
-            <input type="text" id="celLoginUser" class="field-input" placeholder="Ej. mar-valdez o correo@ejemplo.com" />
+            <label>Correo Electrónico o Usuario *</label>
+            <input type="text" id="authLoginUser" class="field-input" placeholder="Ej. nombre@ejemplo.com o mar-valdez" />
           </div>
           <div class="field-group">
-            <label>Contraseña</label>
-            <input type="password" id="celLoginPass" class="field-input" placeholder="••••••••" onkeydown="if(event.key==='Enter') submitCeliderLogin()" />
+            <label>Contraseña *</label>
+            <input type="password" id="authLoginPass" class="field-input" placeholder="Tu contraseña" onkeydown="if(event.key==='Enter') submitUnifiedLogin()" />
           </div>
-          <button type="button" class="btn btn-azure" style="width:100%; padding:0.62rem; margin-top:0.3rem;" id="btnSubmitCelLogin" onclick="submitCeliderLogin()">Entrar al Archivo Distrital</button>
+          <div class="field-group">
+            <label>Rol en esta Mesa (Opcional)</label>
+            <select id="authLoginRolMesa" class="field-input">
+              <option value="Presidencia">Presidencia</option>
+              <option value="Vicepresidencia">Vicepresidencia</option>
+              <option value="Secretaría / Relatoría">Secretaría / Relatoría</option>
+              <option value="Director/a de Evaluación">Director/a de Evaluación</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-azure" style="width:100%; padding:0.62rem; margin-top:0.25rem;" id="btnSubmitAuthLogin" onclick="submitUnifiedLogin()">Iniciar Sesión</button>
         </div>
 
-        <div id="formCeliderRegister" style="display:none;">
-          <p style="font-size:0.76rem; color:#92400e; background:#fffbeb; border:1px solid #fcd34d; padding:0.52rem 0.72rem; border-radius:8px; margin-bottom:0.7rem;">
-            Tu usuario se arma con las <strong>3 primeras letras del nombre + guion + apellido</strong> (sin requerir mayúsculas, conservando el guion) y se vincula a tu correo para confirmar o recuperar acceso.
+        <!-- CREAR CUENTA -->
+        <div id="formAuthRegister" style="display:none;">
+          <p style="font-size:0.75rem; color:var(--prussian); background:var(--ice-blue); border:1px solid var(--border-soft); padding:0.5rem 0.7rem; border-radius:8px; margin-bottom:0.7rem;">
+            Al registrarte te enviaremos un <strong>correo de confirmación</strong> con tu <strong>usuario y contraseña</strong>. Tu cuenta quedará lista en "Cuentas de Evaluadores" para aprobación de Presidencia Distrital.
           </p>
+
           <div class="form-grid-2">
             <div class="field-group">
               <label>Nombre *</label>
-              <input type="text" id="celRegFirstName" class="field-input" placeholder="Ej. Mariana" oninput="autoGenerateThreeLetterUsername()" />
+              <input type="text" id="authRegFirstName" class="field-input" placeholder="Ej. Mariana" oninput="autoGenerateUnifiedUsername()" />
             </div>
             <div class="field-group">
               <label>Apellido *</label>
-              <input type="text" id="celRegLastName" class="field-input" placeholder="Ej. Valdez" oninput="autoGenerateThreeLetterUsername()" />
+              <input type="text" id="authRegLastName" class="field-input" placeholder="Ej. Valdez" oninput="autoGenerateUnifiedUsername()" />
             </div>
           </div>
 
           <div class="form-grid-2">
             <div class="field-group">
               <label>Correo Electrónico *</label>
-              <input type="email" id="celRegEmail" class="field-input" placeholder="nombre@ejemplo.com" />
+              <input type="email" id="authRegEmail" class="field-input" placeholder="nombre@ejemplo.com" />
             </div>
             <div class="field-group">
+              <label>Usuario (3 letras-apellido) *</label>
+              <input type="text" id="authRegUser" class="field-input" placeholder="Ej. mar-valdez" oninput="normalizeHyphenUsernameInput(this)" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
               <label>Calidad de Voluntario *</label>
-              <select id="celRegCargo" class="field-input">
+              <select id="authRegCargo" class="field-input">
                 <option value="Voluntario Distrital">Voluntario Distrital</option>
                 <option value="Voluntario Regional">Voluntario Regional</option>
                 <option value="Voluntario Nacional">Voluntario Nacional</option>
                 <option value="Aprendiz">Aprendiz</option>
               </select>
             </div>
-          </div>
-
-          <div class="form-grid-2">
             <div class="field-group">
-              <label>Usuario Generado (3 letras-apellido) *</label>
-              <input type="text" id="celRegUser" class="field-input" placeholder="Ej. mar-valdez" oninput="normalizeHyphenUsernameInput(this)" />
-            </div>
-            <div class="field-group">
-              <label>Contraseña Personal *</label>
-              <input type="password" id="celRegPass" class="field-input" placeholder="Mínimo 4 caracteres" />
+              <label>Rol en esta Mesa *</label>
+              <select id="authRegRolMesa" class="field-input">
+                <option value="Presidencia">Presidencia</option>
+                <option value="Vicepresidencia">Vicepresidencia</option>
+                <option value="Secretaría / Relatoría">Secretaría / Relatoría</option>
+                <option value="Director/a de Evaluación">Director/a de Evaluación</option>
+              </select>
             </div>
           </div>
 
-          <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-top:0.3rem;">
-            <button type="button" class="btn btn-frosted" style="flex:1; padding:0.56rem;" id="btnSendEmailCode" onclick="sendEmailVerificationCode()"><svg class="ico ico-sm"><use href="#icon-mail"/></svg><span>Enviar Código al Correo</span></button>
-            <button type="button" class="btn btn-azure" style="flex:1; padding:0.56rem;" id="btnSubmitCelReg" onclick="submitCeliderRegister()"><svg class="ico ico-sm"><use href="#icon-check"/></svg><span>Confirmar y Enviar Solicitud</span></button>
+          <div class="field-group">
+            <label>Contraseña *</label>
+            <input type="password" id="authRegPass" class="field-input" placeholder="Mínimo 4 caracteres" onkeydown="if(event.key==='Enter') submitUnifiedRegister()" />
           </div>
 
-          <div id="emailVerifyBox" style="display:none; margin-top:0.7rem; background:var(--ice-blue); border:1px solid var(--border-soft); border-radius:8px; padding:0.65rem 0.8rem;">
-            <label style="font-size:0.71rem; font-weight:700; color:var(--prussian); display:block; margin-bottom:0.28rem;">Código de Confirmación Enviado al Correo *</label>
-            <div style="display:flex; gap:0.42rem; align-items:center;">
-              <input type="text" id="celRegVerifyCode" class="field-input" placeholder="Código de 6 dígitos" style="margin:0;" />
-              <button type="button" class="btn btn-green" onclick="confirmEmailVerificationCode()">Confirmar Correo</button>
-            </div>
-            <div id="celEmailVerifyStatus" style="font-size:0.72rem; color:var(--text-muted); margin-top:0.32rem;"></div>
-          </div>
+          <button type="button" class="btn btn-azure" style="width:100%; padding:0.62rem; margin-top:0.2rem;" id="btnSubmitAuthReg" onclick="submitUnifiedRegister()">Crear Cuenta y Enviar Correo</button>
         </div>
 
-        <div id="formCeliderRecover" style="display:none;">
+        <!-- RECUPERAR ACCESO -->
+        <div id="formAuthRecover" style="display:none;">
           <p style="font-size:0.76rem; color:var(--text-muted); background:var(--slate-bg); border:1px solid var(--border-soft); padding:0.52rem 0.72rem; border-radius:8px; margin-bottom:0.7rem;">
-            Si perdiste tu usuario o contraseña, ingresa tu <strong>correo electrónico registrado</strong> para verificar tu cuenta, recibir/consultar tu usuario y establecer una nueva contraseña.
+            Ingresa tu <strong>correo electrónico registrado</strong> para consultar tu usuario y establecer una nueva contraseña.
           </p>
           <div class="field-group">
             <label>Correo Electrónico Registrado *</label>
-            <input type="email" id="celRecEmail" class="field-input" placeholder="correo@ejemplo.com" />
+            <input type="email" id="authRecEmail" class="field-input" placeholder="correo@ejemplo.com" />
           </div>
-          <button type="button" class="btn btn-frosted" style="width:100%; padding:0.55rem; margin-bottom:0.6rem;" onclick="requestAccountRecoveryByEmail()"><svg class="ico ico-sm"><use href="#icon-mail"/></svg><span>Enviar Código de Recuperación por Correo</span></button>
+          <button type="button" class="btn btn-frosted" style="width:100%; padding:0.55rem; margin-bottom:0.6rem;" onclick="requestAccountRecoveryByEmail()"><svg class="ico ico-sm"><use href="#icon-mail"/></svg><span>Enviar Código de Recuperación</span></button>
 
-          <div id="celRecoverResetBox" style="display:none; background:var(--ice-blue); border:1px solid var(--border-soft); border-radius:8px; padding:0.7rem;">
-            <div id="celRecoveredUserNotice" style="font-size:0.76rem; font-weight:700; color:var(--prussian); margin-bottom:0.45rem;"></div>
+          <div id="authRecoverResetBox" style="display:none; background:var(--ice-blue); border:1px solid var(--border-soft); border-radius:8px; padding:0.7rem;">
+            <div id="authRecoveredUserNotice" style="font-size:0.76rem; font-weight:700; color:var(--prussian); margin-bottom:0.45rem;"></div>
             <div class="field-group">
               <label>Código de Recuperación *</label>
-              <input type="text" id="celRecCode" class="field-input" placeholder="Código enviado al correo" />
+              <input type="text" id="authRecCode" class="field-input" placeholder="Código de 6 dígitos" />
             </div>
             <div class="field-group">
               <label>Nueva Contraseña *</label>
-              <input type="password" id="celRecNewPass" class="field-input" placeholder="Nueva contraseña (mín. 4 caracteres)" />
+              <input type="password" id="authRecNewPass" class="field-input" placeholder="Nueva contraseña (mín. 4 caracteres)" />
             </div>
-            <button type="button" class="btn btn-azure" style="width:100%; padding:0.55rem;" onclick="completeAccountRecoveryReset()">Restablecer Contraseña y Confirmar Usuario</button>
+            <button type="button" class="btn btn-azure" style="width:100%; padding:0.55rem;" onclick="completeAccountRecoveryReset()">Restablecer Contraseña</button>
           </div>
         </div>
       </div>
 
-      <div id="celiderDashboardView" style="display:none;">
-        <div id="celiderChangePassBox" style="display:none; background:#fffbeb; border:1px solid #fcd34d; border-radius:10px; padding:0.85rem 0.95rem; margin-bottom:0.85rem;">
-          <strong style="font-size:0.8rem; color:#92400e; display:block; margin-bottom:0.45rem;">Actualizar Mi Usuario y Contraseña (Actual: <span id="cpUserLabel"></span>)</strong>
-          <div style="display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:0.48rem; align-items:center;">
-            <input type="password" id="cpOldPass" class="field-input" placeholder="Contraseña actual *" style="margin:0;" />
-            <input type="text" id="cpNewUser" class="field-input" placeholder="Nuevo usuario (3 letras-apellido)" oninput="normalizeHyphenUsernameInput(this)" style="margin:0;" />
-            <input type="password" id="cpNewPass" class="field-input" placeholder="Nueva contraseña *" style="margin:0;" />
-            <button type="button" class="btn btn-azure" onclick="submitCeliderChangeCredentials()">Guardar Cambios</button>
+      <!-- VISTA CUENTA ACTIVA (PERFIL, CAMBIO DE ROL, CONTRASEÑA Y CERRAR SESIÓN) -->
+      <div id="authLoggedView" style="display:none;">
+        <div class="account-hero-card">
+          <div class="account-avatar-lg" id="accProfileAvatar">U</div>
+          <div style="flex:1; min-width:0;">
+            <div style="font-weight:800; font-size:0.95rem; color:var(--prussian);" id="accProfileName">Usuario</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);" id="accProfileMeta">@usuario • correo</div>
+            <div style="margin-top:0.25rem;" id="accProfileBadge"></div>
           </div>
         </div>
 
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label>Rol en esta Mesa Directiva</label>
+            <select id="accEditRolMesa" class="field-input">
+              <option value="Presidencia">Presidencia</option>
+              <option value="Vicepresidencia">Vicepresidencia</option>
+              <option value="Secretaría / Relatoría">Secretaría / Relatoría</option>
+              <option value="Director/a de Evaluación">Director/a de Evaluación</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Calidad de Voluntario</label>
+            <select id="accEditCalidad" class="field-input">
+              <option value="Voluntario Distrital">Voluntario Distrital</option>
+              <option value="Voluntario Regional">Voluntario Regional</option>
+              <option value="Voluntario Nacional">Voluntario Nacional</option>
+              <option value="Aprendiz">Aprendiz</option>
+              <option value="Presidencia Distrital CELIDER 01-03">Presidencia Distrital CELIDER 01-03</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn btn-azure" style="width:100%; margin-bottom:0.85rem;" onclick="updateActiveMesaRole()">Actualizar Perfil en esta Sala</button>
+
+        <div style="background:var(--slate-bg); border:1px solid var(--border-soft); border-radius:8px; padding:0.75rem; margin-bottom:0.85rem;">
+          <strong style="font-size:0.78rem; color:var(--prussian); display:block; margin-bottom:0.45rem;">Cambiar Contraseña</strong>
+          <div class="form-grid-2">
+            <input type="password" id="accOldPass" class="field-input" placeholder="Contraseña actual" />
+            <input type="password" id="accNewPass" class="field-input" placeholder="Nueva contraseña" />
+          </div>
+          <button type="button" class="btn btn-frosted" style="width:100%; margin-top:0.45rem;" onclick="submitUnifiedChangePassword()"><svg class="ico ico-sm"><use href="#icon-key"/></svg><span>Guardar Nueva Contraseña</span></button>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline-light" onclick="closeModal('authModal'); openCeliderPortal()"><svg class="ico ico-sm"><use href="#icon-folder"/></svg><span>Ir al Archivo Distrital</span></button>
+          <button type="button" class="btn btn-danger" onclick="logoutUnifiedAccount()"><svg class="ico ico-sm"><use href="#icon-logout"/></svg><span>Cerrar Sesión</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PORTAL DISTRITAL CELIDER 01-03 -->
+  <div class="modal-box" id="celiderPortalModal">
+    <div class="modal-content xl">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem; border-bottom:1px solid var(--border-soft); padding-bottom:0.6rem;">
+        <div>
+          <h3 style="color:var(--prussian);">Portal Distrital CELIDER 01-03 — Archivo Oficial y Rendición</h3>
+          <span style="font-size:0.75rem; color:var(--text-muted);" id="celiderLoggedHeader">Archivo general del Distrito 01-03</span>
+        </div>
+        <div style="display:flex; gap:0.42rem; align-items:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-frosted" onclick="closeModal('celiderPortalModal'); openAuthModal()"><svg class="ico ico-sm"><use href="#icon-key"/></svg><span>Mi Cuenta</span></button>
+          <button type="button" class="btn btn-danger" id="btnCeliderLogout" onclick="logoutUnifiedAccount()">Cerrar Sesión</button>
+          <button type="button" class="btn btn-outline-light" onclick="closeModal('celiderPortalModal')">✕ Cerrar</button>
+        </div>
+      </div>
+
+      <div id="celiderDashboardView">
         <div class="portal-subtabs">
           <button type="button" class="portal-subtab-btn active" id="subtabBtnModels" onclick="switchPortalSubtab('models')"><svg class="ico ico-sm"><use href="#icon-folder"/></svg><span>Modelos Evaluados y Rúbricas</span></button>
           <button type="button" class="portal-subtab-btn" id="subtabBtnQualified" onclick="switchPortalSubtab('qualified')">
             <svg class="ico ico-sm"><use href="#icon-award"/></svg><span>Clasificados MONUPE II (<span id="qualifiedTotalBadge">0</span>)</span>
           </button>
           <button type="button" class="portal-subtab-btn" id="subtabBtnAccount" onclick="switchPortalSubtab('account')">
-            <svg class="ico ico-sm"><use href="#icon-clipboard"/></svg><span>Mi Panel de Cuenta (<span id="myUploadedRubricsCount">0</span>)</span>
+            <svg class="ico ico-sm"><use href="#icon-clipboard"/></svg><span>Evaluaciones Realizadas (<span id="myUploadedRubricsCount">0</span>)</span>
           </button>
           <button type="button" class="portal-subtab-btn" id="subtabBtnTeam" onclick="switchPortalSubtab('team')">
-            <svg class="ico ico-sm"><use href="#icon-users"/></svg><span>Cuentas y Solicitudes</span>
+            <svg class="ico ico-sm"><use href="#icon-users"/></svg><span>Cuentas de Evaluadores</span>
             <span class="chat-badge-count" id="teamPendingBadge" style="display:inline-block;">0</span>
           </button>
           <button type="button" class="portal-subtab-btn" id="subtabBtnChat" onclick="switchPortalSubtab('chat')"><svg class="ico ico-sm"><use href="#icon-message"/></svg><span>Chat Equipo CELIDER 01-03</span></button>
@@ -1785,9 +1878,9 @@
           <div style="background:var(--slate-bg); border:1px solid var(--border-soft); border-radius:10px; padding:0.85rem 0.95rem; margin-bottom:0.8rem;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem; flex-wrap:wrap;">
               <div>
-                <strong style="font-size:0.88rem; color:var(--prussian);">Consolidado Distrital de Clasificados a MONUPE II</strong>
+                <strong style="font-size:0.88rem; color:var(--prussian);">Consolidado Oficial de Clasificados a MONUPE II (Con Visto Bueno)</strong>
                 <p style="font-size:0.74rem; color:var(--text-muted); margin-top:0.12rem;">
-                  Lista acumulada de quienes pasan a la etapa distrital con su centro educativo. Puedes exportar el informe o rendición de cuentas a Google Sheets en cualquier momento.
+                  Se genera automáticamente con los delegados marcados como <strong>SÍ - PASE A MONUPE II</strong> dentro de las evaluaciones que ya cuentan con <strong>Visto Bueno aprobado</strong>.
                 </p>
               </div>
               <div style="display:flex; gap:0.42rem; flex-wrap:wrap; align-items:center;">
@@ -1828,7 +1921,7 @@
         <div id="portalSubtabAccount" style="display:none;">
           <div class="quorum-grid" style="grid-template-columns:repeat(3, 1fr); margin-top:0;">
             <div class="stat-box present-o">
-              <div class="stat-label">Modelos / Rúbricas Subidas</div>
+              <div class="stat-label">Evaluaciones / Rúbricas Subidas</div>
               <div class="stat-value" id="accStatUploaded">0</div>
             </div>
             <div class="stat-box present-v">
@@ -1844,8 +1937,8 @@
           <div class="panel-card" style="background:var(--slate-bg);">
             <div class="panel-header">
               <div>
-                <div class="panel-title">Historial de Modelos y Rúbricas de la Cuenta</div>
-                <p class="panel-subtitle">Las evaluaciones enviadas quedan bloqueadas para edición hasta que la Presidencia Distrital otorgue el visto bueno.</p>
+                <div class="panel-title">Evaluaciones Realizadas y Rúbricas Subidas</div>
+                <p class="panel-subtitle">Consulta tus evaluaciones subidas y su estado de Visto Bueno. Al aprobar un modelo, sus clasificados pasan automáticamente a MONUPE II.</p>
               </div>
             </div>
             <div id="myAccountModelsList"></div>
@@ -1855,7 +1948,7 @@
         <div id="portalSubtabTeam" style="display:none;">
           <div id="pendingApprovalsSection" style="display:none; margin-bottom:0.9rem; background:#fffbeb; border:1px solid #fcd34d; border-radius:10px; padding:0.8rem 0.95rem;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
-              <strong style="font-size:0.82rem; color:#92400e;">Solicitudes de Cuentas Pendientes de Aprobación (<span id="pendingUsersCount">0</span>)</strong>
+              <strong style="font-size:0.82rem; color:#92400e;">Solicitudes de Evaluadores Pendientes de Aprobación (<span id="pendingUsersCount">0</span>)</strong>
               <button type="button" class="btn btn-frosted" style="padding:0.24rem 0.52rem; font-size:0.71rem;" onclick="loadCeliderUsersDirectory()"><svg class="ico ico-sm"><use href="#icon-refresh"/></svg><span>Refrescar</span></button>
             </div>
             <div id="pendingUsersList"></div>
@@ -1863,7 +1956,10 @@
 
           <div style="background:var(--slate-bg); border:1px solid var(--border-soft); border-radius:10px; padding:0.85rem 0.95rem;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.55rem; flex-wrap:wrap; gap:0.4rem;">
-              <strong style="font-size:0.84rem; color:var(--prussian);">Miembros con Cuenta en CELIDER 01-03</strong>
+              <div>
+                <strong style="font-size:0.84rem; color:var(--prussian);">Administración de Cuentas de Evaluadores — CELIDER 01-03</strong>
+                <div style="font-size:0.72rem; color:var(--text-muted);">Aprueba solicitudes, cambia cargos, restablece contraseñas, suspende o elimina cuentas.</div>
+              </div>
               <button type="button" class="btn btn-frosted" style="padding:0.24rem 0.52rem; font-size:0.71rem;" onclick="loadCeliderUsersDirectory()"><svg class="ico ico-sm"><use href="#icon-refresh"/></svg><span>Actualizar Lista</span></button>
             </div>
             <div id="activeCeliderUsersList"></div>
@@ -2062,66 +2158,6 @@
             </table>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 1: INICIO DE SESIÓN CON NOMBRE, CALIDAD, CORREO Y CONTRASEÑA -->
-  <div class="modal-box" id="loginModal">
-    <div class="modal-content">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.3rem;">
-        <h3 style="color:var(--prussian);">Registro y Cuenta de Integrante de Mesa</h3>
-        <button type="button" class="btn btn-frosted" onclick="closeModal('loginModal')">✕ Cerrar</button>
-      </div>
-      <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.85rem;">
-        Ingresa tu nombre, apellido, calidad de voluntario, correo y contraseña para vincular tu sesión y ver tus rúbricas subidas en el panel de cuenta.
-      </p>
-
-      <div class="form-grid-2">
-        <div class="field-group">
-          <label>Nombres *</label>
-          <input type="text" id="volNombres" class="field-input" placeholder="Ej. Mariana Isabel" />
-        </div>
-        <div class="field-group">
-          <label>Apellidos *</label>
-          <input type="text" id="volApellidos" class="field-input" placeholder="Ej. Valdez Peña" />
-        </div>
-      </div>
-
-      <div class="form-grid-2">
-        <div class="field-group">
-          <label>Calidad de Voluntario *</label>
-          <select id="volCalidad" class="field-input">
-            <option value="Voluntario Distrital">Voluntario Distrital</option>
-            <option value="Voluntario Regional">Voluntario Regional</option>
-            <option value="Voluntario Nacional">Voluntario Nacional</option>
-            <option value="Aprendiz">Aprendiz</option>
-          </select>
-        </div>
-        <div class="field-group">
-          <label>Rol en esta Mesa *</label>
-          <select id="volRolMesa" class="field-input">
-            <option value="Presidencia">Presidencia</option>
-            <option value="Vicepresidencia">Vicepresidencia</option>
-            <option value="Secretaría / Relatoría">Secretaría / Relatoría</option>
-            <option value="Director/a de Evaluación">Director/a de Evaluación</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="form-grid-2">
-        <div class="field-group">
-          <label>Correo Electrónico *</label>
-          <input type="email" id="volCorreo" class="field-input" placeholder="ejemplo@correo.com" />
-        </div>
-        <div class="field-group">
-          <label>Contraseña de Cuenta *</label>
-          <input type="password" id="volClave" class="field-input" placeholder="Tu contraseña" />
-        </div>
-      </div>
-
-      <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.8rem;">
-        <button type="button" class="btn btn-azure" style="width:100%; padding:0.62rem;" onclick="saveVolunteerProfile()">Guardar Perfil de Mesa</button>
       </div>
     </div>
   </div>
@@ -2493,6 +2529,42 @@
       if (typeof d.participationNote !== 'string') d.participationNote = '';
     });
 
+    /* ========================================================================
+     * UTILIDADES DE USUARIO, AUTENTICACIÓN UNIFICADA Y PORTAL CELIDER
+     * ======================================================================== */
+    const LOCAL_ADMIN_CREDS_KEY = 'celider_local_admin_creds_v1';
+    const LOCAL_PENDING_KEY = 'celider_local_pending_v1';
+    const LOCAL_APPROVED_KEY = 'celider_local_approved_v1';
+    const LOCAL_TEAM_CHAT_KEY = 'celider_local_team_chat_v1';
+    const DISTRICT_REPORT_URL_KEY = 'celider_district_report_sheet_url';
+    const USER_SUBMISSIONS_KEY = 'celider_user_submissions_v1';
+    const VISTO_BUENO_MAP_KEY = 'celider_visto_bueno_map_v1';
+
+    let celiderAccount = JSON.parse(localStorage.getItem('celider_district_account')) || null;
+    let currentMember = JSON.parse(localStorage.getItem('monupe_volunteer_profile')) || null;
+    let masterArchiveCache = [];
+    let pendingUsersCache = [];
+    let activeUsersCache = [];
+    let celiderTeamChatCache = [];
+    let selectedArchiveModel = null;
+    let pendingUnlockAfterLogin = false;
+    let pendingOpenPortalAfterLogin = false;
+    let accountPanelFilter = 'mine'; // 'mine' | 'approved' | 'pending' | 'all'
+
+    let recoveryEmailCode = '';
+    let recoveryTargetRecord = null;
+
+    function getLocalAdminCreds() {
+      return JSON.parse(localStorage.getItem(LOCAL_ADMIN_CREDS_KEY)) || {
+        username: 'AlejandroSipiran',
+        pass: 'CELIDER0103',
+        fullName: 'Presidencia Distrital CELIDER 01-03',
+        email: 'celiderdistrital0103@gmail.com',
+        cargo: 'Presidencia Distrital CELIDER 01-03',
+        isAdmin: true
+      };
+    }
+
     function cleanPartAlpha(str) {
       return (str || '')
         .normalize('NFD')
@@ -2509,10 +2581,10 @@
       return threeLetters ? `${threeLetters}-${surnamePart}` : surnamePart;
     }
 
-    function autoGenerateThreeLetterUsername() {
-      const fn = document.getElementById('celRegFirstName').value.trim();
-      const ln = document.getElementById('celRegLastName').value.trim();
-      const userInput = document.getElementById('celRegUser');
+    function autoGenerateUnifiedUsername() {
+      const fn = document.getElementById('authRegFirstName').value.trim();
+      const ln = document.getElementById('authRegLastName').value.trim();
+      const userInput = document.getElementById('authRegUser');
       if (!fn && !ln) return;
       userInput.value = buildThreeLetterHyphenUser(fn, ln);
     }
@@ -2529,36 +2601,277 @@
       }
     }
 
-    let pendingEmailVerified = false;
-    let generatedEmailCode = '';
-    let recoveryEmailCode = '';
-    let recoveryTargetRecord = null;
+    function syncAccountToMesaMember(accountObj, selectedRolMesa) {
+      if (!accountObj) return;
+      const parts = (accountObj.fullName || accountObj.username || 'Usuario').trim().split(/\s+/);
+      const nombres = parts[0] || 'Usuario';
+      const apellidos = parts.slice(1).join(' ') || '';
+      const existingId = (currentMember && currentMember.id) || ('dir_' + (accountObj.username || Math.random().toString(36).slice(2, 8)));
+      const colorIdx = Math.abs(existingId.split('').reduce((a, c) => a + c.charCodeAt(0), 0)) % DIRECTOR_COLORS.length;
 
-    function sendEmailVerificationCode() {
-      const email = document.getElementById('celRegEmail').value.trim();
-      if (!email || !email.includes('@')) {
-        return alert('Ingresa un correo electrónico válido para confirmar tu cuenta.');
-      }
-      generatedEmailCode = String(Math.floor(100000 + Math.random() * 900000));
-      localStorage.setItem(`celider_verify_${email.toLowerCase()}`, generatedEmailCode);
-      document.getElementById('emailVerifyBox').style.display = 'block';
-      document.getElementById('celEmailVerifyStatus').textContent = `Código generado para ${email}: ${generatedEmailCode} (cópialo o ingrésalo y pulsa Confirmar Correo).`;
-      fetch(`${CLOUD_RELAY}?action=celider_auth&mode=send_verification&email=${encodeURIComponent(email)}&code=${encodeURIComponent(generatedEmailCode)}&t=${Date.now()}`).catch(() => {});
+      currentMember = {
+        id: existingId,
+        username: accountObj.username || '',
+        nombres,
+        apellidos,
+        fullName: accountObj.fullName || accountObj.username,
+        calidad: accountObj.cargo || accountObj.calidad || 'Voluntario Distrital',
+        rolMesa: selectedRolMesa || (currentMember && currentMember.rolMesa) || (accountObj.isAdmin ? 'Presidencia' : 'Director/a de Evaluación'),
+        email: accountObj.email || '',
+        color: (currentMember && currentMember.color) || DIRECTOR_COLORS[colorIdx]
+      };
+      localStorage.setItem('monupe_volunteer_profile', JSON.stringify(currentMember));
+      assignMemberToMesaMeta(currentMember);
     }
 
-    function confirmEmailVerificationCode() {
-      const email = document.getElementById('celRegEmail').value.trim().toLowerCase();
-      const typed = document.getElementById('celRegVerifyCode').value.trim();
-      const savedCode = generatedEmailCode || localStorage.getItem(`celider_verify_${email}`) || '';
-      if (!typed || typed !== savedCode) {
-        return alert('El código de confirmación no coincide.');
+    function openLoginModal() { openAuthModal('login'); }
+
+    function openAuthModal(defaultTab = 'login') {
+      const isLogged = Boolean(celiderAccount);
+      document.getElementById('authGuestView').style.display = isLogged ? 'none' : 'block';
+      document.getElementById('authLoggedView').style.display = isLogged ? 'block' : 'none';
+
+      if (isLogged) {
+        document.getElementById('authModalTitle').textContent = 'Mi Cuenta — PRE-MONUPE';
+        document.getElementById('authModalSubtitle').textContent = 'Gestiona tu rol en esta sala, tu contraseña o cierra sesión';
+        const displayName = celiderAccount.fullName || celiderAccount.username;
+        document.getElementById('accProfileAvatar').textContent = displayName.trim().charAt(0).toUpperCase() || 'U';
+        document.getElementById('accProfileName').textContent = displayName;
+        document.getElementById('accProfileMeta').textContent = `@${celiderAccount.username}${celiderAccount.email ? ' • ' + celiderAccount.email : ''}`;
+        const statusLabel = celiderAccount.isAdmin
+          ? `<span class="district-tag">Presidencia / Administrador</span>`
+          : (celiderAccount.pendingApproval
+              ? `<span class="part-badge" style="background:#fffbeb; color:#92400e; border:1px solid #fcd34d;">Cuenta de Evaluador (Pendiente de Aprobación Distrital)</span>`
+              : `<span class="district-tag">Cuenta de Evaluador Aprobada</span>`);
+        document.getElementById('accProfileBadge').innerHTML = statusLabel;
+        document.getElementById('accEditRolMesa').value = (currentMember && currentMember.rolMesa) || 'Presidencia';
+        document.getElementById('accEditCalidad').value = (currentMember && currentMember.calidad) || celiderAccount.cargo || 'Voluntario Distrital';
+      } else {
+        document.getElementById('authModalTitle').textContent = 'Acceso de Cuenta — PRE-MONUPE';
+        document.getElementById('authModalSubtitle').textContent = 'Inicia sesión o crea tu cuenta para participar en Mesa Directiva y Archivo Distrital';
+        switchAuthTab(defaultTab);
       }
-      pendingEmailVerified = true;
-      document.getElementById('celEmailVerifyStatus').innerHTML = `<strong style="color:var(--status-green);">Correo confirmado (${email}). Ya puedes enviar tu solicitud.</strong>`;
+      openModal('authModal');
+    }
+
+    function switchAuthTab(tab) {
+      document.getElementById('tabBtnAuthLogin').classList.toggle('active', tab === 'login');
+      document.getElementById('tabBtnAuthRegister').classList.toggle('active', tab === 'register');
+      document.getElementById('tabBtnAuthRecover').classList.toggle('active', tab === 'recover');
+      document.getElementById('formAuthLogin').style.display = tab === 'login' ? 'block' : 'none';
+      document.getElementById('formAuthRegister').style.display = tab === 'register' ? 'block' : 'none';
+      document.getElementById('formAuthRecover').style.display = tab === 'recover' ? 'block' : 'none';
+    }
+
+    function finishUnifiedLogin(userObj, rolMesa) {
+      celiderAccount = userObj;
+      localStorage.setItem('celider_district_account', JSON.stringify(celiderAccount));
+      syncAccountToMesaMember(celiderAccount, rolMesa);
+      document.getElementById('authLoginPass').value = '';
+      refreshHeaderUserAndNotifs();
+      renderConnectedDirectors();
+      appendSessionLog(`${currentMember.fullName} (${currentMember.calidad} • ${currentMember.rolMesa}) inició sesión`);
+      saveState(true);
+      syncWithCloud({ includeData: true, includeMember: true });
+      loadMasterArchive(true);
+      loadCeliderUsersDirectory();
+      closeModal('authModal');
+      playTripleBeep();
+      showLiveToast(`Bienvenido/a, ${celiderAccount.fullName}`);
+
+      if (pendingUnlockAfterLogin) {
+        pendingUnlockAfterLogin = false;
+        requestUnlockActa();
+      } else if (pendingOpenPortalAfterLogin) {
+        pendingOpenPortalAfterLogin = false;
+        openCeliderPortal();
+      }
+    }
+
+    async function submitUnifiedLogin() {
+      const user = document.getElementById('authLoginUser').value.trim();
+      const pass = document.getElementById('authLoginPass').value.trim();
+      const rolMesa = document.getElementById('authLoginRolMesa').value;
+      if (!user || !pass) return alert('Ingresa tu correo o usuario y tu contraseña.');
+
+      const btn = document.getElementById('btnSubmitAuthLogin');
+      btn.disabled = true;
+      btn.textContent = 'Verificando...';
+
+      const adminCreds = getLocalAdminCreds();
+      const isAdminMatch =
+        (user.toLowerCase() === adminCreds.username.toLowerCase() || (adminCreds.email && user.toLowerCase() === adminCreds.email.toLowerCase())) &&
+        pass === adminCreds.pass;
+
+      const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
+      const localApprovedUser = Object.values(approvedLocal).find(
+        u => (u.username.toLowerCase() === user.toLowerCase() || (u.email && u.email.toLowerCase() === user.toLowerCase()))
+      );
+
+      try {
+        const res = await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=login&user=${encodeURIComponent(user)}&pass=${encodeURIComponent(pass)}&t=${Date.now()}`);
+        const data = await res.json();
+        if (data && data.ok && data.user) {
+          if (data.user.suspended) {
+            alert('Tu cuenta de evaluador se encuentra suspendida temporalmente. Comunícate con la Presidencia Distrital.');
+          } else {
+            finishUnifiedLogin(data.user, rolMesa);
+          }
+          btn.disabled = false;
+          btn.textContent = 'Iniciar Sesión';
+          return;
+        } else if (data && data.pending) {
+          alert('Tu cuenta aún está pendiente de aprobación por la Presidencia Distrital CELIDER 01-03.');
+          btn.disabled = false;
+          btn.textContent = 'Iniciar Sesión';
+          return;
+        }
+      } catch (e) {}
+
+      if (isAdminMatch) {
+        finishUnifiedLogin({
+          username: adminCreds.username,
+          fullName: adminCreds.fullName,
+          email: adminCreds.email || 'celiderdistrital0103@gmail.com',
+          cargo: adminCreds.cargo,
+          isAdmin: true
+        }, rolMesa);
+      } else if (localApprovedUser && localApprovedUser.pass === pass) {
+        if (localApprovedUser.suspended) {
+          alert('Esta cuenta está suspendida por la administración.');
+        } else {
+          finishUnifiedLogin({
+            username: localApprovedUser.username,
+            fullName: localApprovedUser.fullName,
+            email: localApprovedUser.email || '',
+            cargo: localApprovedUser.cargo,
+            isAdmin: false
+          }, rolMesa);
+        }
+      } else {
+        alert('Credenciales incorrectas o cuenta aún pendiente de aprobación.');
+      }
+
+      btn.disabled = false;
+      btn.textContent = 'Iniciar Sesión';
+    }
+
+    async function submitUnifiedRegister() {
+      const fn = document.getElementById('authRegFirstName').value.trim();
+      const ln = document.getElementById('authRegLastName').value.trim();
+      const fullName = `${fn} ${ln}`.trim();
+      const email = document.getElementById('authRegEmail').value.trim();
+      let username = document.getElementById('authRegUser').value.trim().replace(/\s+/g, '');
+      if (!username && (fn || ln)) username = buildThreeLetterHyphenUser(fn, ln);
+      const cargo = document.getElementById('authRegCargo').value.trim() || 'Voluntario Distrital';
+      const rolMesa = document.getElementById('authRegRolMesa').value;
+      const pass = document.getElementById('authRegPass').value.trim();
+
+      if (!fn || !ln || !email || !email.includes('@') || !username || !pass) {
+        return alert('Completa nombre, apellido, correo válido, usuario y contraseña.');
+      }
+      if (!username.includes('-')) {
+        return alert('El usuario debe llevar guion separando las 3 primeras letras y el apellido (ej. mar-valdez).');
+      }
+      if (pass.length < 4) {
+        return alert('La contraseña debe tener al menos 4 caracteres.');
+      }
+
+      const btn = document.getElementById('btnSubmitAuthReg');
+      btn.disabled = true;
+      btn.textContent = 'Creando cuenta y enviando correo...';
+
+      const pendingObj = { username, fullName, email, cargo, pass, isAdmin: false, createdAt: Date.now() };
+      const pendingList = JSON.parse(localStorage.getItem(LOCAL_PENDING_KEY) || '[]');
+      if (!pendingList.some(p => p.username.toLowerCase() === username.toLowerCase())) {
+        pendingList.push(pendingObj);
+        localStorage.setItem(LOCAL_PENDING_KEY, JSON.stringify(pendingList));
+      }
+
+      let emailSentMsg = '';
+      try {
+        const res = await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=register&user=${encodeURIComponent(username)}&pass=${encodeURIComponent(pass)}&name=${encodeURIComponent(fullName)}&email=${encodeURIComponent(email)}&cargo=${encodeURIComponent(cargo)}&t=${Date.now()}`);
+        const data = await res.json();
+        if (data && data.emailSent) {
+          emailSentMsg = `\n\nTe enviamos un correo de confirmación a ${email} con tu usuario y contraseña.`;
+        }
+      } catch (e) {}
+
+      const sessionObj = {
+        username,
+        fullName,
+        email,
+        cargo,
+        isAdmin: false,
+        pendingApproval: true
+      };
+
+      document.getElementById('authRegFirstName').value = '';
+      document.getElementById('authRegLastName').value = '';
+      document.getElementById('authRegEmail').value = '';
+      document.getElementById('authRegUser').value = '';
+      document.getElementById('authRegPass').value = '';
+
+      finishUnifiedLogin(sessionObj, rolMesa);
+      alert(`Cuenta creada correctamente.\n\nUsuario: ${username}\nContraseña: ${pass}\nCorreo: ${email}${emailSentMsg}\n\nYa estás conectado/a en la Mesa Directiva. Tu solicitud también quedó registrada en "Cuentas de Evaluadores" para aprobación de Presidencia Distrital.`);
+
+      btn.disabled = false;
+      btn.textContent = 'Crear Cuenta y Enviar Correo';
+    }
+
+    function updateActiveMesaRole() {
+      if (!celiderAccount) return;
+      const newRol = document.getElementById('accEditRolMesa').value;
+      const newCalidad = document.getElementById('accEditCalidad').value;
+      celiderAccount.cargo = newCalidad;
+      localStorage.setItem('celider_district_account', JSON.stringify(celiderAccount));
+      syncAccountToMesaMember(celiderAccount, newRol);
+      refreshHeaderUserAndNotifs();
+      renderConnectedDirectors();
+      saveState(true);
+      syncWithCloud({ includeData: true, includeMember: true });
+      closeModal('authModal');
+      showLiveToast(`Perfil actualizado: ${currentMember.fullName} (${newRol})`);
+    }
+
+    async function submitUnifiedChangePassword() {
+      if (!celiderAccount) return;
+      const oldPass = document.getElementById('accOldPass').value.trim();
+      const newPass = document.getElementById('accNewPass').value.trim();
+      if (!oldPass || newPass.length < 4) {
+        return alert('Ingresa tu contraseña actual y una nueva contraseña de al menos 4 caracteres.');
+      }
+
+      let updatedRemote = false;
+      try {
+        const res = await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=change_credentials&user=${encodeURIComponent(celiderAccount.username)}&pass=${encodeURIComponent(oldPass)}&newPass=${encodeURIComponent(newPass)}&t=${Date.now()}`);
+        const data = await res.json();
+        if (data && data.ok) updatedRemote = true;
+      } catch (e) {}
+
+      if (!updatedRemote) {
+        const adminCreds = getLocalAdminCreds();
+        if (celiderAccount.isAdmin) {
+          if (oldPass !== adminCreds.pass) return alert('La contraseña actual no es correcta.');
+          localStorage.setItem(LOCAL_ADMIN_CREDS_KEY, JSON.stringify({ ...adminCreds, pass: newPass }));
+        } else {
+          const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
+          const key = celiderAccount.username.toLowerCase();
+          if (approvedLocal[key]) {
+            if (approvedLocal[key].pass !== oldPass) return alert('La contraseña actual no es correcta.');
+            approvedLocal[key].pass = newPass;
+            localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
+          }
+        }
+      }
+
+      document.getElementById('accOldPass').value = '';
+      document.getElementById('accNewPass').value = '';
+      alert('Contraseña actualizada correctamente.');
     }
 
     function requestAccountRecoveryByEmail() {
-      const email = document.getElementById('celRecEmail').value.trim().toLowerCase();
+      const email = document.getElementById('authRecEmail').value.trim().toLowerCase();
       if (!email || !email.includes('@')) {
         return alert('Escribe el correo electrónico con el que registraste tu cuenta.');
       }
@@ -2573,20 +2886,16 @@
         found = { username: adminCreds.username, fullName: adminCreds.fullName, email: adminCreds.email, isAdmin: true };
       }
 
-      if (!found) {
-        return alert('No encontramos ninguna cuenta asociada a ese correo en este dispositivo.');
-      }
-
-      recoveryTargetRecord = found;
+      recoveryTargetRecord = found || { username: '(revisa tu correo)', fullName: email, email };
       recoveryEmailCode = String(Math.floor(100000 + Math.random() * 900000));
-      document.getElementById('celRecoverResetBox').style.display = 'block';
-      document.getElementById('celRecoveredUserNotice').innerHTML = `Cuenta encontrada: <strong>${found.fullName}</strong> • Usuario con guion: <strong>${found.username}</strong> • Código: <strong>${recoveryEmailCode}</strong>`;
+      document.getElementById('authRecoverResetBox').style.display = 'block';
+      document.getElementById('authRecoveredUserNotice').innerHTML = `Solicitud generada para <strong>${email}</strong>${found ? ` • Usuario: <strong>${found.username}</strong>` : ''} • Código: <strong>${recoveryEmailCode}</strong>`;
       fetch(`${CLOUD_RELAY}?action=celider_auth&mode=recover_account&email=${encodeURIComponent(email)}&code=${encodeURIComponent(recoveryEmailCode)}&t=${Date.now()}`).catch(() => {});
     }
 
-    function completeAccountRecoveryReset() {
-      const codeTyped = document.getElementById('celRecCode').value.trim();
-      const newPass = document.getElementById('celRecNewPass').value.trim();
+    async function completeAccountRecoveryReset() {
+      const codeTyped = document.getElementById('authRecCode').value.trim();
+      const newPass = document.getElementById('authRecNewPass').value.trim();
       if (!recoveryTargetRecord) return alert('Primero solicita el código con tu correo.');
       if (!codeTyped || codeTyped !== recoveryEmailCode) return alert('El código de recuperación no es válido.');
       if (newPass.length < 4) return alert('La nueva contraseña debe tener al menos 4 caracteres.');
@@ -2599,95 +2908,222 @@
         localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
       }
 
-      alert(`Contraseña actualizada.\nTu usuario es: ${recoveryTargetRecord.username}\nYa puedes iniciar sesión.`);
-      document.getElementById('celLoginUser').value = recoveryTargetRecord.username;
-      document.getElementById('celRecCode').value = '';
-      document.getElementById('celRecNewPass').value = '';
-      switchCeliderAuthTab('login');
+      try {
+        await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=reset_by_email&email=${encodeURIComponent(email)}&newPass=${encodeURIComponent(newPass)}&t=${Date.now()}`);
+      } catch (e) {}
+
+      alert(`Contraseña restablecida correctamente.\nYa puedes iniciar sesión con ${email}.`);
+      document.getElementById('authLoginUser').value = recoveryTargetRecord.username !== '(revisa tu correo)' ? recoveryTargetRecord.username : email;
+      document.getElementById('authRecCode').value = '';
+      document.getElementById('authRecNewPass').value = '';
+      switchAuthTab('login');
     }
 
-    const DISTRICT_QUALIFIED_KEY = 'celider_district_qualified_v1';
-    const DISTRICT_REPORT_URL_KEY = 'celider_district_report_sheet_url';
-    const USER_SUBMISSIONS_KEY = 'celider_user_submissions_v1';
-    const VISTO_BUENO_MAP_KEY = 'celider_visto_bueno_map_v1';
+    function logoutUnifiedAccount() {
+      celiderAccount = null;
+      currentMember = null;
+      localStorage.removeItem('celider_district_account');
+      localStorage.removeItem('monupe_volunteer_profile');
+      closeModal('authModal');
+      closeModal('celiderPortalModal');
+      refreshHeaderUserAndNotifs();
+      renderConnectedDirectors();
+      showLiveToast('Sesión cerrada correctamente');
+    }
 
-    function getVistoBuenoMap() { return JSON.parse(localStorage.getItem(VISTO_BUENO_MAP_KEY) || '{}'); }
-    function setVistoBuenoForRoom(targetRoomId, approvedBool) {
+    /* ========================================================================
+     * VISTO BUENO, EVALUACIONES REALIZADAS Y CLASIFICADOS MONUPE II
+     * ======================================================================== */
+    function getVistoBuenoMap() {
+      return JSON.parse(localStorage.getItem(VISTO_BUENO_MAP_KEY) || '{}');
+    }
+
+    function setLocalVistoBueno(targetRoomId, approvedBool) {
       const map = getVistoBuenoMap();
       map[targetRoomId] = Boolean(approvedBool);
       localStorage.setItem(VISTO_BUENO_MAP_KEY, JSON.stringify(map));
     }
+
+    function isModelApprovedVistoBueno(modelItem) {
+      if (!modelItem) return false;
+      const vbMap = getVistoBuenoMap();
+      if (typeof modelItem.vistoBueno === 'boolean') return modelItem.vistoBueno;
+      if (typeof vbMap[modelItem.roomId] === 'boolean') return vbMap[modelItem.roomId];
+      return false;
+    }
+
     function isRoomBlockedByVistoBueno() {
       if (!appData.submittedBy) return false;
       const vbMap = getVistoBuenoMap();
-      const hasVb = Boolean(appData.vistoBuenoGiven || vbMap[roomId]);
+      const cloudMatch = (masterArchiveCache || []).find(a => a.roomId === roomId);
+      const hasVb = Boolean(appData.vistoBuenoGiven || (cloudMatch && cloudMatch.vistoBueno) || vbMap[roomId]);
       if (hasVb) return false;
       if (celiderAccount && celiderAccount.isAdmin) return false;
       return true;
     }
-    function isEditingLockedNow() { return Boolean(appData.isLocked || isRoomBlockedByVistoBueno()); }
+
+    function isEditingLockedNow() {
+      return Boolean(appData.isLocked || isRoomBlockedByVistoBueno());
+    }
 
     function registerUserSubmissionRecord(modelPayload) {
-      const actor = currentMember || celiderAccount;
-      if (!actor) return;
-      const ownerKey = (actor.email || actor.username || actor.fullName || 'usuario').toLowerCase();
+      const actor = celiderAccount || currentMember;
+      const ownerUsername = (actor && actor.username) || '';
+      const ownerEmail = (actor && actor.email) || '';
+      const ownerName = (actor && actor.fullName) || (appData.meta.presidente || 'Mesa Directiva');
+      const ownerKey = (ownerUsername || ownerEmail || ownerName).toLowerCase();
+
       let allSubs = JSON.parse(localStorage.getItem(USER_SUBMISSIONS_KEY) || '[]');
       const rec = {
         submissionId: `${modelPayload.roomId}__${ownerKey}`,
         ownerKey,
-        ownerName: actor.fullName || actor.username,
-        ownerEmail: actor.email || '',
-        ownerCalidad: actor.calidad || actor.cargo || 'Voluntario',
+        ownerUsername,
+        ownerName,
+        ownerEmail,
+        ownerCalidad: (actor && (actor.cargo || actor.calidad)) || 'Voluntario',
         roomId: modelPayload.roomId,
         centro: (modelPayload.meta && modelPayload.meta.centro) || 'Centro Educativo Sin Especificar',
         comision: (modelPayload.meta && modelPayload.meta.comision) || defaultCommission,
         delegatesCount: (modelPayload.delegates || []).length,
+        passedCount: (modelPayload.delegates || []).filter(d => d.paseMonupe === 'SÍ - PASE A MONUPE II').length,
+        vistoBueno: Boolean(modelPayload.vistoBueno),
+        sheetUrl: modelPayload.sheetUrl || '',
         submittedAt: Date.now()
       };
-      const idx = allSubs.findIndex(s => s.submissionId === rec.submissionId);
+      const idx = allSubs.findIndex(s => s.roomId === rec.roomId);
       if (idx !== -1) allSubs[idx] = rec;
       else allSubs.unshift(rec);
       localStorage.setItem(USER_SUBMISSIONS_KEY, JSON.stringify(allSubs));
     }
 
+    function getMergedAccountModels() {
+      const map = new Map();
+      const vbMap = getVistoBuenoMap();
+
+      (masterArchiveCache || []).forEach(arch => {
+        const m = arch.meta || {};
+        const dels = arch.delegates || [];
+        const hasVb = typeof arch.vistoBueno === 'boolean' ? arch.vistoBueno : Boolean(vbMap[arch.roomId]);
+        map.set(arch.roomId, {
+          roomId: arch.roomId,
+          centro: m.centro || 'Centro Educativo Sin Especificar',
+          comision: m.comision || defaultCommission,
+          presidente: m.presidente || '',
+          delegatesCount: dels.length,
+          passedCount: dels.filter(d => d.paseMonupe === 'SÍ - PASE A MONUPE II').length,
+          ownerName: arch.finalizedBy || m.presidente || 'Mesa Directiva',
+          ownerUsername: arch.submittedByUser || '',
+          ownerEmail: arch.submittedByEmail || '',
+          vistoBueno: hasVb,
+          approvedBy: arch.approvedBy || '',
+          sheetUrl: arch.sheetUrl || '',
+          submittedAt: arch.archivedAt || Date.now(),
+          fromCloud: true
+        });
+      });
+
+      const localSubs = JSON.parse(localStorage.getItem(USER_SUBMISSIONS_KEY) || '[]');
+      localSubs.forEach(s => {
+        if (!map.has(s.roomId)) {
+          map.set(s.roomId, {
+            roomId: s.roomId,
+            centro: s.centro || 'Centro Educativo Sin Especificar',
+            comision: s.comision || defaultCommission,
+            presidente: s.ownerName || '',
+            delegatesCount: s.delegatesCount || 0,
+            passedCount: s.passedCount || 0,
+            ownerName: s.ownerName || 'Mesa Directiva',
+            ownerUsername: s.ownerUsername || '',
+            ownerEmail: s.ownerEmail || '',
+            vistoBueno: typeof vbMap[s.roomId] === 'boolean' ? vbMap[s.roomId] : Boolean(s.vistoBueno),
+            approvedBy: '',
+            sheetUrl: s.sheetUrl || '',
+            submittedAt: s.submittedAt || Date.now(),
+            fromCloud: false
+          });
+        }
+      });
+
+      return Array.from(map.values()).sort((a, b) => (b.submittedAt || 0) - (a.submittedAt || 0));
+    }
+
+    function modelBelongsToActor(item, actor) {
+      if (!actor) return false;
+      const u = (actor.username || '').toLowerCase();
+      const e = (actor.email || '').toLowerCase();
+      const n = (actor.fullName || '').toLowerCase();
+      return (u && (item.ownerUsername || '').toLowerCase() === u) ||
+        (e && (item.ownerEmail || '').toLowerCase() === e) ||
+        (n && (item.ownerName || '').toLowerCase() === n) ||
+        (n && (item.presidente || '').toLowerCase() === n);
+    }
+
+    function setAccountPanelFilter(filterKey) {
+      accountPanelFilter = filterKey;
+      renderMyAccountPanel();
+    }
+
     function renderMyAccountPanel() {
-      const actor = currentMember || celiderAccount;
+      const actor = celiderAccount || currentMember;
       const listBox = document.getElementById('myAccountModelsList');
       if (!listBox) return;
 
-      const allSubs = JSON.parse(localStorage.getItem(USER_SUBMISSIONS_KEY) || '[]');
-      const vbMap = getVistoBuenoMap();
+      const allModels = getMergedAccountModels();
+      const isAdmin = Boolean(celiderAccount && celiderAccount.isAdmin);
+      const myModels = actor ? allModels.filter(item => modelBelongsToActor(item, actor)) : [];
 
-      const mine = actor
-        ? allSubs.filter(s => {
-            const k = (actor.email || actor.username || actor.fullName || '').toLowerCase();
-            return s.ownerKey === k || s.ownerName === actor.fullName;
-          })
-        : allSubs;
-
-      const approvedCount = mine.filter(s => Boolean(vbMap[s.roomId])).length;
-      const pendingCount = mine.length - approvedCount;
+      const baseForStats = isAdmin ? allModels : myModels;
+      const approvedCount = baseForStats.filter(s => s.vistoBueno).length;
+      const pendingCount = baseForStats.length - approvedCount;
 
       const countBadge = document.getElementById('myUploadedRubricsCount');
-      if (countBadge) countBadge.textContent = mine.length;
-      document.getElementById('accStatUploaded').textContent = mine.length;
+      if (countBadge) countBadge.textContent = isAdmin ? allModels.length : myModels.length;
+      document.getElementById('accStatUploaded').textContent = baseForStats.length;
       document.getElementById('accStatApproved').textContent = approvedCount;
       document.getElementById('accStatPending').textContent = pendingCount;
 
-      if (mine.length === 0) {
-        listBox.innerHTML = `<div style="padding:1rem; text-align:center; color:var(--text-muted); font-size:0.8rem;">
-          Aún no tienes modelos o rúbricas enviadas desde esta cuenta. Cuando finalices y subas una evaluación, aparecerá aquí con su estado de visto bueno.
-        </div>`;
+      if (isAdmin && accountPanelFilter === 'mine' && myModels.length === 0 && allModels.length > 0) {
+        accountPanelFilter = 'all';
+      }
+
+      let visibleList = accountPanelFilter === 'mine' ? myModels : allModels;
+      if (accountPanelFilter === 'approved') visibleList = baseForStats.filter(s => s.vistoBueno);
+      if (accountPanelFilter === 'pending') visibleList = baseForStats.filter(s => !s.vistoBueno);
+
+      const filterBarHtml = `
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.8rem; align-items:center; justify-content:space-between;">
+          <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+            <button type="button" class="btn ${accountPanelFilter === 'mine' ? 'btn-azure' : 'btn-outline-light'}" style="padding:0.28rem 0.6rem; font-size:0.73rem;" onclick="setAccountPanelFilter('mine')">Rúbricas Subidas por Mí (${myModels.length})</button>
+            ${isAdmin ? `<button type="button" class="btn ${accountPanelFilter === 'all' ? 'btn-azure' : 'btn-outline-light'}" style="padding:0.28rem 0.6rem; font-size:0.73rem;" onclick="setAccountPanelFilter('all')">Todas las del Distrito (${allModels.length})</button>` : ''}
+            <button type="button" class="btn ${accountPanelFilter === 'approved' ? 'btn-green' : 'btn-outline-light'}" style="padding:0.28rem 0.6rem; font-size:0.73rem;" onclick="setAccountPanelFilter('approved')">Con Visto Bueno (${approvedCount})</button>
+            <button type="button" class="btn ${accountPanelFilter === 'pending' ? 'btn-frosted' : 'btn-outline-light'}" style="padding:0.28rem 0.6rem; font-size:0.73rem;" onclick="setAccountPanelFilter('pending')">Pendientes (${pendingCount})</button>
+          </div>
+          <button type="button" class="btn btn-outline-light" style="padding:0.26rem 0.55rem; font-size:0.72rem;" onclick="loadMasterArchive()">
+            <svg class="ico ico-sm"><use href="#icon-refresh"/></svg><span>Refrescar</span>
+          </button>
+        </div>
+      `;
+
+      if (visibleList.length === 0) {
+        listBox.innerHTML = filterBarHtml + `
+          <div style="padding:1.1rem; text-align:center; color:var(--text-muted); font-size:0.8rem; background:var(--white); border:1px solid var(--border-soft); border-radius:8px;">
+            No hay evaluaciones en esta vista todavía. Al pulsar <strong>Finalizar Evaluación y Subir</strong> en el Ranking, tus rúbricas aparecerán aquí.
+          </div>`;
         return;
       }
 
-      listBox.innerHTML = mine.map(s => {
-        const hasVb = Boolean(vbMap[s.roomId]);
-        const statusBadge = hasVb
-          ? `<span class="district-tag">Con Visto Bueno</span>`
-          : `<span class="part-badge warn-active" style="background:#fffbeb; color:#92400e; border:1px solid #fcd34d;">Pendiente de Visto Bueno</span>`;
-        const adminBtn = (celiderAccount && celiderAccount.isAdmin)
-          ? `<button type="button" class="btn ${hasVb ? 'btn-outline-light' : 'btn-green'}" style="padding:0.28rem 0.6rem; font-size:0.72rem;" onclick="toggleVistoBueno('${s.roomId}', ${!hasVb})">${hasVb ? 'Quitar Visto Bueno' : 'Dar Visto Bueno'}</button>`
+      listBox.innerHTML = filterBarHtml + visibleList.map(s => {
+        const statusBadge = s.vistoBueno
+          ? `<span class="district-tag">Con Visto Bueno (En MONUPE II)</span>`
+          : `<span class="part-badge" style="background:#fffbeb; color:#92400e; border:1px solid #fcd34d;">Pendiente de Visto Bueno</span>`;
+        const adminBtn = isAdmin
+          ? `<button type="button" class="btn ${s.vistoBueno ? 'btn-outline-light' : 'btn-green'}" style="padding:0.28rem 0.62rem; font-size:0.72rem;" onclick="toggleVistoBueno('${s.roomId}', ${!s.vistoBueno})">${s.vistoBueno ? 'Quitar Visto Bueno' : 'Dar Visto Bueno'}</button>`
+          : '';
+        const viewBtn = masterArchiveCache.some(a => a.roomId === s.roomId)
+          ? `<button type="button" class="btn btn-azure" style="padding:0.28rem 0.62rem; font-size:0.72rem;" onclick="switchPortalSubtab('models'); openArchiveDetail('${s.roomId}')">Ver Rúbrica</button>`
+          : '';
+        const sheetBtn = s.sheetUrl
+          ? `<a href="${s.sheetUrl}" target="_blank" class="btn btn-frosted" style="padding:0.28rem 0.62rem; font-size:0.72rem; text-decoration:none;">Sheet</a>`
           : '';
 
         return `
@@ -2695,84 +3131,86 @@
             <div>
               <div style="font-size:0.71rem; font-weight:700; color:var(--action-blue);">SALA ${s.roomId} • ${new Date(s.submittedAt).toLocaleString()}</div>
               <div style="font-size:0.92rem; font-weight:700; color:var(--prussian); margin:0.12rem 0;">${s.centro}</div>
-              <div style="font-size:0.78rem; color:var(--text-muted);">${s.comision} • ${s.delegatesCount} delegados • ${s.ownerCalidad}</div>
+              <div style="font-size:0.76rem; color:var(--text-muted);">${s.comision} • Subido por: <strong>${s.ownerName}</strong></div>
+              <div style="font-size:0.73rem; color:var(--prussian); margin-top:0.16rem;">
+                ${s.delegatesCount} delegados • <strong>${s.passedCount} propuestos para MONUPE II</strong>
+              </div>
             </div>
-            <div style="display:flex; gap:0.45rem; align-items:center; flex-wrap:wrap;">
+            <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
               ${statusBadge}
               ${adminBtn}
+              ${viewBtn}
+              ${sheetBtn}
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function toggleVistoBueno(targetRoomId, approve) {
-      setVistoBuenoForRoom(targetRoomId, approve);
+    async function toggleVistoBueno(targetRoomId, approve) {
+      if (!celiderAccount || !celiderAccount.isAdmin) {
+        return alert('Solo la Presidencia Distrital puede otorgar o retirar el visto bueno.');
+      }
+
+      setLocalVistoBueno(targetRoomId, approve);
+
+      const archIdx = masterArchiveCache.findIndex(a => a.roomId === targetRoomId);
+      if (archIdx !== -1) {
+        masterArchiveCache[archIdx].vistoBueno = Boolean(approve);
+        masterArchiveCache[archIdx].approvedBy = approve ? celiderAccount.fullName : '';
+      }
+
+      const subs = JSON.parse(localStorage.getItem(USER_SUBMISSIONS_KEY) || '[]');
+      const sIdx = subs.findIndex(s => s.roomId === targetRoomId);
+      if (sIdx !== -1) {
+        subs[sIdx].vistoBueno = Boolean(approve);
+        localStorage.setItem(USER_SUBMISSIONS_KEY, JSON.stringify(subs));
+      }
+
       if (targetRoomId === roomId) {
-        appData.vistoBuenoGiven = approve;
+        appData.vistoBuenoGiven = Boolean(approve);
         if (approve) appData.isLocked = false;
         saveState(true);
         updateLockUI();
         renderMatrixEval();
         renderRanking();
       }
+
+      renderArchiveCards();
       renderMyAccountPanel();
-      showLiveToast(approve ? `Visto bueno otorgado a sala ${targetRoomId}` : `Visto bueno retirado en sala ${targetRoomId}`);
-    }
-
-    function recordQualifiedDelegateToDistrict(d) {
-      const subs = getSubtotals(d);
-      const centro = (appData.meta.centro || 'Centro Educativo Sin Especificar').trim();
-      const comision = (appData.meta.comision || defaultCommission).trim();
-      const mentionLabel = getFinalMentionLabel(d);
-      const entryId = `${roomId}__${d.id || (d.name + '_' + d.country)}`;
-
-      let list = JSON.parse(localStorage.getItem(DISTRICT_QUALIFIED_KEY) || '[]');
-      const record = {
-        entryId, roomId, centro, comision,
-        name: d.name || 'Delegado/a',
-        country: d.country || 'Representación',
-        total: subs.total, mention: mentionLabel, updatedAt: Date.now()
-      };
-
-      const idx = list.findIndex(item => item.entryId === entryId);
-      if (idx !== -1) list[idx] = record;
-      else list.unshift(record);
-
-      localStorage.setItem(DISTRICT_QUALIFIED_KEY, JSON.stringify(list));
+      renderDistrictQualifiedList();
       updateQualifiedBadge();
-    }
+      showLiveToast(approve
+        ? `Visto bueno aprobado en ${targetRoomId} — Clasificados agregados a MONUPE II`
+        : `Visto bueno retirado en ${targetRoomId} — Removido de MONUPE II`
+      );
 
-    function removeQualifiedDelegateFromDistrict(d) {
-      const entryId = `${roomId}__${d.id || (d.name + '_' + d.country)}`;
-      let list = JSON.parse(localStorage.getItem(DISTRICT_QUALIFIED_KEY) || '[]');
-      list = list.filter(item => item.entryId !== entryId);
-      localStorage.setItem(DISTRICT_QUALIFIED_KEY, JSON.stringify(list));
-      updateQualifiedBadge();
+      try {
+        await fetch(`${CLOUD_RELAY}?action=set_visto_bueno&sala=${encodeURIComponent(targetRoomId)}&approved=${approve ? 'true' : 'false'}&actor=${encodeURIComponent(celiderAccount.fullName)}&user=${encodeURIComponent(celiderAccount.username)}&t=${Date.now()}`);
+      } catch (e) {}
     }
 
     function getAllDistrictQualifiedList() {
-      const fromStore = JSON.parse(localStorage.getItem(DISTRICT_QUALIFIED_KEY) || '[]');
       const map = new Map();
-      fromStore.forEach(item => map.set(item.entryId || `${item.roomId}_${item.name}_${item.country}`, item));
 
       (masterArchiveCache || []).forEach(arch => {
+        if (!isModelApprovedVistoBueno(arch)) return;
         const m = arch.meta || {};
         (arch.delegates || []).forEach(d => {
           if (d.paseMonupe === 'SÍ - PASE A MONUPE II') {
             const subs = getSubtotals(d);
             const id = `${arch.roomId}__${d.id || (d.name + '_' + d.country)}`;
-            if (!map.has(id)) {
-              map.set(id, {
-                entryId: id, roomId: arch.roomId,
-                centro: m.centro || 'Centro Educativo Sin Especificar',
-                comision: m.comision || '',
-                name: d.name || 'Delegado/a',
-                country: d.country || 'Representación',
-                total: subs.total, mention: getFinalMentionLabel(d),
-                updatedAt: arch.archivedAt || Date.now()
-              });
-            }
+            map.set(id, {
+              entryId: id,
+              roomId: arch.roomId,
+              centro: m.centro || 'Centro Educativo Sin Especificar',
+              comision: m.comision || '',
+              name: d.name || 'Delegado/a',
+              country: d.country || 'Representación',
+              total: subs.total,
+              mention: getFinalMentionLabel(d),
+              updatedAt: arch.archivedAt || Date.now()
+            });
           }
         });
       });
@@ -2789,13 +3227,20 @@
       updateQualifiedBadge();
       const tbody = document.getElementById('districtQualifiedTbody');
       if (!tbody) return;
+
+      const approvedModelsCount = (masterArchiveCache || []).filter(isModelApprovedVistoBueno).length;
+      const pendingModelsCount = (masterArchiveCache || []).length - approvedModelsCount;
+
       const q = (document.getElementById('qualifiedFilterInput')?.value || '').toLowerCase().trim();
       const items = getAllDistrictQualifiedList().filter(item =>
         `${item.centro} ${item.name} ${item.country} ${item.comision} ${item.roomId}`.toLowerCase().includes(q)
       );
 
       if (items.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:1rem; color:var(--text-muted);">Aún no hay delegados clasificados con pase a MONUPE II en la lista general.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:1.15rem; color:var(--text-muted);">
+          No hay clasificados oficiales en MONUPE II todavía.<br>
+          <small>Esta lista se genera automáticamente con los delegados marcados como <strong>SÍ - PASE A MONUPE II</strong> dentro de los modelos a los que ya les hayas dado <strong>Visto Bueno</strong> (${approvedModelsCount} modelos aprobados / ${pendingModelsCount} pendientes).</small>
+        </td></tr>`;
         return;
       }
 
@@ -2833,7 +3278,7 @@
     async function exportDistrictQualifiedSheet() {
       const qualifiedList = getAllDistrictQualifiedList();
       if (qualifiedList.length === 0) {
-        return alert('Aún no hay delegados clasificados a MONUPE II en la lista general.');
+        return alert('Aún no hay delegados clasificados con Visto Bueno aprobado en la lista oficial de MONUPE II.');
       }
       const btn = document.getElementById('btnExportDistrictReport');
       btn.disabled = true;
@@ -2859,61 +3304,37 @@
       }
     }
 
-    let celiderAccount = JSON.parse(localStorage.getItem('celider_district_account')) || null;
-    let masterArchiveCache = [];
-    let pendingUsersCache = [];
-    let activeUsersCache = [];
-    let celiderTeamChatCache = [];
-    let selectedArchiveModel = null;
-    let pendingUnlockAfterCeliderLogin = false;
-
-    const LOCAL_ADMIN_CREDS_KEY = 'celider_local_admin_creds_v1';
-    const LOCAL_PENDING_KEY = 'celider_local_pending_v1';
-    const LOCAL_APPROVED_KEY = 'celider_local_approved_v1';
-    const LOCAL_TEAM_CHAT_KEY = 'celider_local_team_chat_v1';
-
-    function getLocalAdminCreds() {
-      return JSON.parse(localStorage.getItem(LOCAL_ADMIN_CREDS_KEY)) || {
-        username: 'AlejandroSipiran',
-        pass: 'CELIDER0103',
-        fullName: 'Presidencia Distrital CELIDER 01-03',
-        cargo: 'Presidencia Distrital CELIDER 01-03',
-        isAdmin: true
-      };
-    }
-
+    /* ========================================================================
+     * PORTAL DISTRITAL CELIDER Y ADMINISTRACIÓN DE CUENTAS DE EVALUADORES
+     * ======================================================================== */
     function openCeliderPortal() {
-      pendingUnlockAfterCeliderLogin = false;
-      updateCeliderPortalView();
+      if (!celiderAccount) {
+        pendingOpenPortalAfterLogin = true;
+        openAuthModal('login');
+        return;
+      }
+      if (celiderAccount.pendingApproval && !celiderAccount.isAdmin) {
+        alert('Tu cuenta de evaluador está pendiente de aprobación por la Presidencia Distrital para entrar al Portal Distrital CELIDER.\n\nMientras tanto puedes seguir evaluando normalmente en tu sala de Mesa Directiva.');
+        return;
+      }
+      pendingUnlockAfterLogin = false;
+      document.getElementById('celiderLoggedHeader').textContent = `Sesión activa: ${celiderAccount.fullName} — ${celiderAccount.cargo} (@${celiderAccount.username})`;
+      closeArchiveDetail();
       openModal('celiderPortalModal');
+      switchPortalSubtab('models');
+      loadCeliderUsersDirectory();
     }
 
     function requestUnlockActa() {
       if (celiderAccount && celiderAccount.isAdmin) {
         appData.isLocked = false;
         appData.vistoBuenoGiven = true;
-        setVistoBuenoForRoom(roomId, true);
+        toggleVistoBueno(roomId, true);
         appendSessionLog(`Acta reabierta y con visto bueno por ${celiderAccount.fullName}`, false);
-        saveState(true);
-        updateLockUI();
-        renderMatrixEval();
-        renderRanking();
-        renderMyAccountPanel();
-        showLiveToast('Visto bueno otorgado y edición habilitada');
         return;
       }
-      pendingUnlockAfterCeliderLogin = true;
-      updateCeliderPortalView();
-      openModal('celiderPortalModal');
-    }
-
-    function switchCeliderAuthTab(tab) {
-      document.getElementById('tabBtnLoginCelider').classList.toggle('active', tab === 'login');
-      document.getElementById('tabBtnRegCelider').classList.toggle('active', tab === 'register');
-      document.getElementById('tabBtnRecCelider').classList.toggle('active', tab === 'recover');
-      document.getElementById('formCeliderLogin').style.display = tab === 'login' ? 'block' : 'none';
-      document.getElementById('formCeliderRegister').style.display = tab === 'register' ? 'block' : 'none';
-      document.getElementById('formCeliderRecover').style.display = tab === 'recover' ? 'block' : 'none';
+      pendingUnlockAfterLogin = true;
+      openAuthModal('login');
     }
 
     function switchPortalSubtab(sub) {
@@ -2930,205 +3351,16 @@
       document.getElementById('portalSubtabChat').style.display = sub === 'chat' ? 'block' : 'none';
 
       if (sub === 'models') loadMasterArchive();
-      if (sub === 'qualified') renderDistrictQualifiedList();
-      if (sub === 'account') renderMyAccountPanel();
+      if (sub === 'qualified') {
+        if (!masterArchiveCache.length) loadMasterArchive();
+        else renderDistrictQualifiedList();
+      }
+      if (sub === 'account') {
+        if (!masterArchiveCache.length) loadMasterArchive();
+        else renderMyAccountPanel();
+      }
       if (sub === 'team') loadCeliderUsersDirectory();
       if (sub === 'chat') loadCeliderTeamChat();
-    }
-
-    function updateCeliderPortalView() {
-      const isLogged = Boolean(celiderAccount);
-      document.getElementById('celiderAuthView').style.display = isLogged ? 'none' : 'block';
-      document.getElementById('celiderDashboardView').style.display = isLogged ? 'block' : 'none';
-      document.getElementById('btnCeliderChangePassToggle').style.display = isLogged ? 'inline-flex' : 'none';
-      document.getElementById('btnCeliderLogout').style.display = isLogged ? 'inline-flex' : 'none';
-      refreshHeaderUserAndNotifs();
-
-      if (isLogged) {
-        document.getElementById('celiderLoggedHeader').textContent = `Sesión activa: ${celiderAccount.fullName} — ${celiderAccount.cargo} (@${celiderAccount.username})`;
-        document.getElementById('cpUserLabel').textContent = celiderAccount.username;
-        closeArchiveDetail();
-        updateQualifiedBadge();
-        renderMyAccountPanel();
-        switchPortalSubtab('models');
-        loadCeliderUsersDirectory();
-      } else {
-        document.getElementById('celiderLoggedHeader').textContent = pendingUnlockAfterCeliderLogin
-          ? 'Inicia sesión con tu cuenta administradora CELIDER para dar el visto bueno o reabrir el acta'
-          : 'Inicia sesión, solicita tu cuenta o recupera acceso por correo';
-      }
-    }
-
-    function completeCeliderLoginSession(userObj) {
-      celiderAccount = userObj;
-      localStorage.setItem('celider_district_account', JSON.stringify(celiderAccount));
-      document.getElementById('celLoginPass').value = '';
-      refreshHeaderUserAndNotifs();
-      if (pendingUnlockAfterCeliderLogin) {
-        pendingUnlockAfterCeliderLogin = false;
-        closeModal('celiderPortalModal');
-        requestUnlockActa();
-      } else {
-        updateCeliderPortalView();
-      }
-    }
-
-    async function submitCeliderLogin() {
-      const user = document.getElementById('celLoginUser').value.trim();
-      const pass = document.getElementById('celLoginPass').value.trim();
-      if (!user || !pass) return alert('Ingresa tu usuario o correo y contraseña.');
-
-      const btn = document.getElementById('btnSubmitCelLogin');
-      btn.disabled = true;
-      btn.textContent = 'Verificando...';
-
-      const adminCreds = getLocalAdminCreds();
-      const isAdminMatch =
-        user.toLowerCase() === adminCreds.username.toLowerCase() &&
-        pass === adminCreds.pass;
-
-      const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
-      const localApprovedUser = Object.values(approvedLocal).find(
-        u => u.username.toLowerCase() === user.toLowerCase() || (u.email && u.email.toLowerCase() === user.toLowerCase())
-      );
-
-      try {
-        const res = await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=login&user=${encodeURIComponent(user)}&pass=${encodeURIComponent(pass)}&t=${Date.now()}`);
-        const data = await res.json();
-        if (data && data.ok && data.user) {
-          completeCeliderLoginSession(data.user);
-          btn.disabled = false;
-          btn.textContent = 'Entrar al Archivo Distrital';
-          return;
-        }
-      } catch (e) {}
-
-      if (isAdminMatch) {
-        completeCeliderLoginSession({
-          username: adminCreds.username,
-          fullName: adminCreds.fullName,
-          cargo: adminCreds.cargo,
-          isAdmin: true
-        });
-      } else if (localApprovedUser && localApprovedUser.pass === pass) {
-        completeCeliderLoginSession({
-          username: localApprovedUser.username,
-          fullName: localApprovedUser.fullName,
-          email: localApprovedUser.email || '',
-          cargo: localApprovedUser.cargo,
-          isAdmin: false
-        });
-      } else {
-        alert('Credenciales incorrectas.');
-      }
-
-      btn.disabled = false;
-      btn.textContent = 'Entrar al Archivo Distrital';
-    }
-
-    async function submitCeliderRegister() {
-      const fn = document.getElementById('celRegFirstName').value.trim();
-      const ln = document.getElementById('celRegLastName').value.trim();
-      const name = `${fn} ${ln}`.trim();
-      const email = document.getElementById('celRegEmail').value.trim();
-      const cargo = document.getElementById('celRegCargo').value.trim() || 'Voluntario Distrital';
-      let user = document.getElementById('celRegUser').value.trim().replace(/\s+/g, '');
-      if (!user && (fn || ln)) user = buildThreeLetterHyphenUser(fn, ln);
-      const pass = document.getElementById('celRegPass').value.trim();
-
-      if (!fn || !ln || !email || !user || !pass) return alert('Completa nombre, apellido, correo, usuario y contraseña.');
-      if (!user.includes('-')) return alert('El usuario debe llevar guion separando las 3 primeras letras y el apellido.');
-      if (pass.length < 4) return alert('La contraseña debe tener al menos 4 caracteres.');
-
-      const btn = document.getElementById('btnSubmitCelReg');
-      btn.disabled = true;
-      btn.textContent = 'Enviando solicitud...';
-
-      const pendingObj = { username: user, fullName: name, email, cargo, pass, emailVerified: pendingEmailVerified };
-      const pendingList = JSON.parse(localStorage.getItem(LOCAL_PENDING_KEY) || '[]');
-      if (!pendingList.some(p => p.username.toLowerCase() === user.toLowerCase())) {
-        pendingList.push(pendingObj);
-        localStorage.setItem(LOCAL_PENDING_KEY, JSON.stringify(pendingList));
-      }
-
-      try {
-        const res = await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=register&user=${encodeURIComponent(user)}&pass=${encodeURIComponent(pass)}&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&cargo=${encodeURIComponent(cargo)}&t=${Date.now()}`);
-        await res.json();
-      } catch (e) {}
-
-      alert(`Solicitud enviada.\nUsuario con guion: ${user}\nCorreo vinculado: ${email}\nQuedará activa en cuanto la Presidencia Distrital la apruebe.`);
-      document.getElementById('celRegFirstName').value = '';
-      document.getElementById('celRegLastName').value = '';
-      document.getElementById('celRegEmail').value = '';
-      document.getElementById('celRegUser').value = '';
-      document.getElementById('celRegPass').value = '';
-      document.getElementById('celRegVerifyCode').value = '';
-      document.getElementById('emailVerifyBox').style.display = 'none';
-      pendingEmailVerified = false;
-      refreshHeaderUserAndNotifs();
-      switchCeliderAuthTab('login');
-      btn.disabled = false;
-      btn.innerHTML = `<svg class="ico ico-sm"><use href="#icon-check"/></svg><span>Confirmar y Enviar Solicitud</span>`;
-    }
-
-    function toggleChangePassBox() {
-      const box = document.getElementById('celiderChangePassBox');
-      box.style.display = box.style.display === 'none' ? 'block' : 'none';
-    }
-
-    async function submitCeliderChangeCredentials() {
-      if (!celiderAccount) return;
-      const oldPass = document.getElementById('cpOldPass').value.trim();
-      const newUser = document.getElementById('cpNewUser').value.trim().replace(/\s+/g, '');
-      const newPass = document.getElementById('cpNewPass').value.trim();
-      if (!oldPass || !newPass) return alert('Escribe tu contraseña actual y la nueva contraseña.');
-
-      let updatedRemote = false;
-      try {
-        const res = await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=change_credentials&user=${encodeURIComponent(celiderAccount.username)}&pass=${encodeURIComponent(oldPass)}&newUser=${encodeURIComponent(newUser)}&newPass=${encodeURIComponent(newPass)}&t=${Date.now()}`);
-        const data = await res.json();
-        if (data && data.ok && data.user) {
-          updatedRemote = true;
-          celiderAccount = data.user;
-        }
-      } catch (e) {}
-
-      if (!updatedRemote) {
-        const adminCreds = getLocalAdminCreds();
-        if (celiderAccount.isAdmin) {
-          if (oldPass !== adminCreds.pass) return alert('La contraseña actual no es correcta.');
-          const nextUser = newUser || adminCreds.username;
-          const nextAdmin = { ...adminCreds, username: nextUser, pass: newPass };
-          localStorage.setItem(LOCAL_ADMIN_CREDS_KEY, JSON.stringify(nextAdmin));
-          celiderAccount = { ...celiderAccount, username: nextUser };
-        } else {
-          const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
-          const key = celiderAccount.username.toLowerCase();
-          if (!approvedLocal[key] || approvedLocal[key].pass !== oldPass) {
-            return alert('La contraseña actual no es correcta.');
-          }
-          const nextUser = newUser || approvedLocal[key].username;
-          const prevData = approvedLocal[key];
-          delete approvedLocal[key];
-          approvedLocal[nextUser.toLowerCase()] = {
-            ...prevData,
-            username: nextUser,
-            fullName: celiderAccount.fullName,
-            cargo: celiderAccount.cargo,
-            pass: newPass
-          };
-          localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
-          celiderAccount = { ...celiderAccount, username: nextUser };
-        }
-      }
-
-      localStorage.setItem('celider_district_account', JSON.stringify(celiderAccount));
-      alert(`Credenciales guardadas correctamente.\nNuevo usuario: ${celiderAccount.username}`);
-      document.getElementById('cpOldPass').value = '';
-      document.getElementById('cpNewUser').value = '';
-      document.getElementById('cpNewPass').value = '';
-      document.getElementById('celiderChangePassBox').style.display = 'none';
-      updateCeliderPortalView();
     }
 
     async function loadCeliderUsersDirectory() {
@@ -3137,7 +3369,7 @@
       const approvedLocalObj = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
       const adminCreds = getLocalAdminCreds();
       let mergedActive = [
-        { username: adminCreds.username, fullName: adminCreds.fullName, cargo: adminCreds.cargo, isAdmin: true },
+        { username: adminCreds.username, fullName: adminCreds.fullName, email: adminCreds.email || '', cargo: adminCreds.cargo, isAdmin: true, suspended: false },
         ...Object.values(approvedLocalObj).map(u => ({ ...u, isAdmin: false }))
       ];
 
@@ -3146,11 +3378,7 @@
         const data = await res.json();
         if (data && data.ok) {
           if (Array.isArray(data.pending)) {
-            data.pending.forEach(rp => {
-              if (!mergedPending.some(lp => lp.username.toLowerCase() === rp.username.toLowerCase())) {
-                mergedPending.push(rp);
-              }
-            });
+            mergedPending = data.pending;
           }
           if (Array.isArray(data.active) && data.active.length > 0) {
             mergedActive = data.active;
@@ -3160,12 +3388,13 @@
 
       pendingUsersCache = mergedPending;
       activeUsersCache = mergedActive;
-      document.getElementById('teamPendingBadge').textContent = pendingUsersCache.length;
+      const teamBadge = document.getElementById('teamPendingBadge');
+      if (teamBadge) teamBadge.textContent = pendingUsersCache.length;
       refreshHeaderUserAndNotifs();
 
       const section = document.getElementById('pendingApprovalsSection');
       if (!celiderAccount.isAdmin || pendingUsersCache.length === 0) {
-        section.style.display = 'none';
+        if (section) section.style.display = 'none';
       } else {
         section.style.display = 'block';
         document.getElementById('pendingUsersCount').textContent = pendingUsersCache.length;
@@ -3175,26 +3404,37 @@
               <strong style="color:var(--prussian); font-size:0.84rem;">${u.fullName}</strong>
               <span style="font-size:0.75rem; color:var(--text-muted);"> (@${u.username}) • ${u.cargo}${u.email ? ` • ${u.email}` : ''}</span>
             </div>
-            <div style="display:flex; gap:0.4rem;">
-              <button type="button" class="btn btn-green" style="padding:0.28rem 0.6rem; font-size:0.73rem;" onclick="decidePendingUser('${u.username}', 'approve')">Aprobar</button>
-              <button type="button" class="btn btn-danger" style="padding:0.28rem 0.6rem; font-size:0.73rem;" onclick="decidePendingUser('${u.username}', 'reject')">Rechazar</button>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-green" style="padding:0.28rem 0.62rem; font-size:0.73rem;" onclick="decidePendingUser('${u.username}', 'approve')">Aprobar Evaluador</button>
+              <button type="button" class="btn btn-danger" style="padding:0.28rem 0.62rem; font-size:0.73rem;" onclick="decidePendingUser('${u.username}', 'reject')">Rechazar</button>
             </div>
           </div>
         `).join('');
       }
 
       const activeBox = document.getElementById('activeCeliderUsersList');
+      if (!activeBox) return;
       activeBox.innerHTML = activeUsersCache.map(u => {
-        const canDelete = Boolean(celiderAccount.isAdmin) && !u.isAdmin && u.username.toLowerCase() !== celiderAccount.username.toLowerCase();
+        const isSelf = u.username.toLowerCase() === celiderAccount.username.toLowerCase();
+        const canManage = Boolean(celiderAccount.isAdmin) && !u.isAdmin && !isSelf;
+        const statusPill = u.suspended
+          ? `<span class="part-badge" style="background:#fef2f2; color:#991b1b; border:1px solid #fecdd3; margin-left:0.35rem;">Suspendida</span>`
+          : (u.isAdmin ? `<span class="district-tag" style="margin-left:0.35rem; font-size:0.67rem;">Presidencia / Admin</span>` : `<span class="part-badge alta" style="margin-left:0.35rem;">Evaluador Activo</span>`);
+
         return `
           <div class="active-user-card">
             <div>
               <strong style="color:var(--prussian); font-size:0.84rem;">${u.fullName}</strong>
-              <span style="font-size:0.75rem; color:var(--text-muted);"> (@${u.username}) • ${u.cargo}</span>
-              ${u.isAdmin ? `<span class="district-tag" style="margin-left:0.4rem; font-size:0.67rem;">Presidencia / Admin</span>` : ''}
+              <span style="font-size:0.74rem; color:var(--text-muted);"> (@${u.username})${u.email ? ` • ${u.email}` : ''} • ${u.cargo}</span>
+              ${statusPill}
             </div>
-            <div>
-              ${canDelete ? `<button type="button" class="btn btn-danger" style="padding:0.28rem 0.6rem; font-size:0.73rem;" onclick="deleteActiveCeliderUser('${u.username}')">Eliminar Cuenta</button>` : ''}
+            <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+              ${canManage ? `
+                <button type="button" class="btn btn-outline-light" style="padding:0.25rem 0.55rem; font-size:0.71rem;" onclick="adminChangeEvaluatorCargo('${u.username}', '${(u.cargo || '').replace(/'/g, '')}')">Cargo</button>
+                <button type="button" class="btn btn-frosted" style="padding:0.25rem 0.55rem; font-size:0.71rem;" onclick="adminResetEvaluatorPass('${u.username}')">Clave</button>
+                <button type="button" class="btn btn-outline-light" style="padding:0.25rem 0.55rem; font-size:0.71rem;" onclick="adminToggleSuspendEvaluator('${u.username}', ${!u.suspended})">${u.suspended ? 'Reactivar' : 'Suspender'}</button>
+                <button type="button" class="btn btn-danger" style="padding:0.25rem 0.55rem; font-size:0.71rem;" onclick="deleteActiveCeliderUser('${u.username}')">Eliminar</button>
+              ` : ''}
             </div>
           </div>
         `;
@@ -3210,7 +3450,7 @@
 
       if (decision === 'approve' && targetObj) {
         const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
-        approvedLocal[targetObj.username.toLowerCase()] = targetObj;
+        approvedLocal[targetObj.username.toLowerCase()] = { ...targetObj, suspended: false };
         localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
       }
 
@@ -3218,7 +3458,61 @@
         await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=${decision}&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&t=${Date.now()}`);
       } catch (e) {}
 
-      showLiveToast(decision === 'approve' ? `Cuenta @${targetUser} aprobada` : `Solicitud rechazada`);
+      showLiveToast(decision === 'approve' ? `Evaluador @${targetUser} aprobado y notificado por correo` : `Solicitud de @${targetUser} rechazada`);
+      loadCeliderUsersDirectory();
+    }
+
+    async function adminChangeEvaluatorCargo(targetUser, currentCargo) {
+      if (!celiderAccount || !celiderAccount.isAdmin) return;
+      const nextCargo = prompt(`Nueva calidad / cargo para @${targetUser}:`, currentCargo || 'Voluntario Distrital');
+      if (!nextCargo || !nextCargo.trim()) return;
+
+      const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
+      if (approvedLocal[targetUser.toLowerCase()]) {
+        approvedLocal[targetUser.toLowerCase()].cargo = nextCargo.trim();
+        localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
+      }
+
+      try {
+        await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=update_cargo&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&cargo=${encodeURIComponent(nextCargo.trim())}&t=${Date.now()}`);
+      } catch (e) {}
+
+      showLiveToast(`Cargo actualizado para @${targetUser}`);
+      loadCeliderUsersDirectory();
+    }
+
+    async function adminResetEvaluatorPass(targetUser) {
+      if (!celiderAccount || !celiderAccount.isAdmin) return;
+      const newPass = prompt(`Escribe la nueva contraseña para @${targetUser} (mínimo 4 caracteres):`);
+      if (!newPass || newPass.trim().length < 4) return;
+
+      const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
+      if (approvedLocal[targetUser.toLowerCase()]) {
+        approvedLocal[targetUser.toLowerCase()].pass = newPass.trim();
+        localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
+      }
+
+      try {
+        await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=admin_reset_pass&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&newPass=${encodeURIComponent(newPass.trim())}&t=${Date.now()}`);
+      } catch (e) {}
+
+      alert(`Contraseña actualizada para @${targetUser}. Si tiene correo registrado, se le envió la notificación.`);
+      loadCeliderUsersDirectory();
+    }
+
+    async function adminToggleSuspendEvaluator(targetUser, suspendFlag) {
+      if (!celiderAccount || !celiderAccount.isAdmin) return;
+      const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
+      if (approvedLocal[targetUser.toLowerCase()]) {
+        approvedLocal[targetUser.toLowerCase()].suspended = Boolean(suspendFlag);
+        localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
+      }
+
+      try {
+        await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=toggle_suspend&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&suspended=${suspendFlag ? 'true' : 'false'}&t=${Date.now()}`);
+      } catch (e) {}
+
+      showLiveToast(suspendFlag ? `Cuenta @${targetUser} suspendida` : `Cuenta @${targetUser} reactivada`);
       loadCeliderUsersDirectory();
     }
 
@@ -3302,32 +3596,42 @@
       } catch (e) {}
     }
 
-    function logoutCelider() {
-      celiderAccount = null;
-      localStorage.removeItem('celider_district_account');
-      updateCeliderPortalView();
-    }
-
-    async function loadMasterArchive() {
+    async function loadMasterArchive(silent = false) {
       const container = document.getElementById('archiveCardsContainer');
-      container.innerHTML = `<div style="padding:1rem; text-align:center; color:var(--text-muted);">Cargando modelos evaluados desde la nube...</div>`;
+      if (!silent && container) {
+        container.innerHTML = `<div style="padding:1rem; text-align:center; color:var(--text-muted);">Cargando modelos evaluados desde la nube...</div>`;
+      }
       try {
         const res = await fetch(`${CLOUD_RELAY}?action=get_archive&t=${Date.now()}`);
         const data = await res.json();
         masterArchiveCache = (data && Array.isArray(data.archive)) ? data.archive : [];
+
+        const vbMap = getVistoBuenoMap();
+        masterArchiveCache.forEach(item => {
+          if (typeof item.vistoBueno === 'boolean') {
+            vbMap[item.roomId] = item.vistoBueno;
+          }
+        });
+        localStorage.setItem(VISTO_BUENO_MAP_KEY, JSON.stringify(vbMap));
+
         updateQualifiedBadge();
         renderArchiveCards();
+        renderMyAccountPanel();
+        renderDistrictQualifiedList();
       } catch (e) {
-        container.innerHTML = `<div style="padding:1rem; color:var(--status-red);">Error al cargar el archivo distrital.</div>`;
+        if (!silent && container) {
+          container.innerHTML = `<div style="padding:1rem; color:var(--status-red);">Error al cargar el archivo distrital.</div>`;
+        }
       }
     }
 
     function renderArchiveCards() {
       const container = document.getElementById('archiveCardsContainer');
-      const query = (document.getElementById('archiveSearchInput').value || '').toLowerCase().trim();
+      if (!container) return;
+      const query = (document.getElementById('archiveSearchInput')?.value || '').toLowerCase().trim();
       const filtered = masterArchiveCache.filter(item => {
         const m = item.meta || {};
-        const haystack = `${item.roomId} ${m.centro || ''} ${m.comision || ''} ${m.presidente || ''}`.toLowerCase();
+        const haystack = `${item.roomId} ${m.centro || ''} ${m.comision || ''} ${m.presidente || ''} ${item.finalizedBy || ''}`.toLowerCase();
         return haystack.includes(query);
       });
 
@@ -3338,14 +3642,12 @@
         return;
       }
 
-      const vbMap = getVistoBuenoMap();
-
       container.innerHTML = filtered.map((item) => {
         const m = item.meta || {};
         const dateStr = item.archivedAt ? new Date(item.archivedAt).toLocaleString() : '';
         const totalDels = (item.delegates || []).length;
         const passedCount = (item.delegates || []).filter(d => d.paseMonupe === 'SÍ - PASE A MONUPE II').length;
-        const hasVb = Boolean(vbMap[item.roomId]);
+        const hasVb = isModelApprovedVistoBueno(item);
         const adminVbBtn = (celiderAccount && celiderAccount.isAdmin)
           ? `<button type="button" class="btn ${hasVb ? 'btn-outline-light' : 'btn-green'}" onclick="toggleVistoBueno('${item.roomId}', ${!hasVb})">${hasVb ? 'Quitar Visto Bueno' : 'Dar Visto Bueno'}</button>`
           : '';
@@ -3353,11 +3655,11 @@
         return `
           <div class="archive-model-card">
             <div>
-              <div style="font-size:0.71rem; font-weight:700; color:var(--action-blue);">SALA ${item.roomId} • ${dateStr} • ${hasVb ? 'Con Visto Bueno' : 'Pendiente Visto Bueno'}</div>
+              <div style="font-size:0.71rem; font-weight:700; color:var(--action-blue);">SALA ${item.roomId} • ${dateStr} • ${hasVb ? 'Con Visto Bueno (Oficial en MONUPE II)' : 'Pendiente Visto Bueno'}</div>
               <div style="font-size:0.93rem; font-weight:700; color:var(--prussian); margin:0.14rem 0;">${m.centro || 'Centro Educativo Sin Especificar'}</div>
               <div style="font-size:0.78rem; color:var(--text-muted); font-weight:500;">${m.comision || ''}</div>
               <div style="font-size:0.73rem; color:var(--text-muted); margin-top:0.18rem;">
-                Mesa: ${m.presidente || 'N/A'} • ${totalDels} delegados • <strong style="color:var(--prussian);">${passedCount} clasificados a MONUPE II</strong>
+                Mesa: ${m.presidente || item.finalizedBy || 'N/A'} • ${totalDels} delegados • <strong style="color:var(--prussian);">${passedCount} clasificados a MONUPE II</strong>
               </div>
             </div>
             <div style="display:flex; gap:0.42rem; flex-wrap:wrap;">
@@ -3428,7 +3730,8 @@
       appData = {
         ...appData,
         roomId: roomId,
-        isLocked: true,
+        isLocked: !isModelApprovedVistoBueno(selectedArchiveModel),
+        vistoBuenoGiven: isModelApprovedVistoBueno(selectedArchiveModel),
         meta: selectedArchiveModel.meta || appData.meta,
         delegates: selectedArchiveModel.delegates || [],
         sessionLogs: selectedArchiveModel.sessionLogs || []
@@ -3446,27 +3749,18 @@
     }
 
     async function finalizeAndUploadArchive() {
-      if (!confirm('¿Confirmas que la Mesa Directiva ha concluido la evaluación?\n\nQuedará registrada en el panel de la cuenta y bloqueada hasta que reciba el visto bueno.')) {
+      if (!confirm('¿Confirmas que la Mesa Directiva ha concluido la evaluación?\n\nSe registrará en "Evaluaciones Realizadas" y quedará pendiente de Visto Bueno de la Presidencia Distrital para pasar oficialmente a la lista de MONUPE II.')) {
         return;
       }
 
-      appData.delegates.forEach(d => {
-        if (d.paseMonupe === 'SÍ - PASE A MONUPE II') {
-          recordQualifiedDelegateToDistrict(d);
-        }
-      });
+      const actorName = (appData.meta.presidente || '').trim() || (celiderAccount ? celiderAccount.fullName : (currentMember ? currentMember.fullName : 'Mesa Directiva'));
+      const actorUser = (celiderAccount && celiderAccount.username) || (currentMember && currentMember.username) || '';
+      const actorEmail = (celiderAccount && celiderAccount.email) || (currentMember && currentMember.email) || '';
+      const autoApproved = Boolean(celiderAccount && celiderAccount.isAdmin);
 
-      const actorName = (appData.meta.presidente || '').trim() || (currentMember ? currentMember.fullName : (celiderAccount ? celiderAccount.fullName : 'Mesa Directiva'));
       appData.submittedBy = actorName;
-      appData.vistoBuenoGiven = Boolean(celiderAccount && celiderAccount.isAdmin);
-      if (appData.vistoBuenoGiven) setVistoBuenoForRoom(roomId, true);
-
-      registerUserSubmissionRecord({
-        roomId: roomId,
-        meta: appData.meta,
-        delegates: appData.delegates
-      });
-      renderMyAccountPanel();
+      appData.vistoBuenoGiven = autoApproved;
+      setLocalVistoBueno(roomId, autoApproved);
 
       const btn = document.getElementById('btnFinalizeArchive');
       btn.disabled = true;
@@ -3474,8 +3768,8 @@
       setSyncIndicator(false, 'Subiendo al Archivo Distrital...');
 
       try {
-        appData.isLocked = !appData.vistoBuenoGiven;
-        appendSessionLog(`Evaluación enviada por ${actorName} (Pendiente de visto bueno)`, false);
+        appData.isLocked = !autoApproved;
+        appendSessionLog(`Evaluación enviada por ${actorName} (${autoApproved ? 'Con Visto Bueno' : 'Pendiente de visto bueno'})`, false);
         saveState(false);
         updateLockUI();
         renderMatrixEval();
@@ -3489,6 +3783,9 @@
             action: 'finalize_archive',
             roomId: roomId,
             finalizedBy: actorName,
+            submittedByUser: actorUser,
+            submittedByEmail: actorEmail,
+            vistoBueno: autoApproved,
             duracion: duracion,
             meta: appData.meta,
             delegates: appData.delegates,
@@ -3496,10 +3793,44 @@
           })
         });
         const data = await res.json();
+        const sheetUrl = (data && data.sheetUrl) || '';
+
+        registerUserSubmissionRecord({
+          roomId,
+          meta: appData.meta,
+          delegates: appData.delegates,
+          vistoBueno: autoApproved,
+          sheetUrl
+        });
+
+        const newArchItem = {
+          roomId,
+          archivedAt: Date.now(),
+          finalizedBy: actorName,
+          submittedByUser: actorUser,
+          submittedByEmail: actorEmail,
+          vistoBueno: autoApproved,
+          approvedBy: autoApproved ? actorName : '',
+          meta: appData.meta,
+          delegates: appData.delegates,
+          sessionLogs: appData.sessionLogs,
+          sheetUrl
+        };
+        const idx = masterArchiveCache.findIndex(a => a.roomId === roomId);
+        if (idx !== -1) masterArchiveCache[idx] = newArchItem;
+        else masterArchiveCache.unshift(newArchItem);
+
+        renderMyAccountPanel();
+        renderArchiveCards();
+        renderDistrictQualifiedList();
+        updateQualifiedBadge();
+
         if (data && data.ok) {
-          if (data.sheetUrl) showGeneratedSheetResult(data.sheetUrl);
+          if (sheetUrl) showGeneratedSheetResult(sheetUrl);
           setSyncIndicator(true, 'Sincronizado en vivo');
-          alert('Evaluación registrada. Aparece en el panel de cuenta y quedará sujeta a visto bueno.');
+          alert(autoApproved
+            ? 'Evaluación finalizada con Visto Bueno automático. Sus clasificados ya aparecen en la lista oficial de MONUPE II.'
+            : 'Evaluación enviada correctamente. Ya aparece en tu panel "Evaluaciones Realizadas" como Pendiente de Visto Bueno; al ser aprobada por Presidencia Distrital, sus clasificados pasarán a MONUPE II.');
         } else {
           alert('Se guardó localmente; revisa la conexión si deseas confirmar el envío remoto.');
         }
@@ -3749,56 +4080,6 @@
       loadMetaUI();
     }
 
-    let currentMember = JSON.parse(localStorage.getItem('monupe_volunteer_profile')) || null;
-
-    function openLoginModal() {
-      if (currentMember) {
-        document.getElementById('volNombres').value = currentMember.nombres || '';
-        document.getElementById('volApellidos').value = currentMember.apellidos || '';
-        document.getElementById('volCalidad').value = currentMember.calidad || 'Voluntario Distrital';
-        document.getElementById('volRolMesa').value = currentMember.rolMesa || 'Presidencia';
-        document.getElementById('volCorreo').value = currentMember.email || '';
-        document.getElementById('volClave').value = currentMember.pass || '';
-      }
-      openModal('loginModal');
-    }
-
-    function saveVolunteerProfile() {
-      const nombres = document.getElementById('volNombres').value.trim();
-      const apellidos = document.getElementById('volApellidos').value.trim();
-      const calidad = document.getElementById('volCalidad').value;
-      const rolMesa = document.getElementById('volRolMesa').value;
-      const email = document.getElementById('volCorreo').value.trim();
-      const pass = document.getElementById('volClave').value.trim();
-
-      if (!nombres || !apellidos || !email || !pass) {
-        alert('Por favor ingresa nombres, apellidos, correo electrónico y contraseña.');
-        return;
-      }
-
-      const existingId = currentMember ? currentMember.id : ('dir_' + Math.random().toString(36).slice(2, 9));
-      const colorIdx = Math.abs(existingId.split('').reduce((a, c) => a + c.charCodeAt(0), 0)) % DIRECTOR_COLORS.length;
-
-      currentMember = {
-        id: existingId, nombres, apellidos,
-        fullName: `${nombres} ${apellidos}`,
-        calidad, rolMesa, email, pass,
-        color: currentMember ? currentMember.color : DIRECTOR_COLORS[colorIdx]
-      };
-
-      localStorage.setItem('monupe_volunteer_profile', JSON.stringify(currentMember));
-      assignMemberToMesaMeta(currentMember);
-      refreshHeaderUserAndNotifs();
-      appendSessionLog(`${currentMember.fullName} (${calidad} • ${rolMesa}) ingresó a la sala`);
-      saveState(true);
-      closeModal('loginModal');
-      playTripleBeep();
-      showLiveToast(`${currentMember.fullName} se ha conectado`);
-      renderConnectedDirectors();
-      renderMyAccountPanel();
-      syncWithCloud({ includeData: true, includeMember: true });
-    }
-
     function addManualDirector() {
       const nombres = document.getElementById('manNombres').value.trim();
       const apellidos = document.getElementById('manApellidos').value.trim();
@@ -3846,15 +4127,15 @@
       const initEl = document.getElementById('topUserInitial');
       const notifEl = document.getElementById('topNotifCount');
 
-      const activeActor = currentMember || celiderAccount;
+      const activeActor = celiderAccount || currentMember;
       if (activeActor) {
         const displayName = activeActor.fullName || activeActor.username || 'Integrante';
         if (nameEl) nameEl.textContent = displayName;
-        if (roleEl) roleEl.textContent = activeActor.calidad || activeActor.cargo || 'Mesa Directiva';
+        if (roleEl) roleEl.textContent = (currentMember && currentMember.rolMesa) || activeActor.cargo || activeActor.calidad || 'Cuenta activa';
         if (initEl) initEl.textContent = displayName.trim().charAt(0).toUpperCase() || 'U';
       } else {
-        if (nameEl) nameEl.textContent = 'Configurar Perfil';
-        if (roleEl) roleEl.textContent = 'Mesa Directiva';
+        if (nameEl) nameEl.textContent = 'Iniciar Sesión';
+        if (roleEl) roleEl.textContent = 'Crear cuenta o entrar';
         if (initEl) initEl.textContent = 'U';
       }
 
@@ -4219,7 +4500,7 @@
       const text = input.value.trim();
       if (!text) return;
       if (!currentMember) {
-        openLoginModal();
+        openAuthModal('login');
         return;
       }
 
@@ -4344,6 +4625,8 @@
     function switchTab(idx) {
       document.querySelectorAll('.side-nav-btn[id^="sideTab"]').forEach((b, i) => b.classList.toggle('active', i === idx));
       document.querySelectorAll('.tab-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+      const timersSec = document.getElementById('timersSection');
+      if (timersSec) timersSec.style.display = (idx === 0 || idx === 1) ? 'block' : 'none';
       if (idx === 1) renderMatrixEval();
       if (idx === 2) renderRanking();
     }
@@ -4727,9 +5010,6 @@
 
       const subs = getSubtotals(appData.delegates[idx]);
       document.getElementById(`rowTotal_${idx}`).textContent = subs.total;
-      if (appData.delegates[idx].paseMonupe === 'SÍ - PASE A MONUPE II') {
-        recordQualifiedDelegateToDistrict(appData.delegates[idx]);
-      }
       saveState(true);
     }
 
@@ -4805,7 +5085,6 @@
     function updateDelegateMention(idx, val) {
       if (isEditingLockedNow()) return;
       appData.delegates[idx].mention = val;
-      if (appData.delegates[idx].paseMonupe === 'SÍ - PASE A MONUPE II') recordQualifiedDelegateToDistrict(appData.delegates[idx]);
       saveState(true);
       renderRanking();
     }
@@ -4813,15 +5092,12 @@
     function updateCustomMentionText(idx, val) {
       if (isEditingLockedNow()) return;
       appData.delegates[idx].customMention = val;
-      if (appData.delegates[idx].paseMonupe === 'SÍ - PASE A MONUPE II') recordQualifiedDelegateToDistrict(appData.delegates[idx]);
       saveState(true);
     }
 
     function updateDelegatePase(idx, val) {
       if (isEditingLockedNow()) return;
       appData.delegates[idx].paseMonupe = val;
-      if (val === 'SÍ - PASE A MONUPE II') recordQualifiedDelegateToDistrict(appData.delegates[idx]);
-      else removeQualifiedDelegateFromDistrict(appData.delegates[idx]);
       saveState(true);
       renderRanking();
     }
@@ -5060,7 +5336,6 @@
             if (typeof d.speechesCount !== 'number') d.speechesCount = 0;
             if (typeof d.warningsCount !== 'number') d.warningsCount = 0;
             if (typeof d.participationNote !== 'string') d.participationNote = '';
-            if (d.paseMonupe === 'SÍ - PASE A MONUPE II') recordQualifiedDelegateToDistrict(d);
           });
 
           appendSessionLog('Respaldo JSON restaurado en la consola', false);
@@ -5085,10 +5360,9 @@
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
+    // Inicialización al cargar
     loadMetaUI();
     updateLockUI();
-    updateQualifiedBadge();
-    renderMyAccountPanel();
     refreshHeaderUserAndNotifs();
     renderRollCall();
     renderSpeakerQueueUI();
@@ -5099,6 +5373,10 @@
       assignMemberToMesaMeta(currentMember);
       knownMemberIds.add(currentMember.id);
       renderConnectedDirectors();
+    }
+    if (celiderAccount) {
+      loadMasterArchive(true);
+      loadCeliderUsersDirectory();
     }
     syncWithCloud({ includeMember: Boolean(currentMember) });
   </script>
