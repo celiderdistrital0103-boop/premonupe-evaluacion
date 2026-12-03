@@ -309,7 +309,6 @@
       z-index: 2;
     }
 
-    /* Encabezado oficial SEID-01 sobre la tarjeta (idéntico al diseño) */
     .auth-brand-banner {
       display: none;
       align-items: center;
@@ -365,7 +364,6 @@
     .auth-card-head h3 { font-size: 1.24rem; font-weight: 800; color: var(--prussian); line-height: 1.25; }
     .auth-card-head span { display: block; font-size: 0.79rem; color: var(--text-muted); margin-top: 0.16rem; }
 
-    /* Pestañas píldora idénticas al diseño */
     .auth-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -398,7 +396,6 @@
       box-shadow: 0 3px 10px rgba(10, 89, 110, 0.25);
     }
 
-    /* Caja informativa con ícono circular i y separador vertical */
     .auth-info-banner {
       display: flex;
       align-items: center;
@@ -648,7 +645,7 @@
           </button>
           <div class="district-top-chip" id="topDistrictWrap">
             <span id="topDistrictStaticLabel">DIST. 01-03</span>
-            <select id="topDistrictSelect" class="district-top-select" style="display:none;" title="Cambiar distrito (Super Admin CELIDER)" onchange="switchActiveDistrict(this.value)">
+            <select id="topDistrictSelect" class="district-top-select" style="display:none;" title="Cambiar distrito" onchange="switchActiveDistrict(this.value)">
               <option value="01-01">Distrito 01-01</option>
               <option value="01-02">Distrito 01-02</option>
               <option value="01-03" selected>Distrito 01-03</option>
@@ -1209,13 +1206,11 @@
     </div>
   </div>
 
-  <!-- PANTALLA DE ACCESO SEID-01 / PERFIL DE CUENTA (ESTRICTO AL DISEÑO OFICIAL) -->
+  <!-- PANTALLA DE ACCESO SEID-01 / PERFIL DE CUENTA (DISEÑO OFICIAL) -->
   <div class="modal-box" id="authModal">
     <div class="auth-gate-stack">
-      <!-- ENCABEZADO OFICIAL SEID-01 CON EMBLEMA DE LAURELES Y LEMA -->
       <div class="auth-brand-banner" id="authGateBrandHeader">
         <svg class="auth-brand-emblem" viewBox="0 0 120 94" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <!-- Fachada clásica central -->
           <polygon points="60,15 36,30 84,30" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
           <polygon points="60,20 44,28.5 76,28.5" fill="#FFFFFF" opacity="0.92"/>
           <rect x="37" y="32" width="46" height="3.2" rx="1" fill="#FFFFFF"/>
@@ -1225,7 +1220,6 @@
           <rect x="73.6" y="37" width="4.4" height="24" rx="1" fill="#FFFFFF"/>
           <rect x="36" y="62.5" width="48" height="3.5" rx="1" fill="#FFFFFF"/>
           <rect x="33" y="67.5" width="54" height="3.5" rx="1" fill="#FFFFFF"/>
-          <!-- Rama de laurel izquierda -->
           <path d="M56 80 C30 78 16 58 20 30 C21 22 25 16 29 12" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
           <ellipse cx="22" cy="18" rx="4.5" ry="2.2" transform="rotate(-48 22 18)" fill="#FFFFFF"/>
           <ellipse cx="17" cy="27" rx="5" ry="2.3" transform="rotate(-32 17 27)" fill="#FFFFFF"/>
@@ -1240,7 +1234,6 @@
           <ellipse cx="23.5" cy="50" rx="4.4" ry="2" transform="rotate(48 23.5 50)" fill="#FFFFFF" opacity="0.9"/>
           <ellipse cx="28" cy="60" rx="4.4" ry="2" transform="rotate(60 28 60)" fill="#FFFFFF" opacity="0.9"/>
           <ellipse cx="36" cy="68" rx="4.4" ry="2" transform="rotate(74 36 68)" fill="#FFFFFF" opacity="0.9"/>
-          <!-- Rama de laurel derecha -->
           <path d="M64 80 C90 78 104 58 100 30 C99 22 95 16 91 12" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
           <ellipse cx="98" cy="18" rx="4.5" ry="2.2" transform="rotate(48 98 18)" fill="#FFFFFF"/>
           <ellipse cx="103" cy="27" rx="5" ry="2.3" transform="rotate(32 103 27)" fill="#FFFFFF"/>
@@ -1255,7 +1248,6 @@
           <ellipse cx="96.5" cy="50" rx="4.4" ry="2" transform="rotate(-48 96.5 50)" fill="#FFFFFF" opacity="0.9"/>
           <ellipse cx="92" cy="60" rx="4.4" ry="2" transform="rotate(-60 92 60)" fill="#FFFFFF" opacity="0.9"/>
           <ellipse cx="84" cy="68" rx="4.4" ry="2" transform="rotate(-74 84 68)" fill="#FFFFFF" opacity="0.9"/>
-          <!-- Lazo inferior -->
           <path d="M53 81 L67 81 M56 80 L50 87 M64 80 L70 87" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
         </svg>
         <div class="auth-brand-divider"></div>
@@ -1265,7 +1257,6 @@
         </div>
       </div>
 
-      <!-- TARJETA CENTRAL BLANCA -->
       <div class="modal-content">
         <div class="auth-card-head">
           <div>
@@ -1282,7 +1273,6 @@
             <button type="button" class="auth-tab-btn" id="tabBtnAuthRecover" onclick="switchAuthTab('recover')"><svg class="ico ico-sm"><use href="#icon-mail"/></svg><span>Recuperar</span></button>
           </div>
 
-          <!-- PESTAÑA 1: INICIAR SESIÓN -->
           <div id="formAuthLogin">
             <div class="auth-info-banner">
               <span class="auth-info-circle">i</span>
@@ -1316,7 +1306,6 @@
             </button>
           </div>
 
-          <!-- PESTAÑA 2: CREAR CUENTA (EXACTA AL DISEÑO) -->
           <div id="formAuthRegister" style="display:none;">
             <div class="auth-info-banner">
               <span class="auth-info-circle">i</span>
@@ -1376,13 +1365,12 @@
             </button>
           </div>
 
-          <!-- PESTAÑA 3: RECUPERAR -->
           <div id="formAuthRecover" style="display:none;">
             <div class="auth-info-banner">
               <span class="auth-info-circle">i</span>
               <span class="auth-info-sep"></span>
               <div class="auth-info-text">
-                Ingresa tu <strong>correo electrónico registrado</strong> para consultar tu usuario y recibir un código de recuperación.
+                Ingresa tu <strong>correo electrónico registrado</strong> para recibir un código de recuperación y restablecer tu contraseña.
               </div>
             </div>
             <div class="field-group"><label>Correo Electrónico Registrado *</label><input type="email" id="authRecEmail" class="field-input" placeholder="correo@ejemplo.com" /></div>
@@ -1404,7 +1392,6 @@
           </div>
         </div>
 
-        <!-- VISTA CUENTA ACTIVA -->
         <div id="authLoggedView" style="display:none;">
           <div class="account-hero-card">
             <div class="account-avatar-lg" id="accProfileAvatar">U</div>
@@ -2135,6 +2122,15 @@
     const CLOUD_RELAY = 'https://script.google.com/macros/s/AKfycbyQpliFKlcyPYeISJveyQ8nb0i30NjKafNmLlKX5Q6nji-sr61iGoeY5-WhKOaX6onDXQ/exec';
     const urlParams = new URLSearchParams(window.location.search);
 
+    async function postCeliderAuth(payload) {
+      const res = await fetch(CLOUD_RELAY, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'celider_auth', ...payload })
+      });
+      return await res.json();
+    }
+
     function randomRoomCode(dist = activeDistrict) {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       const prefix = dist === '01-03' ? 'MON-' : `D${dist.slice(-2)}-`;
@@ -2246,13 +2242,15 @@
     /* ========================================================================
      * ESTADO DE SESIÓN, COLABORACIÓN ABIERTA Y PERMISOS ADMIN POR DISTRITO
      * ======================================================================== */
-    const LOCAL_ADMIN_CREDS_KEY = 'celider_local_admin_creds_v1';
-    const LOCAL_PENDING_KEY = 'celider_local_pending_v1';
-    const LOCAL_APPROVED_KEY = 'celider_local_approved_v1';
     const LOCAL_TEAM_CHAT_KEY_PREFIX = 'celider_local_team_chat_v2_';
     const DISTRICT_REPORT_URL_KEY_PREFIX = 'celider_district_report_sheet_url_';
     const USER_SUBMISSIONS_KEY = 'celider_user_submissions_v1';
     const VISTO_BUENO_MAP_KEY = 'celider_visto_bueno_map_v1';
+
+    // Limpiar cualquier rastro antiguo de credenciales locales en el navegador
+    localStorage.removeItem('celider_local_admin_creds_v1');
+    localStorage.removeItem('celider_local_approved_v1');
+    localStorage.removeItem('celider_local_pending_v1');
 
     let celiderAccount = JSON.parse(localStorage.getItem('celider_district_account')) || null;
     if (celiderAccount && celiderAccount.pendingApproval) {
@@ -2274,22 +2272,7 @@
     let currentTabKey = 'welcome';
 
     let recoveryEmailCode = '';
-    let recoveryTargetRecord = null;
-
-    function getLocalAdminCreds() {
-      return JSON.parse(localStorage.getItem(LOCAL_ADMIN_CREDS_KEY)) || {
-        username: 'AlejandroSipiran',
-        pass: 'CELIDER0103',
-        fullName: 'Presidencia Distrital CELIDER 01-03',
-        email: 'celiderdistrital0103@gmail.com',
-        districtId: '01-03',
-        calidad: 'Voluntario Distrital',
-        cargoCelider: 'Presidencia Distrital',
-        cargo: 'Presidencia Distrital',
-        isAdmin: true,
-        isMasterAdmin: true
-      };
-    }
+    let recoveryTargetEmail = '';
 
     function isSuperAdmin() {
       if (!celiderAccount) return false;
@@ -2317,7 +2300,6 @@
       return getAccountDistrict() === normalizeDistrictId(targetDistrict);
     }
 
-    // Colaboración en salas y evaluación: abierta entre los 4 distritos para toda cuenta aprobada
     function canCollaborateInDistrict() {
       return Boolean(celiderAccount && !celiderAccount.pendingApproval);
     }
@@ -2345,7 +2327,6 @@
       const topSelect = document.getElementById('topDistrictSelect');
       const portalSelect = document.getElementById('portalDistrictSwitch');
 
-      // El selector superior permite colaborar en cualquiera de los 4 distritos
       if (celiderAccount) {
         if (topStatic) topStatic.style.display = 'none';
         if (topSelect) {
@@ -2360,7 +2341,6 @@
         if (topSelect) topSelect.style.display = 'none';
       }
 
-      // El selector de administración dentro del Portal CELIDER es exclusivo del Super Admin Regional
       if (portalSelect) {
         portalSelect.style.display = superAdm ? 'inline-block' : 'none';
         portalSelect.value = cfg.id;
@@ -2412,7 +2392,7 @@
       if (qSub) qSub.textContent = `Clasificados ${cfg.distritalStage}`;
       if (qPanelTitle) qPanelTitle.textContent = `Consolidado Oficial de Clasificados a ${cfg.distritalStage} — Distrito ${cfg.id}`;
       if (pChatTab) pChatTab.textContent = `Chat Equipo ${cfg.id}`;
-      if (pDistLbl) pDistLbl.textContent = `Distrito ${cfg.id}`;
+      if (pDistLbl) pDistLbl.textContent = superAdm ? 'Todos los Distritos (Regional 01)' : `Distrito ${cfg.id}`;
       if (teamHead) teamHead.textContent = `Administración de Cuentas y Cargos — Distrito ${cfg.id}`;
       if (chatHead) chatHead.textContent = `Canal Privado de Coordinación — Equipo CELIDER ${cfg.id}`;
 
@@ -2655,7 +2635,7 @@
     }
 
     /* ========================================================================
-     * PANTALLA DE ACCESO SEID-01, REGISTRO CON DISTRITO Y RECUPERACIÓN
+     * PANTALLA DE ACCESO SEID-01 — AUTENTICACIÓN SEGURA POR POST
      * ======================================================================== */
     function enforceMandatoryAuth() {
       const shell = document.querySelector('.app-shell');
@@ -2802,7 +2782,6 @@
       localStorage.setItem('celider_district_account', JSON.stringify(celiderAccount));
       syncAccountToMesaMember(celiderAccount, rolMesa);
 
-      // Si no entró por un enlace directo con ?sala=, iniciar en el distrito base del usuario
       if (!urlParams.get('sala') && !isSuperAdmin()) {
         activeDistrict = userDist;
         localStorage.setItem('seid_active_district', activeDistrict);
@@ -2853,69 +2832,25 @@
       btn.disabled = true;
       btn.innerHTML = `<svg class="ico ico-sm"><use href="#icon-refresh"/></svg><span>Verificando...</span>`;
 
-      const adminCreds = getLocalAdminCreds();
-      const isAdminMatch =
-        (user.toLowerCase() === adminCreds.username.toLowerCase() || (adminCreds.email && user.toLowerCase() === adminCreds.email.toLowerCase())) &&
-        pass === adminCreds.pass;
-
-      const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
-      const localApprovedUser = Object.values(approvedLocal).find(
-        u => (u.username.toLowerCase() === user.toLowerCase() || (u.email && u.email.toLowerCase() === user.toLowerCase()))
-      );
-
       try {
-        const res = await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=login&user=${encodeURIComponent(user)}&pass=${encodeURIComponent(pass)}&t=${Date.now()}`);
-        const data = await res.json();
+        const data = await postCeliderAuth({ mode: 'login', user, pass });
         if (data && data.ok && data.user) {
           if (data.user.suspended) {
             alert('Tu cuenta se encuentra suspendida temporalmente. Comunícate con la Presidencia de tu distrito.');
           } else {
             finishUnifiedLogin(data.user, rolMesa);
           }
-          btn.disabled = false;
-          btn.innerHTML = `<svg class="ico ico-sm"><use href="#icon-lock"/></svg><span>Iniciar Sesión</span>`;
-          return;
         } else if (data && data.pending) {
           alert('Tu cuenta aún está pendiente de aprobación por la Presidencia de tu distrito.\n\nRecibirás un correo con tus credenciales confirmadas en cuanto sea aprobada.');
-          btn.disabled = false;
-          btn.innerHTML = `<svg class="ico ico-sm"><use href="#icon-lock"/></svg><span>Iniciar Sesión</span>`;
-          return;
-        }
-      } catch (e) {}
-
-      if (isAdminMatch) {
-        finishUnifiedLogin({
-          username: adminCreds.username,
-          fullName: adminCreds.fullName,
-          email: adminCreds.email || 'celiderdistrital0103@gmail.com',
-          districtId: '01-03',
-          calidad: adminCreds.calidad || 'Voluntario Distrital',
-          cargoCelider: adminCreds.cargoCelider || 'Presidencia Distrital',
-          cargo: adminCreds.cargo || 'Presidencia Distrital',
-          isAdmin: true,
-          isMasterAdmin: true
-        }, rolMesa);
-      } else if (localApprovedUser && localApprovedUser.pass === pass) {
-        if (localApprovedUser.suspended) {
-          alert('Esta cuenta está suspendida por la administración.');
         } else {
-          finishUnifiedLogin({
-            username: localApprovedUser.username,
-            fullName: localApprovedUser.fullName,
-            email: localApprovedUser.email || '',
-            districtId: normalizeDistrictId(localApprovedUser.districtId || '01-03'),
-            calidad: localApprovedUser.calidad || localApprovedUser.cargo || 'Voluntario Distrital',
-            cargoCelider: localApprovedUser.cargoCelider || 'Evaluador / Voluntario',
-            cargo: localApprovedUser.cargo,
-            isAdmin: Boolean(localApprovedUser.isAdmin || isCeliderAdminRole(localApprovedUser.cargoCelider))
-          }, rolMesa);
+          alert((data && data.error) || 'Credenciales incorrectas o cuenta pendiente de aprobación.');
         }
-      } else {
-        alert('Credenciales incorrectas o cuenta aún pendiente de aprobación.');
+      } catch (e) {
+        alert('No se pudo conectar con el servidor de SEID-01. Verifica tu conexión a internet e inténtalo de nuevo.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<svg class="ico ico-sm"><use href="#icon-lock"/></svg><span>Iniciar Sesión</span>`;
       }
-
-      btn.disabled = false;
-      btn.innerHTML = `<svg class="ico ico-sm"><use href="#icon-lock"/></svg><span>Iniciar Sesión</span>`;
     }
 
     async function submitUnifiedRegister() {
@@ -2944,9 +2879,15 @@
       btn.innerHTML = `<svg class="ico ico-sm"><use href="#icon-refresh"/></svg><span>Enviando solicitud a la nube...</span>`;
 
       try {
-        const url = `${CLOUD_RELAY}?action=celider_auth&mode=register&user=${encodeURIComponent(username)}&pass=${encodeURIComponent(pass)}&name=${encodeURIComponent(fullName)}&email=${encodeURIComponent(email)}&cargo=${encodeURIComponent(calidad)}&districtId=${encodeURIComponent(districtId)}&t=${Date.now()}`;
-        const res = await fetch(url);
-        const data = await res.json();
+        const data = await postCeliderAuth({
+          mode: 'register',
+          user: username,
+          pass: pass,
+          name: fullName,
+          email: email,
+          cargo: calidad,
+          districtId: districtId
+        });
 
         if (!data || !data.ok) {
           alert(`No se pudo registrar la solicitud:\n${(data && data.error) || 'Intenta de nuevo en unos segundos.'}`);
@@ -2954,7 +2895,7 @@
         }
 
         const emailSentMsg = data.emailSent
-          ? `\n\nSe envió un correo a ${email} con tu Usuario, Contraseña, Calidad y Distrito.`
+          ? `\n\nSe envió un correo a ${email} con tus datos de registro.`
           : '';
 
         document.getElementById('authRegFirstName').value = '';
@@ -2965,7 +2906,7 @@
         document.getElementById('authLoginUser').value = username;
         switchAuthTab('login');
 
-        alert(`Solicitud guardada en SEID-01.\n\n• Usuario: ${username}\n• Contraseña: ${pass}\n• Distrito: ${districtId}\n• Calidad: ${calidad}${emailSentMsg}\n\nQuedará visible para la Presidencia del Distrito ${districtId} y la Coordinación Regional hasta que sea aprobada.`);
+        alert(`Solicitud guardada en SEID-01.\n\n• Usuario: ${username}\n• Distrito: ${districtId}\n• Calidad: ${calidad}${emailSentMsg}\n\nQuedará visible para la Presidencia del Distrito ${districtId} y la Coordinación Regional hasta que sea aprobada.`);
       } catch (e) {
         alert('No hubo conexión con el servidor para guardar tu solicitud. Verifica tu internet e inténtalo nuevamente.');
       } finally {
@@ -2999,79 +2940,66 @@
         return alert('Ingresa tu contraseña actual y una nueva contraseña de al menos 4 caracteres.');
       }
 
-      let updatedRemote = false;
       try {
-        const res = await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=change_credentials&user=${encodeURIComponent(celiderAccount.username)}&pass=${encodeURIComponent(oldPass)}&newPass=${encodeURIComponent(newPass)}&t=${Date.now()}`);
-        const data = await res.json();
-        if (data && data.ok) updatedRemote = true;
-      } catch (e) {}
-
-      if (!updatedRemote) {
-        const adminCreds = getLocalAdminCreds();
-        if (celiderAccount.isMasterAdmin) {
-          if (oldPass !== adminCreds.pass) return alert('La contraseña actual no es correcta.');
-          localStorage.setItem(LOCAL_ADMIN_CREDS_KEY, JSON.stringify({ ...adminCreds, pass: newPass }));
-        } else {
-          const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
-          const key = celiderAccount.username.toLowerCase();
-          if (approvedLocal[key]) {
-            if (approvedLocal[key].pass !== oldPass) return alert('La contraseña actual no es correcta.');
-            approvedLocal[key].pass = newPass;
-            localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
-          }
+        const data = await postCeliderAuth({
+          mode: 'change_credentials',
+          user: celiderAccount.username,
+          pass: oldPass,
+          newPass: newPass
+        });
+        if (!data || !data.ok) {
+          return alert((data && data.error) || 'La contraseña actual no es correcta.');
         }
+        document.getElementById('accOldPass').value = '';
+        document.getElementById('accNewPass').value = '';
+        alert('Contraseña actualizada correctamente en el servidor.');
+      } catch (e) {
+        alert('Error de conexión al cambiar la contraseña. Inténtalo nuevamente.');
       }
-
-      document.getElementById('accOldPass').value = '';
-      document.getElementById('accNewPass').value = '';
-      alert('Contraseña actualizada correctamente.');
     }
 
-    function requestAccountRecoveryByEmail() {
+    async function requestAccountRecoveryByEmail() {
       const email = document.getElementById('authRecEmail').value.trim().toLowerCase();
       if (!email || !email.includes('@')) return alert('Escribe el correo electrónico con el que registraste tu cuenta.');
-      const adminCreds = getLocalAdminCreds();
-      const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
-      const pendingLocal = JSON.parse(localStorage.getItem(LOCAL_PENDING_KEY) || '[]');
 
-      let found = Object.values(approvedLocal).find(u => (u.email || '').toLowerCase() === email)
-        || pendingLocal.find(u => (u.email || '').toLowerCase() === email);
-
-      if (!found && adminCreds.email && adminCreds.email.toLowerCase() === email) {
-        found = { username: adminCreds.username, fullName: adminCreds.fullName, email: adminCreds.email, isAdmin: true };
-      }
-
-      recoveryTargetRecord = found || { username: '(revisa tu correo)', fullName: email, email };
+      recoveryTargetEmail = email;
       recoveryEmailCode = String(Math.floor(100000 + Math.random() * 900000));
-      document.getElementById('authRecoverResetBox').style.display = 'block';
-      document.getElementById('authRecoveredUserNotice').innerHTML = `Solicitud generada para <strong>${email}</strong>${found ? ` • Usuario: <strong>${found.username}</strong>` : ''} • Código: <strong>${recoveryEmailCode}</strong>`;
-      fetch(`${CLOUD_RELAY}?action=celider_auth&mode=recover_account&email=${encodeURIComponent(email)}&code=${encodeURIComponent(recoveryEmailCode)}&t=${Date.now()}`).catch(() => {});
+
+      try {
+        await postCeliderAuth({ mode: 'recover_account', email: email, code: recoveryEmailCode });
+        document.getElementById('authRecoverResetBox').style.display = 'block';
+        document.getElementById('authRecoveredUserNotice').innerHTML = `Enviamos un código de 6 dígitos a <strong>${email}</strong>. Revisa tu bandeja de entrada (o Spam) e ingrésalo abajo.`;
+      } catch (e) {
+        alert('No se pudo enviar el código de recuperación. Revisa tu conexión.');
+      }
     }
 
     async function completeAccountRecoveryReset() {
       const codeTyped = document.getElementById('authRecCode').value.trim();
       const newPass = document.getElementById('authRecNewPass').value.trim();
-      if (!recoveryTargetRecord) return alert('Primero solicita el código con tu correo.');
+      if (!recoveryTargetEmail || !recoveryEmailCode) return alert('Primero solicita el código con tu correo.');
       if (!codeTyped || codeTyped !== recoveryEmailCode) return alert('El código de recuperación no es válido.');
       if (newPass.length < 4) return alert('La nueva contraseña debe tener al menos 4 caracteres.');
 
-      const email = (recoveryTargetRecord.email || '').toLowerCase();
-      const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
-      const key = Object.keys(approvedLocal).find(k => (approvedLocal[k].email || '').toLowerCase() === email);
-      if (key) {
-        approvedLocal[key].pass = newPass;
-        localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
-      }
-
       try {
-        await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=reset_by_email&email=${encodeURIComponent(email)}&newPass=${encodeURIComponent(newPass)}&t=${Date.now()}`);
-      } catch (e) {}
-
-      alert(`Contraseña restablecida correctamente.\nYa puedes iniciar sesión con ${email}.`);
-      document.getElementById('authLoginUser').value = recoveryTargetRecord.username !== '(revisa tu correo)' ? recoveryTargetRecord.username : email;
-      document.getElementById('authRecCode').value = '';
-      document.getElementById('authRecNewPass').value = '';
-      switchAuthTab('login');
+        const data = await postCeliderAuth({
+          mode: 'reset_by_email',
+          email: recoveryTargetEmail,
+          newPass: newPass
+        });
+        if (!data || !data.ok) {
+          return alert('No se encontró una cuenta aprobada asociada a ese correo.');
+        }
+        alert(`Contraseña restablecida correctamente.\nYa puedes iniciar sesión con ${recoveryTargetEmail}.`);
+        document.getElementById('authLoginUser').value = recoveryTargetEmail;
+        document.getElementById('authRecCode').value = '';
+        document.getElementById('authRecNewPass').value = '';
+        recoveryEmailCode = '';
+        recoveryTargetEmail = '';
+        switchAuthTab('login');
+      } catch (e) {
+        alert('Error de conexión al restablecer la contraseña.');
+      }
     }
 
     function logoutUnifiedAccount() {
@@ -3246,7 +3174,6 @@
       let loadedChat = [];
       let loadedSheetUrl = '';
 
-      // 1. Buscar en nube (sin bloqueo entre distritos para permitir colaboración interdistrital)
       for (const cand of candidates) {
         try {
           const res = await fetch(`${CLOUD_RELAY}?action=sync&sala=${encodeURIComponent(cand)}&t=${Date.now()}`);
@@ -3276,7 +3203,6 @@
         } catch (e) {}
       }
 
-      // 2. Respaldo en Archivo Distrital
       if (!loadedData) {
         try {
           const resArch = await fetch(`${CLOUD_RELAY}?action=get_archive&t=${Date.now()}`);
@@ -3306,7 +3232,6 @@
         } catch (e) {}
       }
 
-      // 3. Respaldo local
       if (!loadedData) {
         for (const cand of candidates) {
           const savedLocal = JSON.parse(localStorage.getItem(getStorageKey(cand)));
@@ -3797,7 +3722,7 @@
     }
 
     /* ========================================================================
-     * PORTAL DISTRITAL CELIDER: GESTIÓN DE CUENTAS Y PRESIDENTES DE DISTRITO
+     * PORTAL DISTRITAL CELIDER: GESTIÓN SEGURA POR POST Y BANDEJA UNIFICADA
      * ======================================================================== */
     function openCeliderPortal() {
       if (!celiderAccount) {
@@ -3881,41 +3806,26 @@
 
     async function loadCeliderUsersDirectory() {
       if (!celiderAccount) return;
-      let mergedPending = JSON.parse(localStorage.getItem(LOCAL_PENDING_KEY) || '[]');
-      const approvedLocalObj = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
-      const adminCreds = getLocalAdminCreds();
-      let mergedActive = [
-        {
-          username: adminCreds.username,
-          fullName: adminCreds.fullName,
-          email: adminCreds.email || '',
-          districtId: '01-03',
-          calidad: adminCreds.calidad || 'Voluntario Distrital',
-          cargoCelider: adminCreds.cargoCelider || 'Presidencia Distrital',
-          cargo: adminCreds.cargo || 'Presidencia Distrital',
-          isAdmin: true,
-          isMasterAdmin: true,
-          suspended: false
-        },
-        ...Object.values(approvedLocalObj).map(u => ({
-          ...u,
-          districtId: normalizeDistrictId(u.districtId || '01-03'),
-          calidad: u.calidad || u.cargo || 'Voluntario Distrital',
-          cargoCelider: u.cargoCelider || 'Evaluador / Voluntario',
-          isAdmin: Boolean(u.isAdmin || isCeliderAdminRole(u.cargoCelider))
-        }))
-      ];
+      let mergedPending = Array.isArray(pendingUsersCache) ? pendingUsersCache : [];
+      let mergedActive = Array.isArray(activeUsersCache) ? activeUsersCache : [];
 
       try {
         const res = await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=list_users&user=${encodeURIComponent(celiderAccount.username)}&districtId=${encodeURIComponent(activeDistrict)}&t=${Date.now()}`);
         const data = await res.json();
         if (data && data.ok) {
           if (Array.isArray(data.pending)) mergedPending = data.pending;
-          if (Array.isArray(data.active) && data.active.length > 0) mergedActive = data.active;
+          if (Array.isArray(data.active)) mergedActive = data.active;
         }
       } catch (e) {}
 
-      const distPending = mergedPending.filter(u => normalizeDistrictId(u.districtId || '01-03') === activeDistrict);
+      const isAdm = hasAdminPrivileges(activeDistrict);
+      const superAdm = isSuperAdmin();
+
+      // Super Admin ve solicitudes pendientes de los 4 distritos juntas; Presidentes Distritales solo las de su distrito
+      const distPending = superAdm
+        ? mergedPending
+        : mergedPending.filter(u => normalizeDistrictId(u.districtId || '01-03') === activeDistrict);
+
       const distActive = mergedActive.filter(u =>
         u.isMasterAdmin ||
         String(u.username || '').toLowerCase() === 'alejandrosipiran' ||
@@ -3924,16 +3834,14 @@
 
       pendingUsersCache = distPending;
       activeUsersCache = distActive;
-      localStorage.setItem(LOCAL_PENDING_KEY, JSON.stringify(mergedPending));
 
       const teamBadge = document.getElementById('teamPendingBadge');
       if (teamBadge) teamBadge.textContent = distPending.length;
+      const pDistLbl = document.getElementById('pendingDistrictLabel');
+      if (pDistLbl) pDistLbl.textContent = superAdm ? 'Todos los Distritos (Regional 01)' : `Distrito ${activeDistrict}`;
       refreshHeaderUserAndNotifs();
 
-      const isAdm = hasAdminPrivileges(activeDistrict);
-      const superAdm = isSuperAdmin();
       const section = document.getElementById('pendingApprovalsSection');
-
       if (section) {
         if (!isAdm) {
           section.style.display = 'none';
@@ -3941,7 +3849,7 @@
           section.style.display = 'block';
           document.getElementById('pendingUsersCount').textContent = distPending.length;
           if (distPending.length === 0) {
-            document.getElementById('pendingUsersList').innerHTML = `<div style="font-size:0.76rem; color:#92400e; padding:0.4rem 0;">No hay solicitudes pendientes en el Distrito ${activeDistrict} en este momento.</div>`;
+            document.getElementById('pendingUsersList').innerHTML = `<div style="font-size:0.76rem; color:#92400e; padding:0.4rem 0;">No hay solicitudes pendientes ${superAdm ? 'en la Regional 01' : 'en el Distrito ' + activeDistrict} en este momento.</div>`;
           } else {
             document.getElementById('pendingUsersList').innerHTML = distPending.map(u => {
               const safeId = u.username.replace(/[^a-zA-Z0-9_-]/g, '');
@@ -3960,7 +3868,7 @@
                       ${buildRoleOptionsHtml('Evaluador / Voluntario')}
                     </select>
                     <button type="button" class="btn btn-green" style="padding:0.28rem 0.62rem; font-size:0.73rem;" onclick="decidePendingUser('${u.username}', 'approve', 'pendingRole_${safeId}', 'pendingDist_${safeId}')">Aprobar y Enviar Correo</button>
-                    <button type="button" class="btn btn-danger" style="padding:0.28rem 0.62rem; font-size:0.73rem;" onclick="decidePendingUser('${u.username}', 'reject')">Rechazar</button>
+                    <button type="button" class="btn btn-danger" style="padding:0.28rem 0.62rem; font-size:0.73rem;" onclick="decidePendingUser('${u.username}', 'reject', '', 'pendingDist_${safeId}')">Rechazar</button>
                   </div>
                 </div>
               `;
@@ -4017,46 +3925,24 @@
       const roleEl = roleSelectId ? document.getElementById(roleSelectId) : null;
       const distEl = distSelectId ? document.getElementById(distSelectId) : null;
       const assignedRole = roleEl ? roleEl.value : 'Evaluador / Voluntario';
-      const grantsAdmin = isCeliderAdminRole(assignedRole);
-
-      const pendingList = JSON.parse(localStorage.getItem(LOCAL_PENDING_KEY) || '[]');
-      const targetObj = pendingList.find(p => (p.username || '').toLowerCase() === targetUser.toLowerCase())
-        || pendingUsersCache.find(p => (p.username || '').toLowerCase() === targetUser.toLowerCase())
-        || {};
+      const targetObj = pendingUsersCache.find(p => (p.username || '').toLowerCase() === targetUser.toLowerCase()) || {};
       const assignedDist = normalizeDistrictId((distEl && distEl.value) || targetObj.districtId || activeDistrict);
 
-      let url = `${CLOUD_RELAY}?action=celider_auth&mode=${decision}&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&cargoCelider=${encodeURIComponent(assignedRole)}&districtId=${encodeURIComponent(assignedDist)}&t=${Date.now()}`;
-      if (decision === 'approve') {
-        if (targetObj.fullName) url += `&name=${encodeURIComponent(targetObj.fullName)}`;
-        if (targetObj.email) url += `&email=${encodeURIComponent(targetObj.email)}`;
-        if (targetObj.pass) url += `&pass=${encodeURIComponent(targetObj.pass)}`;
-        if (targetObj.calidad || targetObj.cargo) url += `&calidad=${encodeURIComponent(targetObj.calidad || targetObj.cargo)}`;
-      }
-
       try {
-        const res = await fetch(url);
-        const data = await res.json();
+        const data = await postCeliderAuth({
+          mode: decision,
+          user: celiderAccount.username,
+          targetUser: targetUser,
+          cargoCelider: assignedRole,
+          districtId: assignedDist
+        });
+
         if (!data || !data.ok) {
           alert(`El servidor no completó la acción:\n${(data && data.error) || 'Verifica haber publicado la Nueva versión en Apps Script.'}`);
           return;
         }
 
-        const remaining = pendingList.filter(p => (p.username || '').toLowerCase() !== targetUser.toLowerCase());
-        localStorage.setItem(LOCAL_PENDING_KEY, JSON.stringify(remaining));
-
         if (decision === 'approve') {
-          const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
-          approvedLocal[targetUser.toLowerCase()] = {
-            ...targetObj,
-            username: targetUser,
-            districtId: assignedDist,
-            cargoCelider: assignedRole,
-            isAdmin: grantsAdmin,
-            cargo: grantsAdmin ? assignedRole : (targetObj.calidad || targetObj.cargo || 'Voluntario Distrital'),
-            suspended: false
-          };
-          localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
-
           if (data.emailSent) {
             showLiveToast(`@${targetUser} aprobado (${assignedRole} • Dist. ${assignedDist}) y correo enviado`);
           } else {
@@ -4076,17 +3962,16 @@
       if (!isSuperAdmin()) return alert('Solo la Administración Regional puede cambiar el distrito de una cuenta.');
       const dist = normalizeDistrictId(newDistrict);
       try {
-        const res = await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=assign_district&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&districtId=${encodeURIComponent(dist)}&t=${Date.now()}`);
-        const data = await res.json();
+        const data = await postCeliderAuth({
+          mode: 'assign_district',
+          user: celiderAccount.username,
+          targetUser: targetUser,
+          districtId: dist
+        });
         if (!data || !data.ok) {
           alert((data && data.error) || 'No se pudo cambiar el distrito.');
           loadCeliderUsersDirectory();
           return;
-        }
-        const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
-        if (approvedLocal[targetUser.toLowerCase()]) {
-          approvedLocal[targetUser.toLowerCase()].districtId = dist;
-          localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
         }
         showLiveToast(`@${targetUser} reasignado al Distrito ${dist}`);
         loadCeliderUsersDirectory();
@@ -4100,21 +3985,17 @@
       const grantsAdmin = isCeliderAdminRole(newRole);
 
       try {
-        const res = await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=assign_celider_role&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&cargoCelider=${encodeURIComponent(newRole)}&districtId=${encodeURIComponent(activeDistrict)}&t=${Date.now()}`);
-        const data = await res.json();
+        const data = await postCeliderAuth({
+          mode: 'assign_celider_role',
+          user: celiderAccount.username,
+          targetUser: targetUser,
+          cargoCelider: newRole,
+          districtId: activeDistrict
+        });
         if (!data || !data.ok) {
           alert(`No se pudo asignar el cargo:\n${(data && data.error) || 'Error en servidor'}`);
           loadCeliderUsersDirectory();
           return;
-        }
-
-        const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
-        const key = targetUser.toLowerCase();
-        if (approvedLocal[key]) {
-          approvedLocal[key].cargoCelider = newRole;
-          approvedLocal[key].isAdmin = grantsAdmin;
-          if (grantsAdmin) approvedLocal[key].cargo = newRole;
-          localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
         }
 
         showLiveToast(grantsAdmin
@@ -4132,18 +4013,19 @@
       const nextCalidad = prompt(`Nueva calidad de voluntario para @${targetUser}:`, currentCalidad || 'Voluntario Distrital');
       if (!nextCalidad || !nextCalidad.trim()) return;
 
-      const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
-      if (approvedLocal[targetUser.toLowerCase()]) {
-        approvedLocal[targetUser.toLowerCase()].calidad = nextCalidad.trim();
-        localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
-      }
-
       try {
-        await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=update_cargo&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&cargo=${encodeURIComponent(nextCalidad.trim())}&t=${Date.now()}`);
-      } catch (e) {}
-
-      showLiveToast(`Calidad actualizada para @${targetUser}`);
-      loadCeliderUsersDirectory();
+        const data = await postCeliderAuth({
+          mode: 'update_cargo',
+          user: celiderAccount.username,
+          targetUser: targetUser,
+          cargo: nextCalidad.trim()
+        });
+        if (!data || !data.ok) return alert((data && data.error) || 'No se pudo actualizar la calidad.');
+        showLiveToast(`Calidad actualizada para @${targetUser}`);
+        loadCeliderUsersDirectory();
+      } catch (e) {
+        alert('Error de conexión al actualizar la calidad.');
+      }
     }
 
     async function adminResetEvaluatorPass(targetUser) {
@@ -4151,34 +4033,36 @@
       const newPass = prompt(`Escribe la nueva contraseña para @${targetUser} (mínimo 4 caracteres):`);
       if (!newPass || newPass.trim().length < 4) return;
 
-      const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
-      if (approvedLocal[targetUser.toLowerCase()]) {
-        approvedLocal[targetUser.toLowerCase()].pass = newPass.trim();
-        localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
-      }
-
       try {
-        await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=admin_reset_pass&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&newPass=${encodeURIComponent(newPass.trim())}&t=${Date.now()}`);
-      } catch (e) {}
-
-      alert(`Contraseña actualizada para @${targetUser}. Se le envió notificación por correo.`);
-      loadCeliderUsersDirectory();
+        const data = await postCeliderAuth({
+          mode: 'admin_reset_pass',
+          user: celiderAccount.username,
+          targetUser: targetUser,
+          newPass: newPass.trim()
+        });
+        if (!data || !data.ok) return alert((data && data.error) || 'No se pudo actualizar la contraseña.');
+        alert(`Contraseña actualizada para @${targetUser}. Se le envió notificación por correo.`);
+        loadCeliderUsersDirectory();
+      } catch (e) {
+        alert('Error de conexión al restablecer la contraseña.');
+      }
     }
 
     async function adminToggleSuspendEvaluator(targetUser, suspendFlag) {
       if (!hasAdminPrivileges(activeDistrict)) return;
-      const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
-      if (approvedLocal[targetUser.toLowerCase()]) {
-        approvedLocal[targetUser.toLowerCase()].suspended = Boolean(suspendFlag);
-        localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
-      }
-
       try {
-        await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=toggle_suspend&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&suspended=${suspendFlag ? 'true' : 'false'}&t=${Date.now()}`);
-      } catch (e) {}
-
-      showLiveToast(suspendFlag ? `Cuenta @${targetUser} suspendida (sesión revocada)` : `Cuenta @${targetUser} reactivada`);
-      loadCeliderUsersDirectory();
+        const data = await postCeliderAuth({
+          mode: 'toggle_suspend',
+          user: celiderAccount.username,
+          targetUser: targetUser,
+          suspended: suspendFlag ? 'true' : 'false'
+        });
+        if (!data || !data.ok) return alert((data && data.error) || 'No se pudo actualizar el estado.');
+        showLiveToast(suspendFlag ? `Cuenta @${targetUser} suspendida (sesión revocada)` : `Cuenta @${targetUser} reactivada`);
+        loadCeliderUsersDirectory();
+      } catch (e) {
+        alert('Error de conexión al actualizar la cuenta.');
+      }
     }
 
     async function deleteActiveCeliderUser(targetUser) {
@@ -4186,21 +4070,15 @@
       if (!confirm(`¿Seguro que deseas eliminar la cuenta @${targetUser}?\nSe le cerrará la sesión automáticamente y perderá acceso al sistema.`)) return;
 
       try {
-        const res = await fetch(`${CLOUD_RELAY}?action=celider_auth&mode=delete_user&user=${encodeURIComponent(celiderAccount.username)}&targetUser=${encodeURIComponent(targetUser)}&t=${Date.now()}`);
-        const data = await res.json();
+        const data = await postCeliderAuth({
+          mode: 'delete_user',
+          user: celiderAccount.username,
+          targetUser: targetUser
+        });
         if (!data || !data.ok) {
           alert(`No se pudo eliminar @${targetUser}:\n${(data && data.error) || 'Verifica la Nueva versión en Apps Script.'}`);
           return;
         }
-
-        const approvedLocal = JSON.parse(localStorage.getItem(LOCAL_APPROVED_KEY) || '{}');
-        delete approvedLocal[targetUser.toLowerCase()];
-        localStorage.setItem(LOCAL_APPROVED_KEY, JSON.stringify(approvedLocal));
-
-        const pendingLocal = JSON.parse(localStorage.getItem(LOCAL_PENDING_KEY) || '[]')
-          .filter(p => (p.username || '').toLowerCase() !== targetUser.toLowerCase());
-        localStorage.setItem(LOCAL_PENDING_KEY, JSON.stringify(pendingLocal));
-
         showLiveToast(`Cuenta @${targetUser} eliminada y sesión revocada`);
         loadCeliderUsersDirectory();
       } catch (e) {
@@ -4992,7 +4870,6 @@
       syncWithCloud({ includeData: true, includeMember: true });
     }
 
-    // Optimización: pausa polling cuando la pestaña está en segundo plano
     setInterval(() => {
       if (celiderAccount && !document.hidden && (currentTabKey === 0 || currentTabKey === 1 || currentTabKey === 2)) {
         syncWithCloud({ includeMember: Boolean(currentMember) });
@@ -5891,7 +5768,16 @@
 
       setSyncIndicator(false, 'Enviando correo...');
       try {
-        const res = await fetch(`${CLOUD_RELAY}?action=send_report_email&to=${encodeURIComponent(toEmail)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullBody.slice(0, 1400))}&t=${Date.now()}`);
+        const res = await fetch(CLOUD_RELAY, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'send_report_email',
+            to: toEmail,
+            subject: subject,
+            body: fullBody
+          })
+        });
         const data = await res.json();
         if (data && data.ok) {
           appendSessionLog(`Correo enviado a ${toEmail}`, true);
@@ -5960,7 +5846,7 @@
     async function verifyActiveSessionWithCloud() {
       if (!celiderAccount || !navigator.onLine || document.hidden) return;
 
-      if (hasAdminPrivileges(activeDistrict)) {
+      if (hasAdminPrivileges(activeDistrict) && (!document.activeElement || document.activeElement.tagName !== 'SELECT')) {
         loadCeliderUsersDirectory();
       }
       if (isSuperAdmin()) return;
